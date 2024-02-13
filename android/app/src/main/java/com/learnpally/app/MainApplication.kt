@@ -1,4 +1,4 @@
-package com.learnpally
+package com.learnpally.app
 
 import android.app.Application
 import com.facebook.react.PackageList

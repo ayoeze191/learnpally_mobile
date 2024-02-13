@@ -1,4 +1,4 @@
-package com.learnpally
+package com.learnpally.app
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
