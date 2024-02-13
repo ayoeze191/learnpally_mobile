@@ -1,0 +1,21 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    './App.{js,jsx,ts,tsx}',
+    './Screens/**/*.{js,jsx,ts,tsx}',
+    './Components/**/*.{js,jsx,ts,tsx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: '#612AD0',
+        accent: '#EDA80F',
+        background: '#F9F9F9',
+      },
+      fontFamily: {
+        now: ['now'],
+      },
+    },
+  },
+  plugins: [],
+};
