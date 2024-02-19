@@ -1,0 +1,240 @@
+import {
+  Pressable,
+  Animated,
+  SafeAreaView,
+  Text,
+  View,
+  ActivityIndicator,
+  ScrollView,
+} from 'react-native';
+import React, {useCallback} from 'react';
+import {
+  ChevronDownIcon,
+  PlayIcon,
+  LockClosedIcon,
+  VideoCameraIcon,
+  CheckBadgeIcon,
+  BookmarkIcon,
+} from 'react-native-heroicons/solid';
+import {Colors} from '../../theme/shared';
+import Accordion from 'react-native-collapsible/Accordion';
+import {FlatList} from 'react-native-gesture-handler';
+import {PrimaryButton} from '../../components/Button';
+import {useFocusEffect} from '@react-navigation/native';
+import truncate from '../../utils/truncate';
+import Toast from 'react-native-simple-toast';
+import {useAxios} from '../../content/AxiosContext';
+
+const Learn = ({route, navigation}) => {
+  const {authAxios} = useAxios();
+  const enrolledCourse = route.params.enrolledCourse;
+  const [enrollmentData, setEnrollmentData] = React.useState({});
+  const [activeSections, setActiveSections] = React.useState([]);
+  const [course, setCourse] = React.useState({});
+  const [SECTIONS, setSECTIONS] = React.useState([]);
+  const [loading, setLoading] = React.useState(false);
+  const [videoProgressData, setVideoProgressData] = React.useState({
+    totalClasses: 0,
+    totalWatchedClasses: 0,
+    progress: 0,
+  });
+
+  const startWatching = async item => {
+
+    const enrolledCourseId = route.params.enrolledCourse._id;
+
+    console.log('enrolledCourseId', enrolledCourseId);
+
+    if (item.status === 'NON_WATCHED') {
+      Toast.show('You have to watch the previous classes first', Toast.LONG);
+      return;
+    }
+
+    navigation.navigate('Video', {
+      enrolledCourseId,
+      lesson: item,
+      enrolledData: enrollmentData,
+    });
+  };
+
+  const _renderSectionTitle = section => {
+    return null;
+  };
+
+  const _renderHeader = (content, index, isActive, sections) => {
+    return (
+      <View className="flex-row items-start justify-start py-3">
+        <View className="bg-primary mr-2 rounded p-1">
+          {content?.type === 'QUIZ' ? (
+            <BookmarkIcon color={Colors.white} width={20} height={20} />
+          ) : (
+            <PlayIcon color={Colors.white} width={20} height={20} />
+          )}
+        </View>
+        <View className="flex-row max-w-[80%] -mt-1">
+          <Text
+            className={`font-now ${
+              content.title.length > 30 ? 'text-lg' : 'text-xl'
+            } text-xl font-bold text-black`}>
+            {content.title}
+          </Text>
+        </View>
+        <Animated.View
+          className="flex-row items-center ml-auto"
+          style={{
+            transform: [{rotate: isActive ? '180deg' : '0deg'}],
+          }}>
+          <ChevronDownIcon
+            style={{width: 20, height: 20}}
+            color={Colors.text}
+          />
+        </Animated.View>
+      </View>
+    );
+  };
+
+  const _renderContent = (content, index, isActive, sections) => {
+    return (
+      <View className="py-3">
+        <FlatList
+          keyExtractor={item => item._id}
+          data={content.classes}
+          renderItem={({item}) => {
+            return (
+              <Pressable
+                className={`${
+                  item.status === 'WATCHED' || item.status === 'PRESENT'
+                    ? 'bg-white'
+                    : 'bg-gray-200 opacity-80'
+                } mb-2 py-5 px-5 shadow-md`}
+                onPress={() => startWatching(item)}>
+                <View className="flex w-full flex-row items-start justify-between">
+                  <View className="flex flex-row items-center justify-start max-w-[80%]">
+                    <VideoCameraIcon
+                      color={Colors.text}
+                      width={20}
+                      height={20}
+                      style={{marginRight: 5}}
+                    />
+                    <Text className="text-md font-bold text-black font-now">
+                      {item.title}
+                    </Text>
+                  </View>
+                  {item.status === 'NON_WATCHED' ? (
+                    <LockClosedIcon
+                      color={Colors.text}
+                      width={20}
+                      height={20}
+                    />
+                  ) : item.status === 'WATCHED' ? (
+                    <CheckBadgeIcon color={'#22c55e'} width={20} height={20} />
+                  ) : null}
+                </View>
+                {item?.status === 'PRESENT' && (
+                  <View className="mt-4">
+                    <PrimaryButton
+                      size="sm"
+                      title={`${
+                        item.type === 'QUIZ' ? 'Take Quiz' : 'Start Watching'
+                      }`}
+                      onPress={() => startWatching(item)}
+                    />
+                  </View>
+                )}
+              </Pressable>
+            );
+          }}
+        />
+      </View>
+    );
+  };
+
+  const _updateSections = activeSections => {
+    setActiveSections(activeSections);
+  };
+
+  const getCourse = async () => {
+    setLoading(true);
+    try {
+      const response = await authAxios?.get(
+        `/enrollment/${enrolledCourse._id}`,
+      );
+      const r = response?.data.data;
+      const {module, stats} = r;
+      console.log('course', r.course);
+      setCourse(r.course);
+      setSECTIONS(module);
+      setVideoProgressData(stats);
+      setEnrollmentData(r.enrolledCourse);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      console.log('error', error);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getCourse();
+    }, []),
+  );
+
+  if (loading) {
+    return (
+      <SafeAreaView className="flex-1">
+        <View className="flex-1 items-center justify-center">
+          <ActivityIndicator color={Colors.primary} size="large" />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView className="flex-1">
+      <View className="px-5 pt-10">
+        <Pressable
+          className="flex-row items-center justify-between"
+          onPress={() => {
+            navigation.navigate('Courses');
+          }}>
+          <Text className="font-now text-xl text-black font-bold">
+            {course?.title}
+          </Text>
+          <ChevronDownIcon
+            style={{width: 20, height: 20}}
+            color={Colors.text}
+          />
+        </Pressable>
+        <View className="w-full bg-gray-300 rounded-md mt-3 h-3 overflow-hidden">
+          <View
+            className="bg-primary rounded-md h-full"
+            style={{
+              width: `${Number(videoProgressData.progress)}%`,
+            }}
+          />
+        </View>
+        <Text className="text-sm text-gray-500 font-now font-normal mt-2">
+          {course && truncate(course?.description, 150)}
+        </Text>
+        <Text className="mt-2 text-sm font-semibold bg-primary px-2 py-2 text-white rounded-md">
+          {enrollmentData?.points || 0} Points earned
+        </Text>
+      </View>
+      <View className="flex-1 bg-gray-100 px-5 mt-10">
+        <ScrollView>
+          <Accordion
+            activeSections={activeSections}
+            sections={SECTIONS}
+            renderSectionTitle={_renderSectionTitle}
+            renderHeader={_renderHeader}
+            renderContent={_renderContent}
+            onChange={_updateSections}
+            touchableComponent={Pressable}
+          />
+        </ScrollView>
+      </View>
+    </SafeAreaView>
+  );
+};
+
+export default Learn;
