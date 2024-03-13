@@ -123,7 +123,7 @@ const WelcomeScreen = () => {
     } catch (err: any) {
       console.log('err', err);
       const validationError = err?.response?.data?.data.data;
-      const messageError = err.response.data.data.message;
+      const messageError = err?.response?.data?.data?.message;
       const er = {} as any;
       if (validationError && Array.isArray(validationError)) {
         validationError.forEach((err: any) => {

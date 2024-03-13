@@ -196,7 +196,7 @@ const CoursesScreen = ({navigation}) => {
     <SafeAreaView className="flex-1 bg-gray-100">
       <ScrollView>
         <View className="bg-primary/10 px-5 py-4">
-          <View className="flex flex-row items-center justify-between mb-5">
+          <View className="flex flex-row items-center justify-between mb-5 mt-10">
             <View>
               {authState.user?.isPro && (
                 <Text className="bg-primary w-[45px] px-2 py-1 text-white inline font-now font-bold text-xs rounded-md">
@@ -232,18 +232,18 @@ const CoursesScreen = ({navigation}) => {
         </View>
         {presentEnrollmentCourse() && (
           <View className="px-5 py-4">
-            <View className="rounded-md p-3 bg-primary shadow-md">
+            <Pressable
+              onPress={() => openCourse(presentEnrollmentCourse())}
+              className="rounded-md p-3 bg-primary shadow-md">
               <View className="flex flex-row items-center justify-between">
                 <Text className="font-now font-bold text-white text-md">
                   Continue learning
                 </Text>
-                <Text className="font-now font-bold bg-white text-md text-primary rounded-full text-sm px-3 py-1">
+                <Text className="font-now font-bold text-md text-white rounded-full text-sm px-3 py-1">
                   {presentEnrollmentCourse().points} points earned
                 </Text>
               </View>
-              <Pressable
-                onPress={() => openCourse(presentEnrollmentCourse())}
-                className="rounded-md shadow-lg bg-white mr-3 w-full p-2 flex-row mb-3 mt-3 relative">
+              <View className="rounded-md shadow-lg bg-white mr-3 w-full p-2 flex-row mb-3 mt-3 relative">
                 <Image
                   source={{uri: presentEnrollmentCourse().image}}
                   resizeMode="cover"
@@ -259,8 +259,8 @@ const CoursesScreen = ({navigation}) => {
                     {truncate(presentEnrollmentCourse().description, 80)}
                   </Text>
                 </View>
-              </Pressable>
-            </View>
+              </View>
+            </Pressable>
           </View>
         )}
 
@@ -390,45 +390,49 @@ const CoursesScreen = ({navigation}) => {
         enablePanDownToClose={true}
         backdropComponent={renderBackdrop}>
         {selectedCourse && (
-          <BottomSheetScrollView>
-            <View className="p-5 relative">
-              {isEnrolledInCourse() && (
-                <Text className="z-10 text-white rounded-full absolute top-8 right-8 bg-primary py-2 px-4 text-xs">
-                  {isEnrolledInCourse()?.points} points earned
-                </Text>
-              )}
+          <View style={{flex: 1}}>
+            <BottomSheetScrollView>
+              <View className="p-5 relative">
+                {isEnrolledInCourse() && (
+                  <Text className="z-10 text-white rounded-full absolute top-8 right-8 bg-primary py-2 px-4 text-xs">
+                    {isEnrolledInCourse()?.points} points earned
+                  </Text>
+                )}
 
-              <Image
-                source={{uri: selectedCourse?.image}}
-                resizeMode="cover"
-                className="w-full h-60 rounded-md"
-              />
-              <View className="mt-4 flex-row pb-2">
-                <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded">
-                  {selectedCourse?.tags?.lessons || 0} lessons
+                <Image
+                  source={{uri: selectedCourse?.image}}
+                  resizeMode="cover"
+                  className="w-full h-60 rounded-md"
+                />
+                <View className="mt-4 flex-row pb-2">
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded">
+                    {selectedCourse?.tags?.lessons || 0} lessons
+                  </Text>
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded ml-2">
+                    {selectedCourse?.tags?.hours} hours
+                  </Text>
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded ml-2">
+                    Beginner
+                  </Text>
+                </View>
+                <Text className="text-2xl font-now font-bold text-black">
+                  {selectedCourse?.title}
                 </Text>
-                <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded ml-2">
-                  {selectedCourse?.tags?.hours} hours
-                </Text>
-                <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded ml-2">
-                  Beginner
+                <Text className="text-sm mt-1 font-now font-normal text-gray-500">
+                  {selectedCourse?.description}
                 </Text>
               </View>
-              <Text className="text-2xl font-now font-bold text-black">
-                {selectedCourse?.title}
-              </Text>
-              <Text className="text-sm mt-1 font-now font-normal text-gray-500">
-                {selectedCourse?.description}
-              </Text>
+            </BottomSheetScrollView>
+            <View className="px-5 pb-5">
               {isEnrolledInCourse() ? (
                 <View>
-                  <View className="bg-green-50 p-4 my-4">
+                  <View className="bg-green-50 p-4 my-2">
                     <Text className="font-medium text-clip font-now  text-green-500">
                       You have enrolled in this course
                     </Text>
                   </View>
                   <PrimaryButton
-                    title="Start Learning"
+                    title="Go to Course"
                     wrapperClassNames="mt-1"
                     size="md"
                     onPress={startLearning}
@@ -444,7 +448,7 @@ const CoursesScreen = ({navigation}) => {
                 />
               )}
             </View>
-          </BottomSheetScrollView>
+          </View>
         )}
       </BottomSheet>
     </SafeAreaView>

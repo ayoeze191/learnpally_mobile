@@ -71,11 +71,11 @@ const Learn = ({route, navigation}) => {
             <PlayIcon color={Colors.white} width={20} height={20} />
           )}
         </View>
-        <View className="flex-row max-w-[80%] -mt-1">
+        <View className="flex-row -mt-1 flex-1">
           <Text
             className={`font-now ${
               content.title.length > 30 ? 'text-lg' : 'text-xl'
-            } text-xl font-bold text-black`}>
+            } text-xl font-bold text-black flex-1`}>
             {content.title}
           </Text>
         </View>
@@ -116,7 +116,7 @@ const Learn = ({route, navigation}) => {
                       height={20}
                       style={{marginRight: 5}}
                     />
-                    <Text className="text-md font-bold text-black font-now">
+                    <Text className="text-md font-bold text-black font-now flex-1">
                       {item.title}
                     </Text>
                   </View>

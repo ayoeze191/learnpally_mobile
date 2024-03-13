@@ -6,6 +6,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {
   ActivityIndicator,
   Dimensions,
+  Pressable,
   SafeAreaView,
   StatusBar,
   Text,
@@ -13,26 +14,28 @@ import {
   View,
 } from 'react-native';
 import {createThumbnail} from 'react-native-create-thumbnail';
-import {ChevronDownIcon} from 'react-native-heroicons/solid';
+import {ChevronLeftIcon} from 'react-native-heroicons/solid';
 import Toast from 'react-native-simple-toast';
 import convertToProxyURL from 'react-native-video-cache';
-import VideoPlayer from '../../components/VideoPlayer';
 import {StyleSheet} from 'react-native';
 import Orientation from 'react-native-orientation-locker';
 import {Colors} from '../../theme/shared';
 import {useAxios} from '../../content/AxiosContext';
+import Video, {VideoRef} from 'react-native-video';
+import {getMinutesSecondsFromMilliseconds} from '../../components/VideoPlayer/utils';
+import Slider from '@react-native-community/slider';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 
 const POINTS = 50;
 
 const height = Dimensions.get('window').width;
 const width = Dimensions.get('window').height;
 
-console.log({height, width});
-
 const TakeVIdeo = ({route, navigation}) => {
   useKeepAwake();
 
-  const refVideo = useRef(null);
+  const refVideo = React.createRef<VideoRef>();
   const videoSpeeds = [0.75, 1.0, 1.25, 1.5];
   const [videoSpeed, setVideoSpeed] = useState(1);
   const [isReady, setIsReady] = useState(false);
@@ -40,6 +43,14 @@ const TakeVIdeo = ({route, navigation}) => {
   const [isPast75, setIsPast75] = useState(false);
   const [thumbnail, setThumbnail] = useState(null);
   const {authAxios} = useAxios();
+  const [videoStatus, setVideoStatus] = useState({
+    presentTime: 0,
+    isPlaying: true,
+    totalTime: 0,
+    currentPercentage: 0,
+  });
+  const [showControls, setShowControls] = useState(true);
+  const [updatingCourse, setUpdatingCourse] = useState(false);
 
   useEffect(() => {
     setIsReady(false);
@@ -81,8 +92,9 @@ const TakeVIdeo = ({route, navigation}) => {
   }, []);
 
   const handleOrientation = (orientation: string) => {
-    console.log({orientation});
+    // console.log({orientation});
     if (orientation !== 'LANDSCAPE-LEFT' && orientation !== 'LANDSCAPE-RIGHT') {
+      // Orientation.unlockAllOrientations();
       Orientation.lockToLandscapeLeft();
     }
   };
@@ -90,36 +102,110 @@ const TakeVIdeo = ({route, navigation}) => {
   const handleVideoSpeed = () => {
     const index = videoSpeeds.indexOf(videoSpeed);
     const speed = videoSpeeds[index + 1] || videoSpeeds[0];
-    const currentVideoTime = refVideo.current.positionMillis;
     setVideoSpeed(speed);
     refVideo.current.rate = speed;
-    refVideo.current.setPositionAsync(currentVideoTime);
+  };
+
+  const handlePauseNPlay = async () => {
+    if (videoStatus.isPlaying) {
+      setVideoStatus(prev => ({
+        ...prev,
+        isPlaying: false,
+      }));
+    } else {
+      setVideoStatus(prev => ({
+        ...prev,
+        isPlaying: true,
+      }));
+    }
+  };
+
+  const forward15Seconds = async () => {
+    if (lockControl) {
+      Toast.show(
+        'You can forward the video after watching 75% of the video',
+        Toast.LONG,
+      );
+      return;
+    }
+    if (refVideo !== null) {
+      setVideoStatus(prev => ({
+        ...prev,
+        isPlaying: false,
+      }));
+      const position = refVideo.current.seek(
+        videoStatus.presentTime / 1000 + 15,
+      );
+      refVideo.current.seek(position);
+      setVideoStatus(prev => ({
+        ...prev,
+        presentTime: position * 1000,
+      }));
+      setVideoStatus(prev => ({
+        ...prev,
+        isPlaying: true,
+      }));
+    }
+  };
+
+  const rewind15Seconds = async () => {
+    if (refVideo !== null) {
+      setVideoStatus(prev => ({
+        ...prev,
+        isPlaying: false,
+      }));
+      const position = refVideo.current.seek(
+        videoStatus.presentTime / 1000 - 15,
+      );
+      refVideo.current.seek(position);
+      setVideoStatus(prev => ({
+        ...prev,
+        presentTime: position * 1000,
+        isPlaying: true,
+      }));
+    }
   };
 
   const onPlaybackStatusUpdate = async playbackStatus => {
-    const {durationMillis, positionMillis} = playbackStatus;
+    const {currentTime, seekableDuration} = playbackStatus;
+
+    const positionMillis = currentTime * 1000;
+    const durationMillis = seekableDuration * 1000;
 
     const isDurationPast75Percent = positionMillis / durationMillis > 0.85;
 
-    if (isDurationPast75Percent && !isPast75) {
+    if (isDurationPast75Percent && !isPast75 && !updatingCourse) {
+      setUpdatingCourse(true);
+
       Toast.show(
         'Awesome! You have completed this video. Playback is now enabled',
         Toast.LONG,
       );
 
       const data = route.params.enrolledData;
+
       const points = data.points || 0;
       const takenLessons = data.takenLessons || [];
 
-      const presentLessonId = route.params.lesson.id;
+      const presentLessonId = route.params.lesson._id;
 
-      const pointsToAdd = takenLessons.includes(presentLessonId) ? 0 : POINTS;
+      console.log({presentLessonId, t: data.takenLessons});
+
+      const pointsToAdd = data.takenLessons.includes(presentLessonId)
+        ? 0
+        : POINTS;
       if (!takenLessons.includes(presentLessonId)) {
         takenLessons.push(presentLessonId);
       }
 
+      // const payload = {
+      //   enrollId: route.params.enrolledCourseId,
+      //   points: points + pointsToAdd,
+      //   takenLessons,
+      // };
+
       // update the points and takenLessons
-      await authAxios?.post('/enrollments/update', {
+      await authAxios?.patch('/enrollment/update-enroll', {
         enrollId: route.params.enrolledCourseId,
         points: points + pointsToAdd,
         takenLessons,
@@ -127,14 +213,21 @@ const TakeVIdeo = ({route, navigation}) => {
 
       setIsPast75(true);
       setLockControl(false);
+
+      setUpdatingCourse(false);
     }
 
-    if (playbackStatus.didJustFinish) {
-      setTimeout(() => {
-        navigation.goBack();
-      }, 2000);
-    }
+    setVideoStatus(prev => ({
+      ...prev,
+      presentTime: positionMillis,
+      totalTime: durationMillis,
+      currentPercentage: (positionMillis / durationMillis) * 100,
+    }));
   };
+
+  useEffect(() => {
+    // console.log({videoStatus});
+  }, [videoStatus]);
 
   if (!isReady) {
     return (
@@ -146,61 +239,119 @@ const TakeVIdeo = ({route, navigation}) => {
 
   return (
     <SafeAreaView>
-      <View className="relative">
-        <VideoPlayer
-          style={styles.fullScreenVideo}
-          videoProps={{
-            ref: refVideo,
-            source: {
-              uri: convertToProxyURL(route.params.lesson.link),
-            },
-            resizeMode: 'cover',
-            isLooping: false,
-            rate: videoSpeed,
-            shouldPlay: true,
-            muted: false,
-            shouldCorrectPitch: true,
-            posterSource: {
-              uri: thumbnail,
-            },
-            style: {
-              height: height,
-              width: width,
-            },
-            canSkip: isPast75,
-            onPlaybackStatusUpdate: onPlaybackStatusUpdate,
+      <View className="relative w-full h-full flex items-start justify-start">
+        <Video
+          ref={refVideo}
+          controls={false}
+          className="w-full h-full"
+          resizeMode="cover"
+          poster={thumbnail || ''}
+          posterResizeMode="cover"
+          muted={false}
+          source={{
+            uri: convertToProxyURL(route.params.lesson.link),
           }}
-          playbackCallback={onPlaybackStatusUpdate}
-          slider={{
-            visible: true,
-            thumbTintColor: Colors.accent,
-            minimumTrackTintColor: Colors.accent,
-            maximumTrackTintColor: Colors.text,
-            disabled: lockControl,
+          onEnd={() => {
+            console.log('Video Ended');
+            navigation.goBack();
           }}
-          fullscreen={{
-            visible: false,
-          }}
-          timeVisible={true}
-          header={
-            <View className="flex flex-row items-center justify-between py-5 px-5 w-full">
-              <TouchableOpacity
-                onPress={() => {
-                  navigation.goBack();
-                }}>
-                <ChevronDownIcon color={'#fff'} width={20} height={20} />
-              </TouchableOpacity>
-              <Text className="text-white text-sm truncate font-now">
-                {route.params.lesson.title}
-              </Text>
-              <TouchableOpacity onPress={handleVideoSpeed}>
-                <Text className="text-white font-now text-xs font-normal uppercase">
-                  {videoSpeed}x
-                </Text>
-              </TouchableOpacity>
-            </View>
-          }
+          onError={error => console.log({error})}
+          onProgress={onPlaybackStatusUpdate}
+          paused={!videoStatus.isPlaying}
         />
+        <Pressable
+          onPress={() => setShowControls(prev => !prev)}
+          className={`absolute inset-0 w-full h-full flex flex-col justify-between items-center`}>
+          <View
+            className={`flex flex-row items-center justify-between py-5 px-5 w-full bg-black/80 ${
+              showControls ? 'opacity-100' : 'opacity-0'
+            }`}>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.goBack();
+              }}>
+              <ChevronLeftIcon color={'#fff'} width={22} height={22} />
+            </TouchableOpacity>
+            <Text className="text-white text-sm truncate font-now font-semibold">
+              {route.params.lesson.title}
+            </Text>
+            <TouchableOpacity onPress={handleVideoSpeed}>
+              <Text className="text-white font-now text-sm font-normal uppercase">
+                {videoSpeed}x
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <View
+            className={`flex flex-row items-center justify-between w-8/12 ${
+              showControls ? 'opacity-100' : 'opacity-0'
+            }`}>
+            <TouchableOpacity onPress={rewind15Seconds}>
+              <View className="bg-black/80 p-5 rounded-full">
+                <MaterialCommunityIcons
+                  name={'rewind-15'}
+                  size={45}
+                  color={'#fff'}
+                />
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={handlePauseNPlay}>
+              <View className="bg-black/80 p-5 rounded-full">
+                <MaterialIcons
+                  name={videoStatus.isPlaying ? 'pause' : 'play-arrow'}
+                  size={45}
+                  color={'#fff'}
+                />
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={forward15Seconds}>
+              <View className="bg-black/80 p-5 rounded-full">
+                <MaterialCommunityIcons
+                  name={'fast-forward-15'}
+                  size={45}
+                  color={'#fff'}
+                />
+              </View>
+            </TouchableOpacity>
+          </View>
+          <View
+            className={`w-full py-4 flex items-center justify-start flex-row px-5 bg-black/80 ${
+              showControls ? 'opacity-100' : 'opacity-0'
+            }`}>
+            <Text className="font-now font-semibold text-white">
+              {getMinutesSecondsFromMilliseconds(videoStatus.presentTime || 0)}
+            </Text>
+            <Slider
+              value={videoStatus.currentPercentage}
+              onSlidingStart={() => {
+                setVideoStatus(prev => ({
+                  ...prev,
+                  isPlaying: false,
+                }));
+              }}
+              onSlidingComplete={async e => {
+                console.log({e});
+                const position = (e / 100) * videoStatus.totalTime;
+                console.log({position});
+                refVideo.current.seek(position / 1000);
+                setVideoStatus(prev => ({
+                  ...prev,
+                  presentTime: position,
+                  isPlaying: true,
+                }));
+              }}
+              style={{width: '100%', flex: 1}}
+              minimumTrackTintColor={Colors.accent}
+              maximumTrackTintColor={Colors.background}
+              thumbTintColor={Colors.accent}
+              minimumValue={0}
+              maximumValue={100}
+              disabled={lockControl}
+            />
+            <Text className="font-now font-semibold text-white">
+              {getMinutesSecondsFromMilliseconds(videoStatus.totalTime || 0)}
+            </Text>
+          </View>
+        </Pressable>
       </View>
     </SafeAreaView>
   );

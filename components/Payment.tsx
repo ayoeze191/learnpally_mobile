@@ -12,6 +12,14 @@ import mathBackground from '../assets/images/mathBackground.png';
 import Toast from 'react-native-simple-toast';
 import {useAxios} from '../content/AxiosContext';
 
+const getAmount = (type: 'yearly' | 'monthly', country: string | undefined) => {
+  if (country === 'Nigeria') {
+    return type === 'yearly' ? 11400 : 2850;
+  } else {
+    return type === 'yearly' ? 11.99 : 2.99;
+  }
+};
+
 const PaymentModal = () => {
   const {authState, setUser} = useAuth();
   const isVisible = usePaymentStore(state => state.isModalVisible);
@@ -67,7 +75,9 @@ const PaymentModal = () => {
 
   return (
     isVisible && (
-      <View className="absolute h-full w-full flex items-center justify-end bg-black/80 z-50">
+      <Pressable
+        onPress={toggleModal}
+        className="absolute h-full w-full flex items-center justify-end bg-black/80 z-50">
         <View className="bg-primary w-full p-5 rounded-md h-[90%]">
           <Image
             source={mathBackground}
@@ -143,8 +153,14 @@ const PaymentModal = () => {
             <PayWithFlutterwave
               onRedirect={handleOnRedirect}
               options={{
-                amount: activeTab === 'yearly' ? 11400 : 2850,
-                currency: 'NGN',
+                amount: getAmount(
+                  activeTab,
+                  authState.user?.countryOfResidence,
+                ),
+                currency:
+                  authState.user?.countryOfResidence === 'Nigeria'
+                    ? 'NGN'
+                    : 'USD',
                 payment_options: 'card',
                 tx_ref: generateTransactionRef(12),
                 authorization:
@@ -179,7 +195,7 @@ const PaymentModal = () => {
             </Pressable>
           </View>
         </View>
-      </View>
+      </Pressable>
     )
   );
 };

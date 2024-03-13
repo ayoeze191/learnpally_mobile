@@ -59,15 +59,15 @@ const VideoPlayer = (tempProps: Props) => {
     videoHeight = videoWidth / screenRatio;
   }
 
-  useEffect(() => {
-    return () => {
-      if (playbackInstance) {
-        playbackInstance.setStatusAsync({
-          shouldPlay: false,
-        });
-      }
-    };
-  }, []);
+  // useEffect(() => {
+  //   return () => {
+  //     if (playbackInstance) {
+  //       playbackInstance.setStatusAsync({
+  //         shouldPlay: false,
+  //       });
+  //     }
+  //   };
+  // }, []);
 
   useEffect(() => {
     if (!props.videoProps.source) {
@@ -132,9 +132,22 @@ const VideoPlayer = (tempProps: Props) => {
   };
 
   const updatePlaybackCallback = status => {
-    console.log(status);
 
+    // {"currentTime": 740.751, "playableDuration": 745.8, "seekableDuration": 745.8}
     props.playbackCallback(status);
+
+    setPlaybackInstanceInfo({
+      position: status.currentTime,
+      duration: status.seekableDuration,
+      state:
+        status.currentTime === status.seekableDuration
+          ? PlaybackStates.Ended
+          : status.isBuffering
+          ? PlaybackStates.Buffering
+          : status.isPlaying
+          ? PlaybackStates.Playing
+          : PlaybackStates.Paused,
+    });
 
     if (status.isLoaded) {
       setPlaybackInstanceInfo({
