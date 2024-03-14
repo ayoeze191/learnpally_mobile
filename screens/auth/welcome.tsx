@@ -118,6 +118,7 @@ const WelcomeScreen = () => {
       });
       const loginData = req?.data.data;
       const {token, user} = loginData;
+      console.log('loginData', loginData);
       auth.login(token, user);
       // setLoading(false);
     } catch (err: any) {

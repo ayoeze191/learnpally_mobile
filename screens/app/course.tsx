@@ -10,6 +10,7 @@ import {
   Pressable,
   SafeAreaView,
   Text,
+  BackHandler,
   View,
 } from 'react-native';
 import Toast from 'react-native-simple-toast';
@@ -22,6 +23,8 @@ import useCourseStore from '../../state/courseStore';
 import truncate from '../../utils/truncate';
 import {PrimaryButton} from '../../components/Button';
 import usePaymentStore from '../../state/paymentStore';
+import useGlobalLoader from '../../state/globalLoader';
+import {useFocusEffect} from '@react-navigation/native';
 
 const {width} = Dimensions.get('window');
 
@@ -53,6 +56,7 @@ const CoursesScreen = ({navigation}) => {
   const [selectedCourse, setSelectedCourse] = useState('');
   const [enrollingInCourse, setEnrollingInCourse] = useState(false);
   const togglePaymentModel = usePaymentStore(state => state.toggleModalVisible);
+  const globalLoader = useGlobalLoader();
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -133,11 +137,9 @@ const CoursesScreen = ({navigation}) => {
     const isPro = authState.user?.isPro?.status;
     const enrolledCourse = presentEnrollmentCourse();
 
-    console.log('enrolledCourse', enrolledCourse);
-    console.log('isPro', isPro);
-
     if (isPro) {
       setEnrollingInCourse(true);
+      globalLoader.set(true);
       try {
         const req = await authAxios?.post('/enrollment/enroll', {
           courseId: selectedCourse?._id,
@@ -147,18 +149,22 @@ const CoursesScreen = ({navigation}) => {
         setEnrolledCourses(enrollmentInfo.data);
         Toast.show('Enrolled in course successfully 🎊', Toast.LONG);
         setEnrollingInCourse(false);
+        globalLoader.set(false);
       } catch (error) {
         if (error?.response?.data?.data?.message) {
           Toast.show(error?.response?.data?.data?.message, Toast.LONG);
         } else {
           Toast.show('An error occurred while enrolling in course', Toast.LONG);
         }
+        setEnrollingInCourse(false);
+        globalLoader.set(false);
       }
     } else if (
       (!isPro && enrolledCourse === null) ||
       enrolledCourse === undefined
     ) {
       setEnrollingInCourse(true);
+      globalLoader.set(true);
       try {
         const req = await authAxios?.post('/enrollment/enroll', {
           courseId: selectedCourse?._id,
@@ -168,12 +174,15 @@ const CoursesScreen = ({navigation}) => {
         setEnrolledCourses(enrollmentInfo.data);
         Toast.show('Enrolled in course successfully 🎊', Toast.LONG);
         setEnrollingInCourse(false);
+        globalLoader.set(false);
       } catch (error) {
         if (error?.response?.data?.data?.message) {
           Toast.show(error?.response?.data?.data?.message, Toast.LONG);
         } else {
           Toast.show('An error occurred while enrolling in course', Toast.LONG);
         }
+        setEnrollingInCourse(false);
+        globalLoader.set(false);
       }
     } else {
       togglePaymentModel();
@@ -192,13 +201,32 @@ const CoursesScreen = ({navigation}) => {
     }
   }, []);
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        if (selectedCourse) {
+          closeCourse();
+          return true;
+        }
+        return false;
+      };
+
+      const subscription = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress,
+      );
+
+      return () => subscription.remove();
+    }, [selectedCourse]),
+  );
+
   return (
     <SafeAreaView className="flex-1 bg-gray-100">
       <ScrollView>
         <View className="bg-primary/10 px-5 py-4">
           <View className="flex flex-row items-center justify-between mb-5 mt-10">
             <View>
-              {authState.user?.isPro && (
+              {authState.user?.isPro?.status && (
                 <Text className="bg-primary w-[45px] px-2 py-1 text-white inline font-now font-bold text-xs rounded-md">
                   PRO
                 </Text>

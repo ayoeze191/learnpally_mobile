@@ -6,6 +6,7 @@ import NavigationIndex from './navigation';
 import {AuthProvider} from './content/AuthContext';
 import {AxiosProvider} from './content/AxiosContext';
 import PaymentModal from './components/Payment';
+import GlobalLoader from './components/GlobalLoader';
 
 function App(): React.JSX.Element {
   return (
@@ -14,6 +15,7 @@ function App(): React.JSX.Element {
         <AxiosProvider>
           <NavigationIndex />
           <PaymentModal />
+          <GlobalLoader />
         </AxiosProvider>
       </AuthProvider>
     </GestureHandlerRootView>
