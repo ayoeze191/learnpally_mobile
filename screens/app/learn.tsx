@@ -40,7 +40,6 @@ const Learn = ({route, navigation}) => {
   });
 
   const startWatching = async item => {
-
     const enrolledCourseId = route.params.enrolledCourse._id;
 
     console.log('enrolledCourseId', enrolledCourseId);
@@ -220,8 +219,8 @@ const Learn = ({route, navigation}) => {
           {enrollmentData?.points || 0} Points earned
         </Text>
       </View>
-      <View className="flex-1 bg-gray-100 px-5 mt-10">
-        <ScrollView>
+      <ScrollView className="flex-1 bg-gray-100 px-5 mt-10">
+        <View>
           <Accordion
             activeSections={activeSections}
             sections={SECTIONS}
@@ -231,8 +230,34 @@ const Learn = ({route, navigation}) => {
             onChange={_updateSections}
             touchableComponent={Pressable}
           />
-        </ScrollView>
-      </View>
+        </View>
+        <Text className="text-center font-now font-bold text-gray-900 mb-2">
+          {videoProgressData.totalWatchedClasses} out of{' '}
+          {videoProgressData.totalClasses} classes watched
+        </Text>
+        <PrimaryButton
+          title="Request Certificate"
+          wrapperClassNames={`mb-1 p-4 ${
+            videoProgressData.totalClasses !==
+            videoProgressData.totalWatchedClasses
+              ? 'bg-gray-300'
+              : 'bg-primary'
+          } `}
+          size="lg"
+          disabled={
+            videoProgressData.totalClasses !==
+            videoProgressData.totalWatchedClasses
+          }
+          onPress={() => {
+            navigation.navigate('Certificate', {
+              enrolledCourseId: enrolledCourse._id,
+            });
+          }}
+        />
+        <Text className="text-sm font-now text-gray-600 mb-10 ">
+          You can download your certificate after completing the course
+        </Text>
+      </ScrollView>
     </SafeAreaView>
   );
 };
