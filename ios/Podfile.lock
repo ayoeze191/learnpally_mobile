@@ -71,6 +71,10 @@ PODS:
   - hermes-engine (0.73.4):
     - hermes-engine/Pre-built (= 0.73.4)
   - hermes-engine/Pre-built (0.73.4)
+  - KTVCocoaHTTPServer (1.0.0):
+    - CocoaAsyncSocket
+  - KTVHTTPCache (2.0.1):
+    - KTVCocoaHTTPServer
   - libevent (2.1.12)
   - OpenSSL-Universal (1.1.1100)
   - RCT-Folly (2022.05.16.00):
@@ -944,14 +948,34 @@ PODS:
   - React-Mapbuffer (0.73.4):
     - glog
     - React-debug
+  - react-native-create-thumbnail (2.0.0):
+    - React-Core
+  - react-native-encrypted-storage (4.0.3):
+    - React-Core
+  - react-native-keep-awake (1.2.3):
+    - React-Core
   - react-native-orientation-locker (1.6.0):
     - React-Core
+  - react-native-paystack-webview (4.1.4):
+    - React
   - react-native-safe-area-context (4.9.0):
     - React-Core
   - react-native-simple-toast (3.2.0):
     - React-Core
     - Toast (~> 4)
   - react-native-slider (4.5.0):
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
+    - React-Core
+  - react-native-video (5.2.1):
+    - React-Core
+    - react-native-video/Video (= 5.2.1)
+  - react-native-video-cache (2.7.4):
+    - KTVHTTPCache (~> 2.0.0)
+    - React
+  - react-native-video/Video (5.2.1):
+    - React-Core
+  - react-native-webview (13.8.2):
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
@@ -1141,7 +1165,47 @@ PODS:
     - React-Core
   - RNSVG (14.1.0):
     - React-Core
+  - RNVectorIcons (10.0.3):
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
+    - React-Core
   - SocketRocket (0.6.1)
+  - Stripe (23.21.0):
+    - StripeApplePay (= 23.21.0)
+    - StripeCore (= 23.21.0)
+    - StripePayments (= 23.21.0)
+    - StripePaymentsUI (= 23.21.0)
+    - StripeUICore (= 23.21.0)
+  - stripe-react-native (0.36.0):
+    - React-Core
+    - Stripe (~> 23.21.0)
+    - StripeApplePay (~> 23.21.0)
+    - StripeFinancialConnections (~> 23.21.0)
+    - StripePayments (~> 23.21.0)
+    - StripePaymentSheet (~> 23.21.0)
+    - StripePaymentsUI (~> 23.21.0)
+  - StripeApplePay (23.21.0):
+    - StripeCore (= 23.21.0)
+  - StripeCore (23.21.0)
+  - StripeFinancialConnections (23.21.0):
+    - StripeCore (= 23.21.0)
+    - StripeUICore (= 23.21.0)
+  - StripePayments (23.21.0):
+    - StripeCore (= 23.21.0)
+    - StripePayments/Stripe3DS2 (= 23.21.0)
+  - StripePayments/Stripe3DS2 (23.21.0):
+    - StripeCore (= 23.21.0)
+  - StripePaymentSheet (23.21.0):
+    - StripeApplePay (= 23.21.0)
+    - StripeCore (= 23.21.0)
+    - StripePayments (= 23.21.0)
+    - StripePaymentsUI (= 23.21.0)
+  - StripePaymentsUI (23.21.0):
+    - StripeCore (= 23.21.0)
+    - StripePayments (= 23.21.0)
+    - StripeUICore (= 23.21.0)
+  - StripeUICore (23.21.0):
+    - StripeCore (= 23.21.0)
   - Toast (4.1.0)
   - Yoga (1.14.0)
 
@@ -1198,10 +1262,17 @@ DEPENDENCIES:
   - React-jsinspector (from `../node_modules/react-native/ReactCommon/jsinspector-modern`)
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
   - React-Mapbuffer (from `../node_modules/react-native/ReactCommon`)
+  - react-native-create-thumbnail (from `../node_modules/react-native-create-thumbnail`)
+  - react-native-encrypted-storage (from `../node_modules/react-native-encrypted-storage`)
+  - "react-native-keep-awake (from `../node_modules/@sayem314/react-native-keep-awake`)"
   - react-native-orientation-locker (from `../node_modules/react-native-orientation-locker`)
+  - react-native-paystack-webview (from `../node_modules/react-native-paystack-webview`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-simple-toast (from `../node_modules/react-native-simple-toast`)
   - "react-native-slider (from `../node_modules/@react-native-community/slider`)"
+  - react-native-video (from `../node_modules/react-native-video`)
+  - react-native-video-cache (from `../node_modules/react-native-video-cache`)
+  - react-native-webview (from `../node_modules/react-native-webview`)
   - React-nativeconfig (from `../node_modules/react-native/ReactCommon`)
   - React-NativeModulesApple (from `../node_modules/react-native/ReactCommon/react/nativemodule/core/platform/ios`)
   - React-perflogger (from `../node_modules/react-native/ReactCommon/reactperflogger`)
@@ -1228,6 +1299,8 @@ DEPENDENCIES:
   - RNReanimated (from `../node_modules/react-native-reanimated`)
   - RNScreens (from `../node_modules/react-native-screens`)
   - RNSVG (from `../node_modules/react-native-svg`)
+  - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
+  - "stripe-react-native (from `../node_modules/@stripe/stripe-react-native`)"
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -1242,9 +1315,19 @@ SPEC REPOS:
     - Flipper-PeerTalk
     - FlipperKit
     - fmt
+    - KTVCocoaHTTPServer
+    - KTVHTTPCache
     - libevent
     - OpenSSL-Universal
     - SocketRocket
+    - Stripe
+    - StripeApplePay
+    - StripeCore
+    - StripeFinancialConnections
+    - StripePayments
+    - StripePaymentSheet
+    - StripePaymentsUI
+    - StripeUICore
     - Toast
 
 EXTERNAL SOURCES:
@@ -1303,14 +1386,28 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/logger"
   React-Mapbuffer:
     :path: "../node_modules/react-native/ReactCommon"
+  react-native-create-thumbnail:
+    :path: "../node_modules/react-native-create-thumbnail"
+  react-native-encrypted-storage:
+    :path: "../node_modules/react-native-encrypted-storage"
+  react-native-keep-awake:
+    :path: "../node_modules/@sayem314/react-native-keep-awake"
   react-native-orientation-locker:
     :path: "../node_modules/react-native-orientation-locker"
+  react-native-paystack-webview:
+    :path: "../node_modules/react-native-paystack-webview"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
   react-native-simple-toast:
     :path: "../node_modules/react-native-simple-toast"
   react-native-slider:
     :path: "../node_modules/@react-native-community/slider"
+  react-native-video:
+    :path: "../node_modules/react-native-video"
+  react-native-video-cache:
+    :path: "../node_modules/react-native-video-cache"
+  react-native-webview:
+    :path: "../node_modules/react-native-webview"
   React-nativeconfig:
     :path: "../node_modules/react-native/ReactCommon"
   React-NativeModulesApple:
@@ -1363,6 +1460,10 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-screens"
   RNSVG:
     :path: "../node_modules/react-native-svg"
+  RNVectorIcons:
+    :path: "../node_modules/react-native-vector-icons"
+  stripe-react-native:
+    :path: "../node_modules/@stripe/stripe-react-native"
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
@@ -1383,6 +1484,8 @@ SPEC CHECKSUMS:
   fmt: ff9d55029c625d3757ed641535fd4a75fedc7ce9
   glog: c5d68082e772fa1c511173d6b30a9de2c05a69a2
   hermes-engine: b2669ce35fc4ac14f523b307aff8896799829fe2
+  KTVCocoaHTTPServer: df8d7b861e603ff8037e9b2138aca2563a6b768d
+  KTVHTTPCache: 588c3eb16f6bd1e6fde1e230dabfb7bd4e490a4d
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
   OpenSSL-Universal: ebc357f1e6bc71fa463ccb2fe676756aff50e88c
   RCT-Folly: 7169b2b1c44399c76a47b5deaaba715eeeb476c0
@@ -1406,10 +1509,17 @@ SPEC CHECKSUMS:
   React-jsinspector: 9ac353eccf6ab54d1e0a33862ba91221d1e88460
   React-logger: 0a57b68dd2aec7ff738195f081f0520724b35dab
   React-Mapbuffer: 63913773ed7f96b814a2521e13e6d010282096ad
+  react-native-create-thumbnail: ab55d24aea01723cf386f18b0b542aabb1982f27
+  react-native-encrypted-storage: db300a3f2f0aba1e818417c1c0a6be549038deb7
+  react-native-keep-awake: 5cfb49d1b2ee4321b2ffbc651e2d6d64d6f66772
   react-native-orientation-locker: 4409c5b12b65f942e75449872b4f078b6f27af81
+  react-native-paystack-webview: db1cbcc4aee27f1d6a05f90f8569a54508e6b19b
   react-native-safe-area-context: b97eb6f9e3b7f437806c2ce5983f479f8eb5de4b
   react-native-simple-toast: 2079d417c52fc3ca295edba094d5632f7720e68d
   react-native-slider: 7d387c7e8dd0b4c12bf49c975c8666435f082a33
+  react-native-video: c26780b224543c62d5e1b2a7244a5cd1b50e8253
+  react-native-video-cache: 8300762bd3fd1c3dd19b76ba5236ca35de1f4bf7
+  react-native-webview: cf835271e767f207e2d094275530b8690bdd777e
   React-nativeconfig: d7af5bae6da70fa15ce44f045621cf99ed24087c
   React-NativeModulesApple: 0123905d5699853ac68519607555a9a4f5c7b3ac
   React-perflogger: 8a1e1af5733004bdd91258dcefbde21e0d1faccd
@@ -1436,7 +1546,17 @@ SPEC CHECKSUMS:
   RNReanimated: 7d6d32f238f914f13d9d6fb45c0aef557f7f901e
   RNScreens: b582cb834dc4133307562e930e8fa914b8c04ef2
   RNSVG: ba3e7232f45e34b7b47e74472386cf4e1a676d0a
+  RNVectorIcons: 210f910e834e3485af40693ad4615c1ec22fc02b
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
+  Stripe: 5d149d9b473103c6711bc5d0fd8bc0f2e50d215c
+  stripe-react-native: ee7309aeca7aeb9cabeec8e1434c84f114fdf74b
+  StripeApplePay: b4865e933ac4b2edc767d4afc699dd75814b7601
+  StripeCore: 666c9e78f3312ca94942c6a233211c93c7fb5c67
+  StripeFinancialConnections: 4d7452853fffa6d8be95ed7b9528320029e2813d
+  StripePayments: 435b62da35fb34c02ddb25b333ea7877f9d3f8b1
+  StripePaymentSheet: d2bc63f5007d6c6a5abb26df2115e80a7ebbeb2b
+  StripePaymentsUI: 3dc51970de12e3fc0b69ffd4a4275b4fe1ba83e4
+  StripeUICore: 7e19c104efa6c1186f1c1fbe0f0ac71d5c0a0c80
   Toast: ec33c32b8688982cecc6348adeae667c1b9938da
   Yoga: 64cd2a583ead952b0315d5135bf39e053ae9be70
 
