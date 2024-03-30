@@ -22,9 +22,8 @@ const Certificate = ({navigation, route}) => {
 
     setLoading(true);
     try {
-      await authAxios?.post('/course/generate-certificate', {
+      await authAxios?.post('/course/request-certificate', {
         enrollmentId: enrolledCourseId,
-        nameOnCertificate: form.nameOnCertificate,
       });
       Toast.show('Certificate will be sent to your email', Toast.LONG);
       navigation.navigate('Courses');
@@ -50,20 +49,6 @@ const Certificate = ({navigation, route}) => {
         certificate. Please fill in the form below. Your certificate will be
         sent to your email.
       </Text>
-      <View className="w-full mt-8">
-        <UITextInput
-          wrapperClassNames="flex-shrink-0"
-          placeholder="Enter your name"
-          enterKeyHint="done"
-          inputMode="text"
-          value={form.nameOnCertificate}
-          onChangeText={text => setForm({...form, nameOnCertificate: text})}
-        />
-        <Text className="text-xs mt-1 font-now">
-          Enter the name you want to appear on the certificate. This can be your
-          full name or any other name you want to appear on the certificate.
-        </Text>
-      </View>
       <View>
         <PrimaryButton
           title="Request Certificate"

@@ -1,0 +1,87 @@
+import {View, Text, Pressable, Platform} from 'react-native';
+import React from 'react';
+import {UITextInput} from '../../components/Input';
+import {PrimaryButton} from '../../components/Button';
+import {ChevronLeftIcon} from 'react-native-heroicons/solid';
+import {useAxios} from '../../content/AxiosContext';
+
+import {useToast} from 'react-native-toast-notifications';
+import {useAuth} from '../../content/AuthContext';
+
+const VerifyEmail = ({navigation, route}) => {
+  const email = route.params.email;
+
+  const {authAxios} = useAxios();
+  const auth = useAuth();
+  const toast = useToast();
+
+  const [token, setToken] = React.useState('');
+  const [loading, setLoading] = React.useState(false);
+
+  const verifyEmail = async () => {
+    if (token === '' || token.length < 6) {
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const req = await authAxios?.post('/auth/verify-email', {
+        token,
+      });
+
+      toast.show('Email verified successfully', {
+        type: 'custom',
+      });
+
+      const loginData = req?.data.data;
+      const {user} = loginData;
+      auth.login(loginData.token, user);
+      setLoading(false);
+
+      setLoading(false);
+    } catch (error) {
+      console.log('Error requesting certificate', {error});
+      setLoading(false);
+    }
+  };
+
+  return (
+    <View className="bg-gray-100 p-4 mt-10">
+      <View className="flex flex-row items-center">
+        {Platform.OS === 'android' && (
+          <Pressable onPress={() => navigation.goBack()}>
+            <ChevronLeftIcon size={30} color="black" />
+          </Pressable>
+        )}
+        <Text className="font-now text-3xl font-bold text-black ml-4">
+          Verify Email
+        </Text>
+      </View>
+      <Text className="font-now text-gray-600 mt-2 leading-relaxed">
+        We've sent a verification email to your email address. Please check your
+        <Text className="font-medium">{email}</Text> inbox and click on the link
+        to verify your email.
+      </Text>
+      <View className="w-full mt-8">
+        <UITextInput
+          wrapperClassNames="flex-shrink-0"
+          placeholder="Enter OTP"
+          enterKeyHint="done"
+          inputMode="numeric"
+          value={token}
+          onChangeText={text => setToken(text)}
+        />
+      </View>
+      <View>
+        <PrimaryButton
+          onPress={verifyEmail}
+          title="Verify Email"
+          wrapperClassNames="mt-4"
+          loading={loading}
+        />
+      </View>
+    </View>
+  );
+};
+
+export default VerifyEmail;

@@ -62,7 +62,7 @@ const TakeVIdeo = ({route, navigation}) => {
     const enrolledData = route.params.enrolledData;
     const {takenLessons} = enrolledData;
 
-    if (takenLessons.includes(route.params.lesson.id)) {
+    if (takenLessons.includes(route.params.lesson._id)) {
       setIsPast75(true);
       setLockControl(false);
     }

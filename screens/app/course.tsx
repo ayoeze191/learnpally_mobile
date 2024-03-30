@@ -55,7 +55,7 @@ const CoursesScreen = ({navigation}) => {
   const bottomSheetRef = React.useRef<BottomSheet>(null);
   const [selectedCourse, setSelectedCourse] = useState('');
   const [enrollingInCourse, setEnrollingInCourse] = useState(false);
-  const togglePaymentModel = usePaymentStore(state => state.toggleModalVisible);
+  // const togglePaymentModel = usePaymentStore(state => state.toggleModalVisible);
   const globalLoader = useGlobalLoader();
 
   useEffect(() => {
@@ -134,72 +134,29 @@ const CoursesScreen = ({navigation}) => {
   };
 
   const enrollCourse = async () => {
-    const isPro = authState.user?.isPro?.status;
-    const enrolledCourse = presentEnrollmentCourse();
-
-    if (isPro) {
-      setEnrollingInCourse(true);
-      globalLoader.set(true);
-      try {
-        const req = await authAxios?.post('/enrollment/enroll', {
-          courseId: selectedCourse?._id,
-        });
-        const res = req?.data;
-        const enrollmentInfo = await getEnrollmentInfo(authAxios);
-        setEnrolledCourses(enrollmentInfo.data);
-        Toast.show('Enrolled in course successfully 🎊', Toast.LONG);
-        setEnrollingInCourse(false);
-        globalLoader.set(false);
-      } catch (error) {
-        if (error?.response?.data?.data?.message) {
-          Toast.show(error?.response?.data?.data?.message, Toast.LONG);
-        } else {
-          Toast.show('An error occurred while enrolling in course', Toast.LONG);
-        }
-        setEnrollingInCourse(false);
-        globalLoader.set(false);
+    setEnrollingInCourse(true);
+    globalLoader.set(true);
+    try {
+      const req = await authAxios?.post('/enrollment/enroll', {
+        courseId: selectedCourse?._id,
+      });
+      const res = req?.data;
+      const enrollmentInfo = await getEnrollmentInfo(authAxios);
+      setEnrolledCourses(enrollmentInfo.data);
+      Toast.show('Enrolled in course successfully 🎊', Toast.LONG);
+      setEnrollingInCourse(false);
+      globalLoader.set(false);
+    } catch (error) {
+      if (error?.response?.data?.data?.message) {
+        Toast.show(error?.response?.data?.data?.message, Toast.LONG);
+      } else {
+        Toast.show('An error occurred while enrolling in course', Toast.LONG);
       }
-    } else if (
-      (!isPro && enrolledCourse === null) ||
-      enrolledCourse === undefined
-    ) {
-      setEnrollingInCourse(true);
-      globalLoader.set(true);
-      try {
-        const req = await authAxios?.post('/enrollment/enroll', {
-          courseId: selectedCourse?._id,
-        });
-        const res = req?.data;
-        const enrollmentInfo = await getEnrollmentInfo(authAxios);
-        setEnrolledCourses(enrollmentInfo.data);
-        Toast.show('Enrolled in course successfully 🎊', Toast.LONG);
-        setEnrollingInCourse(false);
-        globalLoader.set(false);
-      } catch (error) {
-        if (error?.response?.data?.data?.message) {
-          Toast.show(error?.response?.data?.data?.message, Toast.LONG);
-        } else {
-          Toast.show('An error occurred while enrolling in course', Toast.LONG);
-        }
-        setEnrollingInCourse(false);
-        globalLoader.set(false);
-      }
-    } else {
-      togglePaymentModel();
-      return;
+      setEnrollingInCourse(false);
+      globalLoader.set(false);
     }
-
     setEnrollingInCourse(false);
   };
-
-  useEffect(() => {
-    const isProUser = authState.user?.isPro?.status;
-    if (!isProUser) {
-      setTimeout(() => {
-        togglePaymentModel();
-      }, 3000);
-    }
-  }, []);
 
   useFocusEffect(
     React.useCallback(() => {

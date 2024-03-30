@@ -1,6 +1,6 @@
 {
   "name": "learnpally",
-  "version": "0.0.4",
+  "version": "0.0.7",
   "private": true,
   "scripts": {
     "postversion": "react-native-version --never-amend",
@@ -32,6 +32,7 @@
     "react-native-encrypted-storage": "^4.0.3",
     "react-native-gesture-handler": "^2.15.0",
     "react-native-heroicons": "^4.0.0",
+    "react-native-keyboard-aware-scroll-view": "^0.9.5",
     "react-native-logs": "^5.1.0",
     "react-native-orientation-locker": "^1.6.0",
     "react-native-paystack-webview": "^4.1.4",
@@ -41,6 +42,7 @@
     "react-native-screens": "^3.29.0",
     "react-native-simple-toast": "^3.2.0",
     "react-native-svg": "^14.1.0",
+    "react-native-toast-notifications": "^3.4.0",
     "react-native-vector-icons": "^10.0.3",
     "react-native-video": "^5.2.1",
     "react-native-video-cache": "^2.7.4",

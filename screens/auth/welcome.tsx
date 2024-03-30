@@ -14,6 +14,7 @@ import {UIPicker} from '../../components/Input/UIPicker';
 import COUNTRIES from '../../assets/data/counties.json';
 import {useAxios} from '../../content/AxiosContext';
 import {useAuth} from '../../content/AuthContext';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const COUNTRIES_LIST = COUNTRIES.map(country => {
   return {
@@ -30,7 +31,7 @@ const defaultForm = {
   country: 'Nigeria',
 };
 
-const WelcomeScreen = () => {
+const WelcomeScreen = ({navigation}) => {
   const createAccountBottomRef = useRef<BottomSheet>(null);
   const loginBottomRef = useRef<BottomSheet>(null);
   const snapPoints = useMemo(() => ['1%', '60%'], []);
@@ -87,8 +88,7 @@ const WelcomeScreen = () => {
         countryOfResidence: form.country || 'Nigeria',
       });
       const loginData = req?.data.data;
-      const {token, user} = loginData;
-      auth.login(token, user);
+      navigation.navigate('verify-email', {email: loginData.email});
     } catch (err: any) {
       const validationError = err.response.data.data.data;
       const messageError = err.response.data.data.message;
@@ -120,7 +120,7 @@ const WelcomeScreen = () => {
       const {token, user} = loginData;
       console.log('loginData', loginData);
       auth.login(token, user);
-      // setLoading(false);
+      setLoading(false);
     } catch (err: any) {
       console.log('err', err);
       const validationError = err?.response?.data?.data.data;
@@ -131,7 +131,17 @@ const WelcomeScreen = () => {
           er[err.path] = err.message;
         });
       }
+      // console.log('er', er);
       setErrorMessage(messageError);
+      if (
+        messageError ===
+        "Email not verified. We've sent you a new verification code"
+      ) {
+        setTimeout(() => {
+          navigation.navigate('verify-email', {email: form.email});
+        }, 2500);
+      }
+
       setError(er);
       setLoading(false);
     }
@@ -181,7 +191,7 @@ const WelcomeScreen = () => {
           enablePanDownToClose={true}
           detached={true}>
           <BottomSheetScrollView>
-            <KeyboardAvoidingView className="px-5">
+            <KeyboardAwareScrollView className="px-5">
               <View className="mt-10" />
               <Text className="font-bold text-2xl text-black font-now">
                 Let's create your account!
@@ -261,7 +271,7 @@ const WelcomeScreen = () => {
                   <Text className="text-primary font-now">Login</Text>
                 </Pressable>
               </View>
-            </KeyboardAvoidingView>
+            </KeyboardAwareScrollView>
           </BottomSheetScrollView>
         </BottomSheet>
         <BottomSheet
@@ -271,7 +281,7 @@ const WelcomeScreen = () => {
           enablePanDownToClose={true}
           detached={true}>
           <BottomSheetScrollView>
-            <KeyboardAvoidingView className="px-5">
+            <KeyboardAwareScrollView className="px-5">
               <View className="mt-10" />
 
               <Text className="font-bold text-2xl text-black font-now">
@@ -322,7 +332,7 @@ const WelcomeScreen = () => {
                   <Text className="text-primary font-now">Create Account</Text>
                 </Pressable>
               </View>
-            </KeyboardAvoidingView>
+            </KeyboardAwareScrollView>
           </BottomSheetScrollView>
         </BottomSheet>
       </SafeAreaView>
