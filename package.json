@@ -1,9 +1,9 @@
 {
   "name": "learnpally",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "scripts": {
-    "postversion": "react-native-version --never-amend",
+    "postversion": "react-native-version",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "lint": "eslint .",
