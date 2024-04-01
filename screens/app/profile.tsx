@@ -1,8 +1,19 @@
-import {Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {
+  Linking,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React from 'react';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {ChevronLeftIcon} from 'react-native-heroicons/solid';
+import {
+  ChevronLeftIcon,
+  ArrowTopRightOnSquareIcon,
+} from 'react-native-heroicons/solid';
 import {useAuth} from '../../content/AuthContext';
+import {Colors} from 'react-native/Libraries/NewAppScreen';
 
 const Profile = ({navigation}) => {
   const {authState, logout} = useAuth();
@@ -24,7 +35,7 @@ const Profile = ({navigation}) => {
           </Text>
         </View>
         <Text className="text-white mt-10 text-lg font-now font-bold">
-          {authState.user?.firstName}
+          {authState.user?.firstName} {authState.user?.lastName}
         </Text>
         <Text className="text-white opacity-50 mt-1">
           {authState.user?.email}
@@ -34,11 +45,53 @@ const Profile = ({navigation}) => {
           <Text className="text-white opacity-50 mt-1">Logout</Text>
         </Pressable>
       </View>
-      <ScrollView className="px-5"></ScrollView>
+      <ScrollView className="py-2">
+        <View className="">
+          <LinkAction
+            title="Contact Support"
+            subtitle="Get help from our support team"
+            onPress={() =>
+              Linking.openURL('mailto:community@futureacademy.africa')
+            }
+          />
+          <LinkAction
+            title="Give Feedback"
+            subtitle="Send us your feedback and suggestions"
+            onPress={() =>
+              Linking.openURL('mailto:community@futureacademy.africa')
+            }
+          />
+          <LinkAction
+            title="Request account delete"
+            subtitle="Request to delete your account"
+            onPress={() =>
+              Linking.openURL(
+                'https://www.learnpally.com/account/request-delete',
+              )
+            }
+          />
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };
 
 export default Profile;
 
-const styles = StyleSheet.create({});
+// const styles = StyleSheet.create({});
+
+const LinkAction = ({title, subtitle, onPress}) => {
+  return (
+    <Pressable
+      onPress={onPress}
+      className="flex flex-row items-center justify-start bg-gray-200 border border-gray-500 rounded-md px-5 mx-3 mt-3">
+      <View className="mr-2">
+        <ArrowTopRightOnSquareIcon size={24} color={Colors.black} />
+      </View>
+      <View className="flex-1 pb-3">
+        <Text className="text-lg font-now font-bold mt-5">{title}</Text>
+        <Text className="text-gray-500">{subtitle}</Text>
+      </View>
+    </Pressable>
+  );
+};

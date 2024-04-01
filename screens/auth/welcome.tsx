@@ -83,12 +83,11 @@ const WelcomeScreen = ({navigation}) => {
     setErrorMessage('');
     try {
       setLoading(true);
-      const req = await nonAuthAxios?.post('/auth/signup', {
+      await nonAuthAxios?.post('/auth/signup', {
         ...form,
         countryOfResidence: form.country || 'Nigeria',
       });
-      const loginData = req?.data.data;
-      navigation.navigate('verify-email', {email: loginData.email});
+      navigation.navigate('verify-email', {email: form.email});
     } catch (err: any) {
       const validationError = err.response.data.data.data;
       const messageError = err.response.data.data.message;

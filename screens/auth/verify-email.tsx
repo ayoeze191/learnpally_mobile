@@ -59,8 +59,8 @@ const VerifyEmail = ({navigation, route}) => {
       </View>
       <Text className="font-now text-gray-600 mt-2 leading-relaxed">
         We've sent a verification email to your email address. Please check your
-        <Text className="font-medium">{email}</Text> inbox and click on the link
-        to verify your email.
+        <Text className="font-medium">{email}</Text> inbox or spam/junk and
+        enter the OTP below.
       </Text>
       <View className="w-full mt-8">
         <UITextInput
