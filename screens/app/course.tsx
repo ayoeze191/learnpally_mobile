@@ -12,6 +12,7 @@ import {
   Text,
   BackHandler,
   View,
+  Alert,
 } from 'react-native';
 import Toast from 'react-native-simple-toast';
 import {CogIcon} from 'react-native-heroicons/solid';
@@ -133,6 +134,24 @@ const CoursesScreen = ({navigation}) => {
     });
   };
 
+  const confirmEnrollment = async (course: string) => {
+    Alert.alert(
+      'Confirm Enrollment',
+      `Are you sure you want to enroll in ${course}, you can only enroll in one course at a time, you'll have to complete it to enroll in another course`,
+      [
+        {
+          text: 'Cancel',
+          onPress: () => {},
+          style: 'cancel',
+        },
+        {
+          text: 'Enroll',
+          onPress: () => enrollCourse(),
+        },
+      ],
+    );
+  };
+
   const enrollCourse = async () => {
     setEnrollingInCourse(true);
     globalLoader.set(true);
@@ -183,11 +202,6 @@ const CoursesScreen = ({navigation}) => {
         <View className="bg-primary/10 px-5 py-4">
           <View className="flex flex-row items-center justify-between mb-5 mt-10">
             <View>
-              {authState.user?.isPro?.status && (
-                <Text className="bg-primary w-[45px] px-2 py-1 text-white inline font-now font-bold text-xs rounded-md">
-                  PRO
-                </Text>
-              )}
               <Text className="font-now font-medium text-gray-700">
                 Hi, {greetings(authState.user?.firstName)}
               </Text>
@@ -428,7 +442,7 @@ const CoursesScreen = ({navigation}) => {
                   title="Enroll in Course"
                   wrapperClassNames="mt-5"
                   size="md"
-                  onPress={enrollCourse}
+                  onPress={() => confirmEnrollment(selectedCourse?.title)}
                   loading={enrollingInCourse}
                 />
               )}

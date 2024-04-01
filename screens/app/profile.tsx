@@ -89,8 +89,10 @@ const LinkAction = ({title, subtitle, onPress}) => {
         <ArrowTopRightOnSquareIcon size={24} color={Colors.black} />
       </View>
       <View className="flex-1 pb-3">
-        <Text className="text-base font-now font-bold mt-5">{title}</Text>
-        <Text className="text-gray-500 text-sm">{subtitle}</Text>
+        <Text className="text-base font-now font-bold mt-5 text-gray-900">
+          {title}
+        </Text>
+        <Text className="text-gray-400 text-sm">{subtitle}</Text>
       </View>
     </Pressable>
   );

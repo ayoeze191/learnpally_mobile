@@ -62,7 +62,7 @@ const TakeVIdeo = ({route, navigation}) => {
     const enrolledData = route.params.enrolledData;
     const {takenLessons} = enrolledData;
 
-    if (takenLessons.includes(route.params.lesson._id)) {
+    if (takenLessons.includes(route.params.lesson?._id)) {
       setIsPast75(true);
       setLockControl(false);
     }
@@ -255,7 +255,10 @@ const TakeVIdeo = ({route, navigation}) => {
             console.log('Video Ended');
             navigation.goBack();
           }}
-          onError={error => console.log({error})}
+          onError={error => {
+            console.log({error});
+            navigation.goBack();
+          }}
           onProgress={onPlaybackStatusUpdate}
           paused={!videoStatus.isPlaying}
         />

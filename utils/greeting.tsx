@@ -7,10 +7,10 @@ export const greetings = (name: string) => {
 
   const time = new Date().getHours();
   if (time < 12) {
-    return `Good morning ${firstName}`;
+    return `Good Morning ${firstName}`;
   } else if (time < 18) {
-    return `Good afternoon ${firstName}`;
+    return `Good Afternoon ${firstName}`;
   } else {
-    return `Good evening ${firstName}`;
+    return `Good Evening ${firstName}`;
   }
 };
