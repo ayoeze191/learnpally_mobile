@@ -61,8 +61,10 @@ const AuthProvider = ({children}: AuthProviderProps) => {
       setAuthState(initialAuthState);
       console.log('initialAuthState', initialAuthState);
       if (initialAuthState.token) {
-        setIsAuthenticating(false);
-        setIsAuthenticated(true);
+        setTimeout(() => {
+          setIsAuthenticating(false);
+          setIsAuthenticated(true);
+        }, 2000);
       } else {
         setIsAuthenticating(false);
         setIsAuthenticated(false);
