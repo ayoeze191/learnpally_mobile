@@ -244,7 +244,7 @@ const TakeVIdeo = ({route, navigation}) => {
           ref={refVideo}
           controls={false}
           className="w-full h-full"
-          resizeMode="cover"
+          resizeMode="contain"
           poster={thumbnail || ''}
           posterResizeMode="cover"
           muted={false}
