@@ -238,7 +238,7 @@ const TakeVIdeo = ({route, navigation}) => {
   }
 
   return (
-    <SafeAreaView>
+    <View className="bg-black">
       <View className="relative w-full h-full flex items-start justify-start">
         <Video
           ref={refVideo}
@@ -356,7 +356,7 @@ const TakeVIdeo = ({route, navigation}) => {
           </View>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 
