@@ -59,20 +59,6 @@ const CoursesScreen = ({navigation}) => {
   // const togglePaymentModel = usePaymentStore(state => state.toggleModalVisible);
   const globalLoader = useGlobalLoader();
 
-  useEffect(() => {
-    const fetchCourses = async () => {
-      try {
-        const courses = await getCourse(authAxios);
-        courseStore.setCourses(courses.data);
-        const enrollmentInfo = await getEnrollmentInfo(authAxios);
-        setEnrolledCourses(enrollmentInfo.data);
-      } catch (error) {
-        Toast.show('An error occurred while fetching courses', Toast.LONG);
-      }
-    };
-    fetchCourses();
-  }, []);
-
   function openCourse(course) {
     setSelectedCourse(course);
     bottomSheetRef.current?.snapToIndex(0);
@@ -196,75 +182,96 @@ const CoursesScreen = ({navigation}) => {
     }, [selectedCourse]),
   );
 
-  return (
-    <SafeAreaView className="flex-1 bg-gray-100">
-      <ScrollView>
-        <View className="bg-primary/10 px-5 py-4">
-          <View className="flex flex-row items-center justify-between mb-5 mt-10">
-            <View>
-              <Text className="font-now font-medium text-gray-700">
-                Hi, {greetings(authState.user?.firstName)}
-              </Text>
-            </View>
+  useFocusEffect(
+    React.useCallback(() => {
+      const fetchCourses = async () => {
+        try {
+          const courses = await getCourse(authAxios);
+          courseStore.setCourses(courses.data);
+          const enrollmentInfo = await getEnrollmentInfo(authAxios);
+          setEnrolledCourses(enrollmentInfo.data);
+        } catch (error) {
+          Toast.show('An error occurred while fetching courses', Toast.LONG);
+        }
+      };
+      fetchCourses();
+    }, []),
+  );
 
-            <Pressable
-              className="p-2"
-              onPress={() => {
-                navigation.navigate('Profile');
-              }}>
-              <CogIcon
-                size={24}
-                color="#000"
+  return (
+    <View className="flex-1">
+      {/* <SafeAreaView className="flex-1 bg-gray-50"> */}
+      <ScrollView>
+        <SafeAreaView className="bg-primary/10">
+          <View className="px-5 py-4 ">
+            <View className="flex flex-row items-center justify-between mb-5">
+              <View>
+                <Text className="font-now font-medium text-gray-700">
+                  Hi, {greetings(authState.user?.firstName)}
+                </Text>
+              </View>
+
+              <Pressable
+                className="p-2"
                 onPress={() => {
                   navigation.navigate('Profile');
-                }}
-              />
-            </Pressable>
-          </View>
-          <Text className="font-bold font-now text-2xl text-black">
-            What do you want to learn?
-          </Text>
-          <Text className="font-now font-normal text-gray-500 text-base">
-            What would you like to learn today? Choose from our wide range of
-            courses.
-          </Text>
-        </View>
-        {presentEnrollmentCourse() && (
-          <View className="px-5 py-4">
-            <Pressable
-              onPress={() => openCourse(presentEnrollmentCourse())}
-              className="rounded-md p-3 bg-primary shadow-md">
-              <View className="flex flex-row items-center justify-between">
-                <Text className="font-now font-bold text-white text-md">
-                  Continue learning
-                </Text>
-                <Text className="font-now font-bold text-md text-white rounded-full text-sm px-3 py-1">
-                  {presentEnrollmentCourse().points} points earned
-                </Text>
-              </View>
-              <View className="rounded-md shadow-lg bg-white mr-3 w-full p-2 flex-row mb-3 mt-3 relative">
-                <Image
-                  source={{uri: presentEnrollmentCourse().image}}
-                  resizeMode="cover"
-                  className="w-20 h-20 rounded-md"
+                }}>
+                <CogIcon
+                  size={24}
+                  color="#000"
+                  onPress={() => {
+                    navigation.navigate('Profile');
+                  }}
                 />
-                <View className="mx-2 flex-1">
-                  <Text className="font-bold font-now text-lg text-black">
-                    {presentEnrollmentCourse().title}
+              </Pressable>
+            </View>
+            <Text className="font-bold font-now text-2xl text-black">
+              What do you want to learn?
+            </Text>
+            <Text className="font-now font-normal text-gray-500 text-base">
+              What would you like to learn today? Choose from our wide range of
+              courses.
+            </Text>
+          </View>
+          {presentEnrollmentCourse() && (
+            <View className="px-5 py-4">
+              <Pressable
+                onPress={() => openCourse(presentEnrollmentCourse())}
+                className="rounded-md p-3 bg-primary shadow-md">
+                <View className="flex flex-row items-center justify-between">
+                  <Text className="font-now font-bold text-white text-md">
+                    Continue learning
                   </Text>
-                  <Text
-                    className="mt-1 font-normal font-now text-xs text-gray-600"
-                    ellipsizeMode="clip">
-                    {truncate(presentEnrollmentCourse().description, 80)}
+                  <Text className="font-now font-bold text-md text-white rounded-full text-xs px-3 py-1">
+                    {presentEnrollmentCourse().points} points earned
                   </Text>
                 </View>
-              </View>
-            </Pressable>
-          </View>
-        )}
+                <View className="rounded-md shadow-lg bg-white mr-3 w-full p-2 flex-row mb-3 mt-3 relative">
+                  <Image
+                    source={{uri: presentEnrollmentCourse().image}}
+                    resizeMode="cover"
+                    className="w-20 h-20 rounded-md"
+                  />
+                  <View className="mx-2 flex-1">
+                    <Text
+                      className="font-bold font-now text-lg text-black"
+                      numberOfLines={1}>
+                      {presentEnrollmentCourse().title}
+                    </Text>
+                    <Text
+                      className="mt-1 font-normal font-now text-xs text-gray-600"
+                      ellipsizeMode="clip">
+                      {truncate(presentEnrollmentCourse().description, 80)}
+                    </Text>
+                  </View>
+                </View>
+              </Pressable>
+            </View>
+          )}
+        </SafeAreaView>
 
-        <View className="px-5 py-4">
-          <Text className="font-now font-bold text-black text-xl mt-5">
+        <View className="py-4 bg-gray-50">
+          <Text className="font-now font-bold text-black text-xl mt-5 px-5">
             Popular Courses
           </Text>
           <FlatList
@@ -272,10 +279,16 @@ const CoursesScreen = ({navigation}) => {
             className="mt-2"
             keyExtractor={item => item._id}
             data={courseStore.popularCourses}
+            contentContainerStyle={{
+              paddingHorizontal: 10,
+              paddingVertical: 15,
+              paddingLeft: 15,
+            }}
+            showsHorizontalScrollIndicator={false}
             renderItem={({item}) => (
               <Pressable
                 onPress={() => openCourse(item)}
-                className="rounded-md shadow-lg bg-white mr-3 p-3 h-[310px]"
+                className="rounded-md shadow bg-white mr-3 p-3 h-[310px]"
                 style={{
                   width: width - (width / 100) * 30,
                 }}>
@@ -311,8 +324,8 @@ const CoursesScreen = ({navigation}) => {
             )}
           />
         </View>
-        <View className="px-5 py-4 bg-gray-50">
-          <Text className="font-now font-bold text-black text-xl mt-5">
+        <View className="py-4 bg-gray-50">
+          <Text className="font-now font-bold text-black text-xl mt-5 px-5">
             Suggested Courses
           </Text>
           <View>
@@ -321,10 +334,16 @@ const CoursesScreen = ({navigation}) => {
               className="mt-2"
               keyExtractor={item => item._id}
               data={courseStore.suggestedCourses}
+              contentContainerStyle={{
+                paddingHorizontal: 10,
+                paddingVertical: 15,
+                paddingLeft: 15,
+              }}
+              showsHorizontalScrollIndicator={false}
               renderItem={({item}) => (
                 <Pressable
                   onPress={() => openCourse(item)}
-                  className="rounded-md shadow-lg bg-white mr-3 w-full p-2 flex-row"
+                  className="rounded-md shadow bg-white mr-3 w-full p-2 flex-row"
                   style={{
                     width: width - (width / 100) * 20,
                   }}>
@@ -348,8 +367,8 @@ const CoursesScreen = ({navigation}) => {
             />
           </View>
         </View>
-        <View className="px-5 py-4 bg-gray-50">
-          <Text className="font-now font-bold text-black text-xl mt-5">
+        <View className=" py-4 bg-gray-50">
+          <Text className="font-now font-bold text-black text-xl mt-5 px-5">
             Other Courses
           </Text>
           <View className="mb-10">
@@ -357,10 +376,17 @@ const CoursesScreen = ({navigation}) => {
               className="mt-2"
               keyExtractor={item => item._id}
               data={courseStore.otherCourses}
+              contentContainerStyle={{
+                paddingHorizontal: 10,
+                paddingVertical: 15,
+                paddingLeft: 15,
+              }}
+              showsHorizontalScrollIndicator={false}
+              showsVerticalScrollIndicator={false}
               renderItem={({item}) => (
                 <Pressable
                   onPress={() => openCourse(item)}
-                  className="rounded-md shadow-lg bg-white mr-3 w-full p-2 flex-row mb-3">
+                  className="rounded-md shadow bg-white mr-3 w-full p-2 flex-row mb-3">
                   <Image
                     source={{uri: item.image}}
                     resizeMode="cover"
@@ -450,7 +476,8 @@ const CoursesScreen = ({navigation}) => {
           </View>
         )}
       </BottomSheet>
-    </SafeAreaView>
+      {/* </SafeAreaView> */}
+    </View>
   );
 };
 
