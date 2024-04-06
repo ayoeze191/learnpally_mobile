@@ -7,7 +7,9 @@ interface CourseState {
   popularCourses: any[];
   suggestedCourses: any[];
   otherCourses: any[];
+  enrollmentCourses: any[];
   setCourses: (courses: any[]) => void;
+  setEnrolledCourses: (course: any[]) => void;
 }
 
 const useCourseStore = create(
@@ -17,6 +19,7 @@ const useCourseStore = create(
       popularCourses: [],
       suggestedCourses: [],
       otherCourses: [],
+      enrollmentCourses: [],
       setCourses: (courses: any) => {
         set({
           courses: [
@@ -25,8 +28,13 @@ const useCourseStore = create(
             ...courses.OTHERS,
           ],
           popularCourses: courses.POPULAR,
-          suggestedCourses: courses.SUGGESTED,
+          suggestedCourses: courses.SUGGESTED.reverse(),
           otherCourses: courses.OTHERS,
+        });
+      },
+      setEnrolledCourses: (course: any) => {
+        set({
+          enrollmentCourses: course,
         });
       },
     }),

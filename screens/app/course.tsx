@@ -82,7 +82,10 @@ const CoursesScreen = ({navigation}) => {
   );
 
   const presentEnrollmentCourse = useCallback(() => {
-    const courseIds = enrolledCourses.map(enrollment => enrollment.course);
+    // const courseIds = enrolledCourses.map(enrollment => enrollment.course);
+    const courseIds = courseStore.enrollmentCourses.map(
+      enrollment => enrollment.course,
+    );
     const lastEnrolledCourse = courseIds[courseIds.length - 1];
     const courseList = [
       ...courseStore.popularCourses,
@@ -100,7 +103,7 @@ const CoursesScreen = ({navigation}) => {
       )?.points,
     };
   }, [
-    enrolledCourses,
+     courseStore.enrollmentCourses,
     courseStore.popularCourses,
     courseStore.suggestedCourses,
     courseStore.otherCourses,
@@ -188,13 +191,24 @@ const CoursesScreen = ({navigation}) => {
         try {
           const courses = await getCourse(authAxios);
           courseStore.setCourses(courses.data);
-          const enrollmentInfo = await getEnrollmentInfo(authAxios);
-          setEnrolledCourses(enrollmentInfo.data);
         } catch (error) {
           Toast.show('An error occurred while fetching courses', Toast.LONG);
+          // fetchCourses();
+        }
+      };
+      const getEnrollmentInfos = async () => {
+        try {
+          const enrollmentInfo = await getEnrollmentInfo(authAxios);
+
+          setEnrolledCourses(enrollmentInfo.data);
+          courseStore.setEnrolledCourses(enrollmentInfo.data);
+        } catch (error) {
+          // console.log(error.response);
+          // getEnrollmentInfos();
         }
       };
       fetchCourses();
+      getEnrollmentInfos();
     }, []),
   );
 
@@ -203,7 +217,7 @@ const CoursesScreen = ({navigation}) => {
       {/* <SafeAreaView className="flex-1 bg-gray-50"> */}
       <ScrollView>
         <SafeAreaView className="bg-primary/10">
-          <View className="px-5 py-4 ">
+          <View className="px-5 py-4 mt-10">
             <View className="flex flex-row items-center justify-between mb-5">
               <View>
                 <Text className="font-now font-medium text-gray-700">

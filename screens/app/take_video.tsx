@@ -26,11 +26,32 @@ import {getMinutesSecondsFromMilliseconds} from '../../components/VideoPlayer/ut
 import Slider from '@react-native-community/slider';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const POINTS = 50;
 
 const height = Dimensions.get('window').width;
 const width = Dimensions.get('window').height;
+
+const saveTime = async (time, lessonId, from) => {
+  try {
+    // console.log({time, lessonId, from});
+    await AsyncStorage.setItem(`lesson-${lessonId}`, time.toString());
+  } catch (error) {
+    console.log({error});
+  }
+};
+
+const getTime = async lessonId => {
+  try {
+    const value = await AsyncStorage.getItem(`lesson-${lessonId}`);
+    if (value !== null) {
+      return value;
+    }
+  } catch (error) {
+    console.log({error});
+  }
+};
 
 const TakeVIdeo = ({route, navigation}) => {
   useKeepAwake();
@@ -49,6 +70,8 @@ const TakeVIdeo = ({route, navigation}) => {
     totalTime: 0,
     currentPercentage: 0,
   });
+  const lessonId = route.params.lesson._id;
+
   const [showControls, setShowControls] = useState(true);
   const [updatingCourse, setUpdatingCourse] = useState(false);
 
@@ -99,12 +122,12 @@ const TakeVIdeo = ({route, navigation}) => {
     }
   };
 
-  const handleVideoSpeed = () => {
-    const index = videoSpeeds.indexOf(videoSpeed);
-    const speed = videoSpeeds[index + 1] || videoSpeeds[0];
-    setVideoSpeed(speed);
-    refVideo.current.rate = speed;
-  };
+  // const handleVideoSpeed = () => {
+  //   const index = videoSpeeds.indexOf(videoSpeed);
+  //   const speed = videoSpeeds[index + 1] || videoSpeeds[0];
+  //   setVideoSpeed(speed);
+  //   refVideo.current.rate = speed;
+  // };
 
   const handlePauseNPlay = async () => {
     if (videoStatus.isPlaying) {
@@ -217,6 +240,7 @@ const TakeVIdeo = ({route, navigation}) => {
       setUpdatingCourse(false);
     }
 
+    saveTime(positionMillis, lessonId, 'in interval');
     setVideoStatus(prev => ({
       ...prev,
       presentTime: positionMillis,
@@ -224,10 +248,6 @@ const TakeVIdeo = ({route, navigation}) => {
       currentPercentage: (positionMillis / durationMillis) * 100,
     }));
   };
-
-  useEffect(() => {
-    // console.log({videoStatus});
-  }, [videoStatus]);
 
   if (!isReady) {
     return (
@@ -255,6 +275,17 @@ const TakeVIdeo = ({route, navigation}) => {
             console.log('Video Ended');
             navigation.goBack();
           }}
+          onLoad={() => {
+            getTime(lessonId).then(time => {
+              if (time) {
+                console.log(time, 'onLoaded');
+                if (refVideo.current) {
+                  const _30SecBefore = parseInt(time, 10) / 1000 - 60;
+                  refVideo.current.seek(_30SecBefore);
+                }
+              }
+            });
+          }}
           onError={error => {
             console.log({error});
             navigation.goBack();
@@ -264,7 +295,9 @@ const TakeVIdeo = ({route, navigation}) => {
         />
         <Pressable
           onPress={() => setShowControls(prev => !prev)}
-          className={`absolute inset-0 w-full h-full flex flex-col justify-between items-center`}>
+          className={
+            'absolute inset-0 w-full h-full flex flex-col justify-between items-center'
+          }>
           <View
             className={`flex flex-row items-center justify-between py-5 px-5 w-full bg-black/80 ${
               showControls ? 'opacity-100' : 'opacity-0'
@@ -278,11 +311,11 @@ const TakeVIdeo = ({route, navigation}) => {
             <Text className="text-white text-sm truncate font-now font-semibold">
               {route.params.lesson.title}
             </Text>
-            <TouchableOpacity onPress={handleVideoSpeed}>
+            {/* <TouchableOpacity onPress={handleVideoSpeed}>
               <Text className="text-white font-now text-sm font-normal uppercase">
                 {videoSpeed}x
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
           <View
             className={`flex flex-row items-center justify-between w-8/12 ${
