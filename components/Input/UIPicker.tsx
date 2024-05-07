@@ -24,6 +24,7 @@ export const UIPicker = ({
     <View
       className={`border-b-2 border-gray-500 h-14 bg-gray-100 ${props.wrapperClassNames}`}>
       <RNPickerSelect
+        fixAndroidTouchableBug={true}
         placeholder={{label: placeholder, value: null}}
         style={{
           inputAndroid: {

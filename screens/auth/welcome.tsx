@@ -1,27 +1,13 @@
-import {
-  View,
-  Text,
-  SafeAreaView,
-  Image,
-  Pressable,
-  KeyboardAvoidingView,
-} from 'react-native';
+import {View, Text, SafeAreaView, Image, Pressable} from 'react-native';
 import React, {useCallback, useMemo, useRef} from 'react';
 import BottomSheet, {BottomSheetScrollView} from '@gorhom/bottom-sheet';
 import {UIPasswordInput, UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
-import {UIPicker} from '../../components/Input/UIPicker';
-import COUNTRIES from '../../assets/data/counties.json';
 import {useAxios} from '../../content/AxiosContext';
 import {useAuth} from '../../content/AuthContext';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
-
-const COUNTRIES_LIST = COUNTRIES.map(country => {
-  return {
-    value: country.name,
-    label: country.name,
-  };
-});
+import CreateAccountSheet from '../../components/auth/CreateAccount';
+import ForgetPasswordSheet from '../../components/auth/ForgetPasswordSheet';
 
 const defaultForm = {
   email: '',
@@ -34,7 +20,9 @@ const defaultForm = {
 const WelcomeScreen = ({navigation}) => {
   const createAccountBottomRef = useRef<BottomSheet>(null);
   const loginBottomRef = useRef<BottomSheet>(null);
-  const snapPoints = useMemo(() => ['1%', '60%'], []);
+  const forgetPasswordBottomRef = useRef<BottomSheet>(null);
+
+  const snapPoints = useMemo(() => ['1%', '75%'], []);
   const [form, setForm] = React.useState(defaultForm);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState({
@@ -47,7 +35,7 @@ const WelcomeScreen = ({navigation}) => {
   const {nonAuthAxios} = useAxios();
   const auth = useAuth();
 
-  const handleCreateAccount = useCallback(() => {
+  const handleLogin = useCallback(() => {
     createAccountBottomRef.current?.close();
     loginBottomRef.current?.snapToIndex(1);
     setErrorMessage('');
@@ -60,8 +48,9 @@ const WelcomeScreen = ({navigation}) => {
     });
   }, []);
 
-  const handleLogin = useCallback(() => {
+  const handleCreateAccount = useCallback(() => {
     loginBottomRef.current?.close();
+    forgetPasswordBottomRef.current?.close();
     createAccountBottomRef.current?.snapToIndex(1);
     setForm(defaultForm);
     setErrorMessage('');
@@ -73,35 +62,20 @@ const WelcomeScreen = ({navigation}) => {
     });
   }, []);
 
-  const handleCreateAccountSubmit = async () => {
+  const handleForgetPassword = async () => {
+    loginBottomRef.current?.close();
+    createAccountBottomRef.current?.close();
+    forgetPasswordBottomRef.current?.snapToIndex(1);
+    setForm(defaultForm);
+    setErrorMessage('');
     setError({
       email: '',
       password: '',
       firstName: '',
       lastName: '',
     });
-    setErrorMessage('');
-    try {
-      setLoading(true);
-      await nonAuthAxios?.post('/auth/signup', {
-        ...form,
-        countryOfResidence: form.country || 'Nigeria',
-      });
-      navigation.navigate('verify-email', {email: form.email});
-    } catch (err: any) {
-      const validationError = err.response.data.data.data;
-      const messageError = err.response.data.data.message;
-      const er = {} as any;
-      if (validationError && Array.isArray(validationError)) {
-        validationError.forEach((err: any) => {
-          er[err.path] = err.message;
-        });
-      }
-      setErrorMessage(messageError);
-      setError(er);
-      setLoading(false);
-    }
   };
+
   const handleLoginSubmit = async () => {
     setError({
       email: '',
@@ -122,7 +96,7 @@ const WelcomeScreen = ({navigation}) => {
       setLoading(false);
     } catch (err: any) {
       console.log('err', err);
-      const validationError = err?.response?.data?.data.data;
+      const validationError = err?.response?.data?.data?.data;
       const messageError = err?.response?.data?.data?.message;
       const er = {} as any;
       if (validationError && Array.isArray(validationError)) {
@@ -176,103 +150,25 @@ const WelcomeScreen = ({navigation}) => {
           </Pressable>
           <Pressable
             className="my-10 items-center justify-center"
-            onPress={handleCreateAccount}>
+            onPress={handleLogin}>
             <Text className="font-normal font-now text-gray-800">
               Already have an account?{' '}
               <Text className="text-primary">Login</Text>
             </Text>
           </Pressable>
         </View>
-        <BottomSheet
-          ref={createAccountBottomRef}
-          index={-1}
-          snapPoints={snapPoints}
-          enablePanDownToClose={true}
-          detached={true}>
-          <BottomSheetScrollView>
-            <KeyboardAwareScrollView className="px-5">
-              <View className="mt-10" />
-              <Text className="font-bold text-2xl text-black font-now">
-                Let's create your account!
-              </Text>
-              <Text className="font-normal text-gray-400 font-now text-sm">
-                It's time to create your account, get your learning plan and
-                save your progress.
-              </Text>
-              <View className="mt-10">
-                <View className="flex flex-row w-full justify-between">
-                  <UITextInput
-                    wrapperClassNames="w-[48%] flex-shrink-0"
-                    placeholder="Enter your first name"
-                    enterKeyHint="done"
-                    inputMode="text"
-                    value={form.firstName}
-                    onChangeText={text => setForm({...form, firstName: text})}
-                    error={error.firstName}
-                  />
-                  <UITextInput
-                    wrapperClassNames="w-[48%] flex-shrink-0"
-                    placeholder="Enter your last name"
-                    enterKeyHint="done"
-                    inputMode="text"
-                    value={form.lastName}
-                    onChangeText={text => setForm({...form, lastName: text})}
-                    error={error.lastName}
-                  />
-                </View>
-                <UITextInput
-                  wrapperClassNames="mt-5"
-                  placeholder="Enter your email address"
-                  enterKeyHint="done"
-                  inputMode="email"
-                  keyboardType="email-address"
-                  value={form.email}
-                  onChangeText={text => setForm({...form, email: text})}
-                  error={error.email}
-                />
-                <UIPasswordInput
-                  wrapperClassNames="mt-5"
-                  placeholder="Create a password"
-                  enterKeyHint="done"
-                  inputMode="text"
-                  keyboardType="default"
-                  value={form.password}
-                  onChangeText={text => setForm({...form, password: text})}
-                  error={error.password}
-                />
-                <UIPicker
-                  wrapperClassNames="mt-5"
-                  items={COUNTRIES_LIST}
-                  onChange={value => setForm({...form, country: value})}
-                  value={form.country}
-                  placeholder={'Select your country'}
-                  label="Country"
-                />
-                {errorMessage && (
-                  <View className="my-4 bg-red-50 p-4 rounded">
-                    <Text className="text-red-500 font-now">
-                      {errorMessage}
-                    </Text>
-                  </View>
-                )}
-                <PrimaryButton
-                  wrapperClassNames="mt-5"
-                  title="Create Account"
-                  loading={loading}
-                  onPress={handleCreateAccountSubmit}
-                />
-                <Pressable
-                  className="flex-row items-center justify-center mt-5 w-full py-4"
-                  onPress={() => handleCreateAccount()}>
-                  <Text className="text-gray-800 font-now">
-                    I already have an account.{' '}
-                  </Text>
-                  <Text className="text-primary font-now">Login</Text>
-                </Pressable>
-              </View>
-            </KeyboardAwareScrollView>
-          </BottomSheetScrollView>
-        </BottomSheet>
+
+        <CreateAccountSheet
+          createAccountBottomRef={createAccountBottomRef}
+          handleLogin={handleLogin}
+        />
+
+        <ForgetPasswordSheet
+          forgetPasswordBottomRef={forgetPasswordBottomRef}
+          handleCreateAccount={handleCreateAccount}
+          handleLogin={handleLogin}
+        />
+
         <BottomSheet
           ref={loginBottomRef}
           index={-1}
@@ -280,7 +176,9 @@ const WelcomeScreen = ({navigation}) => {
           enablePanDownToClose={true}
           detached={true}>
           <BottomSheetScrollView>
-            <KeyboardAwareScrollView className="px-5">
+            <KeyboardAwareScrollView
+              className="px-5"
+              keyboardShouldPersistTaps="handled">
               <View className="mt-10" />
 
               <Text className="font-bold text-2xl text-black font-now">
@@ -309,6 +207,7 @@ const WelcomeScreen = ({navigation}) => {
                   onChangeText={text => setForm({...form, password: text})}
                   error={error.password}
                 />
+
                 {errorMessage && (
                   <View className="my-4 bg-red-50 p-4 rounded">
                     <Text className="text-red-500 font-now">
@@ -316,15 +215,26 @@ const WelcomeScreen = ({navigation}) => {
                     </Text>
                   </View>
                 )}
+
+                <Pressable
+                  onPress={() => {
+                    handleForgetPassword();
+                  }}>
+                  <Text className="text-right mt-5 font-now">
+                    Forget Password?
+                  </Text>
+                </Pressable>
+
                 <PrimaryButton
                   wrapperClassNames="mt-5"
                   title="Launch learning"
                   loading={loading}
                   onPress={handleLoginSubmit}
                 />
+
                 <Pressable
                   className="flex-row items-center justify-center mt-5 w-full py-4"
-                  onPress={() => handleLogin()}>
+                  onPress={() => handleCreateAccount()}>
                   <Text className="text-gray-600 font-now">
                     I don't have an account.{' '}
                   </Text>
