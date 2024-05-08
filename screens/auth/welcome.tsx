@@ -8,6 +8,7 @@ import {useAuth} from '../../content/AuthContext';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import CreateAccountSheet from '../../components/auth/CreateAccount';
 import ForgetPasswordSheet from '../../components/auth/ForgetPasswordSheet';
+import {setCustomUserId} from 'react-native-clarity';
 
 const defaultForm = {
   email: '',
@@ -91,6 +92,7 @@ const WelcomeScreen = ({navigation}) => {
       });
       const loginData = req?.data.data;
       const {token, user} = loginData;
+      setCustomUserId(user.id);
       console.log('loginData', loginData);
       auth.login(token, user);
       setLoading(false);

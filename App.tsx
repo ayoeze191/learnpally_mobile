@@ -2,12 +2,19 @@ import 'react-native-gesture-handler';
 import React from 'react';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {ToastProvider} from 'react-native-toast-notifications';
-
+import {initialize, LogLevel} from 'react-native-clarity';
 import NavigationIndex from './navigation';
 import {AuthProvider} from './content/AuthContext';
 import {AxiosProvider} from './content/AxiosContext';
 // import PaymentModal from './components/Payment';
 import GlobalLoader from './components/GlobalLoader';
+
+const clarityConfig = {
+  logLevel: LogLevel.Verbose,
+  allowMeteredNetworkUsage: true,
+};
+
+initialize('m8pqn0nmm9', clarityConfig);
 
 function App(): React.JSX.Element {
   return (

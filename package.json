@@ -1,6 +1,6 @@
 {
   "name": "learnpally",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "scripts": {
     "postversion": "react-native-version --never-amend",
@@ -26,6 +26,7 @@
     "nativewind": "^2.0.11",
     "react": "18.2.0",
     "react-native": "0.73.4",
+    "react-native-clarity": "^2.2.1",
     "react-native-collapsible": "^1.6.1",
     "react-native-create-thumbnail": "^2.0.0",
     "react-native-encrypted-storage": "^4.0.3",

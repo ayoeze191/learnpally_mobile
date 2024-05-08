@@ -6581,6 +6581,11 @@ react-is@^17.0.1:
   resolved "https://registry.yarnpkg.com/react-is/-/react-is-17.0.2.tgz#e691d4a8e9c789365655539ab372762b0efb54f0"
   integrity sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w==
 
+react-native-clarity@^2.2.1:
+  version "2.2.1"
+  resolved "https://registry.yarnpkg.com/react-native-clarity/-/react-native-clarity-2.2.1.tgz#1e710763231138d5b781cea58539cfff94ac60e7"
+  integrity sha512-npEaRnqfLH6zjXfAuveedJre58OgGLpIW+MAYkjMJbbT7jBO4GMHpZmxc81Jg2C9rFtltzpPFIYxhqgOQjZYmw==
+
 react-native-collapsible@^1.6.1:
   version "1.6.1"
   resolved "https://registry.yarnpkg.com/react-native-collapsible/-/react-native-collapsible-1.6.1.tgz#27e289831a6955aebde98abff2424a7710f36f02"
