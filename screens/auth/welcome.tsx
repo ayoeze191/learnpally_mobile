@@ -223,7 +223,7 @@ const WelcomeScreen = ({navigation}) => {
                     handleForgetPassword();
                   }}>
                   <Text className="text-right mt-5 font-now">
-                    Forget Password?
+                    Forgot Password?
                   </Text>
                 </Pressable>
 

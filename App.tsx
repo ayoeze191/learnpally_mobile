@@ -14,7 +14,11 @@ const clarityConfig = {
   allowMeteredNetworkUsage: true,
 };
 
-initialize('m8pqn0nmm9', clarityConfig);
+const isDEV = process.env.NODE_ENV === 'development';
+
+if (!isDEV) {
+  initialize('m8pqn0nmm9', clarityConfig);
+}
 
 function App(): React.JSX.Element {
   return (

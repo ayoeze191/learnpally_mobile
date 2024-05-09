@@ -50,16 +50,12 @@ const Profile = ({navigation}) => {
           <LinkAction
             title="Contact Support"
             subtitle="Get help from our support team"
-            onPress={() =>
-              Linking.openURL('mailto:community@futureacademy.africa')
-            }
+            onPress={() => Linking.openURL('mailto:support@learnpally.com')}
           />
           <LinkAction
             title="Give Feedback"
             subtitle="Send us your feedback and suggestions"
-            onPress={() =>
-              Linking.openURL('mailto:community@futureacademy.africa')
-            }
+            onPress={() => Linking.openURL('mailto:support@learnpally.com')}
           />
           <LinkAction
             title="Request account delete"

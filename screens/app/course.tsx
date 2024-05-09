@@ -23,7 +23,7 @@ import {useAxios} from '../../content/AxiosContext';
 import useCourseStore from '../../state/courseStore';
 import truncate from '../../utils/truncate';
 import {PrimaryButton} from '../../components/Button';
-import usePaymentStore from '../../state/paymentStore';
+// import usePaymentStore from '../../state/paymentStore';
 import useGlobalLoader from '../../state/globalLoader';
 import {useFocusEffect} from '@react-navigation/native';
 

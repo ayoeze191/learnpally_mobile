@@ -73,9 +73,9 @@ const Learn = ({route, navigation}) => {
         <View className="flex-row -mt-1 flex-1">
           <Text
             className={`font-now ${
-              content.title.length > 30 ? 'text-lg' : 'text-xl'
+              content?.title?.length > 30 ? 'text-lg' : 'text-xl'
             } text-xl font-bold text-black flex-1`}>
-            {content.title}
+            {content?.title}
           </Text>
         </View>
         <Animated.View
@@ -160,11 +160,13 @@ const Learn = ({route, navigation}) => {
       );
       const r = response?.data.data;
       const {module, stats} = r;
-      console.log('course', r.course);
       setCourse(r.course);
       setSECTIONS(module);
       setVideoProgressData(stats);
       setEnrollmentData(r.enrolledCourse);
+      if (r?.presentModuleNumber !== -1) {
+        setActiveSections([r?.presentModuleNumber]);
+      }
       setLoading(false);
     } catch (error) {
       setLoading(false);
