@@ -177,7 +177,7 @@ const WelcomeScreen = ({navigation}) => {
           snapPoints={snapPoints}
           enablePanDownToClose={true}
           detached={true}>
-          <BottomSheetScrollView>
+          <BottomSheetScrollView keyboardShouldPersistTaps="handled">
             <KeyboardAwareScrollView
               className="px-5"
               keyboardShouldPersistTaps="handled">

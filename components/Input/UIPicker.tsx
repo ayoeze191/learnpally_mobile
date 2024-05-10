@@ -47,7 +47,7 @@ export const UIPicker = ({
             padding: 10,
             backgroundColor: Colors.white,
             borderRadius: 5,
-            borderWidth: 1,
+            borderBottomWidth: 1,
             borderColor: Colors.text,
             marginTop: 10,
             marginBottom: 10,

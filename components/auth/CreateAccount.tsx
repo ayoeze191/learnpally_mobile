@@ -19,6 +19,7 @@ const defaultForm = {
   password: '',
   firstName: '',
   lastName: '',
+  gender: '',
   country: 'Nigeria',
 };
 
@@ -28,6 +29,11 @@ const COUNTRIES_LIST = COUNTRIES.map(country => {
     label: country.name,
   };
 });
+
+const GENDER_LIST = [
+  {value: 'Male', label: 'Male'},
+  {value: 'Female', label: 'Female'},
+];
 
 const CreateAccountSheet = ({
   createAccountBottomRef,
@@ -44,6 +50,7 @@ const CreateAccountSheet = ({
   const [error, setError] = React.useState({
     email: '',
     password: '',
+    gender: '',
     firstName: '',
     lastName: '',
   });
@@ -53,6 +60,7 @@ const CreateAccountSheet = ({
       email: '',
       password: '',
       firstName: '',
+      gender: '',
       lastName: '',
     });
     setErrorMessage('');
@@ -88,7 +96,7 @@ const CreateAccountSheet = ({
       snapPoints={snapPoints}
       enablePanDownToClose={true}
       detached={true}>
-      <BottomSheetScrollView>
+      <BottomSheetScrollView keyboardShouldPersistTaps="handled">
         <KeyboardAwareScrollView
           className="px-5"
           keyboardShouldPersistTaps="handled">
@@ -141,6 +149,16 @@ const CreateAccountSheet = ({
               onChangeText={text => setForm({...form, password: text})}
               error={error.password}
             />
+
+            <UIPicker
+              wrapperClassNames="mt-5"
+              items={GENDER_LIST}
+              onChange={value => setForm({...form, gender: value})}
+              value={form.gender}
+              placeholder={'Gender at Birth'}
+              label="Gender at Birth"
+            />
+
             <UIPicker
               wrapperClassNames="mt-5"
               items={COUNTRIES_LIST}
@@ -149,6 +167,7 @@ const CreateAccountSheet = ({
               placeholder={'Select your country'}
               label="Country"
             />
+
             {errorMessage && (
               <View className="my-4 bg-red-50 p-4 rounded">
                 <Text className="text-red-500 font-now">{errorMessage}</Text>
