@@ -33,6 +33,7 @@ const Learn = ({route, navigation}) => {
   const [course, setCourse] = React.useState({});
   const [SECTIONS, setSECTIONS] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
+  const [doneLoading, setDoneLoading] = React.useState(false);
   const [videoProgressData, setVideoProgressData] = React.useState({
     totalClasses: 0,
     totalWatchedClasses: 0,
@@ -168,6 +169,7 @@ const Learn = ({route, navigation}) => {
         setActiveSections([r?.presentModuleNumber]);
       }
       setLoading(false);
+      setDoneLoading(true);
     } catch (error) {
       setLoading(false);
       console.log('error', error);
@@ -177,6 +179,7 @@ const Learn = ({route, navigation}) => {
   useFocusEffect(
     useCallback(() => {
       getCourse();
+      // setDoneLoading(true);
     }, []),
   );
 
@@ -185,6 +188,26 @@ const Learn = ({route, navigation}) => {
       <SafeAreaView className="flex-1">
         <View className="flex-1 items-center justify-center">
           <ActivityIndicator color={Colors.primary} size="large" />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (doneLoading && SECTIONS.length === 0) {
+    return (
+      <SafeAreaView className="flex-1">
+        <View className="flex-1 items-center justify-center">
+          <Text className="text-lg font-bold font-now text-gray-800 text-center">
+            Unable to fetch course data, kindly check your internet connection
+          </Text>
+          <Pressable
+            className="mt-5 bg-primary p-3 rounded px-5"
+            onPress={() => {
+              setDoneLoading(false);
+              getCourse();
+            }}>
+            <Text className="text-white font-bold font-now">Retry</Text>
+          </Pressable>
         </View>
       </SafeAreaView>
     );
