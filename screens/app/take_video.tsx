@@ -261,6 +261,7 @@ const TakeVIdeo = ({route, navigation}) => {
     <View className="bg-black">
       <View className="relative w-full h-full flex items-start justify-start">
         <Video
+          ignoreSilentSwitch={'ignore'}
           ref={refVideo}
           controls={false}
           className="w-full h-full"
