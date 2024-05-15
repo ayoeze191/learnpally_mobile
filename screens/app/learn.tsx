@@ -224,10 +224,6 @@ const Learn = ({route, navigation}) => {
           <Text className="font-now text-xl text-black font-bold">
             {course?.title}
           </Text>
-          <ChevronDownIcon
-            style={{width: 20, height: 20}}
-            color={Colors.text}
-          />
         </Pressable>
         <View className="w-full bg-gray-300 rounded-md mt-3 h-3 overflow-hidden">
           <View

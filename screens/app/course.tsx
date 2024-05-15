@@ -240,7 +240,7 @@ const CoursesScreen = ({navigation}) => {
               </Pressable>
             </View>
             <Text className="font-bold font-now text-2xl text-black">
-              What do you want to learn?
+            What are you learning today?
             </Text>
             <Text className="font-now font-normal text-gray-500 text-base">
               What would you like to learn today? Choose from our wide range of
