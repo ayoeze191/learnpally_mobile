@@ -103,7 +103,7 @@ const CoursesScreen = ({navigation}) => {
       )?.points,
     };
   }, [
-     courseStore.enrollmentCourses,
+    courseStore.enrollmentCourses,
     courseStore.popularCourses,
     courseStore.suggestedCourses,
     courseStore.otherCourses,
@@ -240,7 +240,7 @@ const CoursesScreen = ({navigation}) => {
               </Pressable>
             </View>
             <Text className="font-bold font-now text-2xl text-black">
-            What are you learning today?
+              What are you learning today?
             </Text>
             <Text className="font-now font-normal text-gray-500 text-base">
               What would you like to learn today? Choose from our wide range of
@@ -433,9 +433,11 @@ const CoursesScreen = ({navigation}) => {
             <BottomSheetScrollView>
               <View className="p-5 relative">
                 {isEnrolledInCourse() && (
-                  <Text className="z-10 text-white rounded-full absolute top-8 right-8 bg-primary py-2 px-4 text-xs">
-                    {isEnrolledInCourse()?.points} points earned
-                  </Text>
+                  <View className="bg-primary py-2 px-4 rounded-full absolute top-8 right-8 z-10">
+                    <Text className=" text-white text-xs">
+                      {isEnrolledInCourse()?.points} points earned
+                    </Text>
+                  </View>
                 )}
 
                 <Image

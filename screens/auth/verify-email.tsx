@@ -49,11 +49,11 @@ const VerifyEmail = ({navigation, route}) => {
     <View className="bg-gray-100 p-4 mt-10">
       <View className="flex flex-row items-center">
         {Platform.OS === 'android' && (
-          <Pressable onPress={() => navigation.goBack()}>
+          <Pressable className="ml-4" onPress={() => navigation.goBack()}>
             <ChevronLeftIcon size={30} color="black" />
           </Pressable>
         )}
-        <Text className="font-now text-3xl font-bold text-black ml-4">
+        <Text className="font-now text-3xl font-bold text-black">
           Verify Email
         </Text>
       </View>

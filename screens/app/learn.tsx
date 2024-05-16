@@ -24,6 +24,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import truncate from '../../utils/truncate';
 import Toast from 'react-native-simple-toast';
 import {useAxios} from '../../content/AxiosContext';
+import {ArrowLeftIcon} from 'react-native-heroicons/solid';
 
 const Learn = ({route, navigation}) => {
   const {authAxios} = useAxios();
@@ -217,11 +218,13 @@ const Learn = ({route, navigation}) => {
     <SafeAreaView className="flex-1">
       <View className="px-5 pt-10">
         <Pressable
-          className="flex-row items-center justify-between"
+          className="flex-row items-center justify-start"
+          hitSlop={10}
           onPress={() => {
             navigation.navigate('Courses');
           }}>
-          <Text className="font-now text-xl text-black font-bold">
+          <ArrowLeftIcon color={'#000'} size={24} />
+          <Text className="font-now text-xl text-black font-bold ml-2">
             {course?.title}
           </Text>
         </Pressable>
@@ -236,9 +239,11 @@ const Learn = ({route, navigation}) => {
         <Text className="text-sm text-gray-500 font-now font-normal mt-2">
           {course && truncate(course?.description, 150)}
         </Text>
-        <Text className="mt-2 text-sm font-semibold bg-primary px-2 py-2 text-white rounded-md">
-          {enrollmentData?.points || 0} Points earned
-        </Text>
+        <View className="rounded-md bg-primary px-2 py-2 mt-2 ">
+          <Text className="text-sm font-semibold  text-white ">
+            {enrollmentData?.points || 0} points earned
+          </Text>
+        </View>
       </View>
       <ScrollView className="flex-1 bg-gray-100 px-5 mt-10">
         <View>

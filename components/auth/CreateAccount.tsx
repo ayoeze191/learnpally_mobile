@@ -20,6 +20,7 @@ const defaultForm = {
   firstName: '',
   lastName: '',
   gender: '',
+  phoneNumber: '',
   country: 'Nigeria',
 };
 
@@ -52,6 +53,7 @@ const CreateAccountSheet = ({
     password: '',
     gender: '',
     firstName: '',
+    phoneNumber: '',
     lastName: '',
   });
 
@@ -61,6 +63,7 @@ const CreateAccountSheet = ({
       password: '',
       firstName: '',
       gender: '',
+      phoneNumber: '',
       lastName: '',
     });
     setErrorMessage('');
@@ -148,6 +151,17 @@ const CreateAccountSheet = ({
               value={form.password}
               onChangeText={text => setForm({...form, password: text})}
               error={error.password}
+            />
+
+            <UITextInput
+              wrapperClassNames="mt-5"
+              placeholder="Phone Number"
+              enterKeyHint="done"
+              inputMode="tel"
+              keyboardType="phone-pad"
+              value={form.phoneNumber}
+              onChangeText={text => setForm({...form, phoneNumber: text})}
+              error={error.phoneNumber}
             />
 
             <UIPicker

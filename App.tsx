@@ -8,6 +8,7 @@ import {AuthProvider} from './content/AuthContext';
 import {AxiosProvider} from './content/AxiosContext';
 // import PaymentModal from './components/Payment';
 import GlobalLoader from './components/GlobalLoader';
+import {Platform} from 'react-native';
 
 const clarityConfig = {
   logLevel: LogLevel.Verbose,
@@ -16,7 +17,7 @@ const clarityConfig = {
 
 const isDEV = process.env.NODE_ENV === 'development';
 
-if (!isDEV) {
+if (!isDEV && Platform.OS === 'android') {
   initialize('m8pqn0nmm9', clarityConfig);
 }
 

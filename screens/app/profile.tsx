@@ -58,7 +58,7 @@ const Profile = ({navigation}) => {
             onPress={() => Linking.openURL('mailto:support@learnpally.com')}
           />
           <LinkAction
-            title="Request account delete"
+            title="Request account deletion"
             subtitle="Request to delete your account"
             onPress={() =>
               Linking.openURL(
