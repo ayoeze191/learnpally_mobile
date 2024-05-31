@@ -58,9 +58,9 @@ const TakeVIdeo = ({route, navigation}) => {
 
   const refVideo = React.createRef<VideoRef>();
   const videoSpeeds = [0.75, 1.0, 1.25, 1.5];
-  const [videoSpeed, setVideoSpeed] = useState(1);
+  const [videoSpeed, setVideoSpeed] = useState(1.0);
   const [isReady, setIsReady] = useState(false);
-  const [lockControl, setLockControl] = React.useState(true);
+  const [lockControl, setLockControl] = React.useState(false);
   const [isPast75, setIsPast75] = useState(false);
   const [thumbnail, setThumbnail] = useState(null);
   const {authAxios} = useAxios();
@@ -122,12 +122,12 @@ const TakeVIdeo = ({route, navigation}) => {
     }
   };
 
-  // const handleVideoSpeed = () => {
-  //   const index = videoSpeeds.indexOf(videoSpeed);
-  //   const speed = videoSpeeds[index + 1] || videoSpeeds[0];
-  //   setVideoSpeed(speed);
-  //   refVideo.current.rate = speed;
-  // };
+  const handleVideoSpeed = () => {
+    const index = videoSpeeds.indexOf(videoSpeed);
+    const speed = videoSpeeds[index + 1] || videoSpeeds[0];
+    setVideoSpeed(speed);
+    refVideo.current.rate = speed;
+  };
 
   const handlePauseNPlay = async () => {
     if (videoStatus.isPlaying) {
@@ -144,13 +144,6 @@ const TakeVIdeo = ({route, navigation}) => {
   };
 
   const forward15Seconds = async () => {
-    if (lockControl) {
-      Toast.show(
-        'You can forward the video after watching 75% of the video',
-        Toast.LONG,
-      );
-      return;
-    }
     if (refVideo !== null) {
       setVideoStatus(prev => ({
         ...prev,
@@ -269,6 +262,7 @@ const TakeVIdeo = ({route, navigation}) => {
           poster={thumbnail || ''}
           posterResizeMode="cover"
           muted={false}
+          rate={videoSpeed}
           source={{
             uri: convertToProxyURL(route.params.lesson.link),
           }}
@@ -312,11 +306,11 @@ const TakeVIdeo = ({route, navigation}) => {
             <Text className="text-white text-sm truncate font-now font-semibold">
               {route.params.lesson.title}
             </Text>
-            {/* <TouchableOpacity onPress={handleVideoSpeed}>
+            <TouchableOpacity onPress={handleVideoSpeed}>
               <Text className="text-white font-now text-sm font-normal uppercase">
                 {videoSpeed}x
               </Text>
-            </TouchableOpacity> */}
+            </TouchableOpacity>
           </View>
           <View
             className={`flex flex-row items-center justify-between w-8/12 ${
@@ -382,7 +376,7 @@ const TakeVIdeo = ({route, navigation}) => {
               thumbTintColor={Colors.accent}
               minimumValue={0}
               maximumValue={100}
-              disabled={lockControl}
+              // disabled={lockControl}
             />
             <Text className="font-now font-semibold text-white">
               {getMinutesSecondsFromMilliseconds(videoStatus.totalTime || 0)}
