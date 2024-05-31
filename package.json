@@ -1,6 +1,6 @@
 {
   "name": "learnpally",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "private": true,
   "scripts": {
     "postversion": "react-native-version --never-amend",
