@@ -7,9 +7,11 @@ import {useAxios} from '../../content/AxiosContext';
 
 import {useToast} from 'react-native-toast-notifications';
 import {useAuth} from '../../content/AuthContext';
+import useMixpanel from '../../hooks/useMixpanel';
 
 const VerifyEmail = ({navigation, route}) => {
   const email = route.params.email;
+  const mixpanel = useMixpanel();
 
   const {authAxios} = useAxios();
   const auth = useAuth();
@@ -35,6 +37,18 @@ const VerifyEmail = ({navigation, route}) => {
 
       const loginData = req?.data.data;
       const {user} = loginData;
+
+      // setCustomUserId(user._id);
+      mixpanel.identify(user._id);
+      mixpanel.getPeople().set('$name', `${user.firstName} ${user.lastName}`);
+      mixpanel.getPeople().set('$email', user.email);
+      mixpanel.getPeople().set('Country', user.countryOfResidence);
+
+      mixpanel.track('Create Account', {
+        email: user.email,
+        name: `${user.firstName} ${user.lastName}`,
+      });
+
       auth.login(loginData.token, user);
       setLoading(false);
 

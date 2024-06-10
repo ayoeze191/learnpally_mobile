@@ -1,11 +1,4 @@
-import {
-  Linking,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {Linking, Pressable, ScrollView, Text, View} from 'react-native';
 import React from 'react';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {
@@ -14,11 +7,18 @@ import {
 } from 'react-native-heroicons/solid';
 import {useAuth} from '../../content/AuthContext';
 import {Colors} from 'react-native/Libraries/NewAppScreen';
+import useMixpanel from '../../hooks/useMixpanel';
 
 const Profile = ({navigation}) => {
   const {authState, logout} = useAuth();
+  const mixpanel = useMixpanel();
 
   const handleLogout = () => {
+    mixpanel.track('Logout', {
+      userId: authState.user?._id,
+      email: authState.user?.email,
+    });
+    mixpanel.reset();
     logout();
   };
 

@@ -8,7 +8,8 @@ import {useAuth} from '../../content/AuthContext';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import CreateAccountSheet from '../../components/auth/CreateAccount';
 import ForgetPasswordSheet from '../../components/auth/ForgetPasswordSheet';
-import {setCustomUserId} from 'react-native-clarity';
+// import {setCustomUserId} from 'react-native-clarity';
+import useMixpanel from '../../hooks/useMixpanel';
 
 const defaultForm = {
   email: '',
@@ -35,6 +36,7 @@ const WelcomeScreen = ({navigation}) => {
   const [errorMessage, setErrorMessage] = React.useState('' as string);
   const {nonAuthAxios} = useAxios();
   const auth = useAuth();
+  const mixpanel = useMixpanel();
 
   const handleLogin = useCallback(() => {
     createAccountBottomRef.current?.close();
@@ -92,7 +94,15 @@ const WelcomeScreen = ({navigation}) => {
       });
       const loginData = req?.data.data;
       const {token, user} = loginData;
-      setCustomUserId(user.id);
+      // setCustomUserId(user._id);
+      mixpanel.identify(user._id);
+      mixpanel.getPeople().set('$name', `${user.firstName} ${user.lastName}`);
+      mixpanel.getPeople().set('$email', user.email);
+      mixpanel.getPeople().set('Country', user.countryOfResidence);
+      mixpanel.track('Login', {
+        email: user.email,
+        name: `${user.firstName} ${user.lastName}`,
+      });
       console.log('loginData', loginData);
       auth.login(token, user);
       setLoading(false);

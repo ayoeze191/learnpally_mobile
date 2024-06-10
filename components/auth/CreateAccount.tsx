@@ -1,5 +1,5 @@
 import {View, Text, Pressable} from 'react-native';
-import React, {useCallback, useMemo} from 'react';
+import React, { useMemo} from 'react';
 import BottomSheet, {BottomSheetScrollView} from '@gorhom/bottom-sheet';
 import {UIPasswordInput, UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';

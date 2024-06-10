@@ -16,7 +16,6 @@ const clarityConfig = {
 };
 
 const isDEV = process.env.NODE_ENV === 'development';
-
 if (!isDEV && Platform.OS === 'android') {
   initialize('m8pqn0nmm9', clarityConfig);
 }

@@ -3,6 +3,7 @@ import React, {useContext} from 'react';
 import {logger} from 'react-native-logs';
 
 import {AuthContext} from './AuthContext';
+import useMixpanel from '../hooks/useMixpanel';
 
 var log = logger.createLogger();
 
@@ -17,8 +18,8 @@ const AxiosContext = React.createContext<AxiosContextProps>({
 });
 const {Provider} = AxiosContext;
 
-const isDEV = process.env.NODE_ENV === 'development';
-// const isDEV = false;
+// const isDEV = process.env.NODE_ENV === 'development';
+const isDEV = false;
 
 let devUrl = 'http://localhost:3000/api/v1';
 
@@ -26,6 +27,7 @@ const URL = isDEV ? devUrl : 'https://mapi.learnpally.com/api/v1/';
 
 const AxiosProvider = ({children}: {children: React.ReactNode}) => {
   const authContext = useContext(AuthContext);
+  const mixpanel = useMixpanel();
 
   const authAxios = axios.create({
     baseURL: URL,
@@ -68,6 +70,8 @@ const AxiosProvider = ({children}: {children: React.ReactNode}) => {
         error.response.status === 401 &&
         error?.response?.data?.data?.message === 'Access denied'
       ) {
+        mixpanel.track('Logout');
+        mixpanel.reset();
         authContext.logout();
       }
       return Promise.reject(error);
