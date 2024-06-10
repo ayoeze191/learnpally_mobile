@@ -15,6 +15,7 @@ import {
   VideoCameraIcon,
   CheckBadgeIcon,
   BookmarkIcon,
+  ArrowPathIcon,
 } from 'react-native-heroicons/solid';
 import {Colors} from '../../theme/shared';
 import Accordion from 'react-native-collapsible/Accordion';
@@ -194,96 +195,101 @@ const Learn = ({route, navigation}) => {
     );
   }
 
-  if (doneLoading && SECTIONS.length === 0) {
-    return (
-      <SafeAreaView className="flex-1">
+  return (
+    <SafeAreaView className="flex-1">
+      {doneLoading && SECTIONS.length === 0 ? (
         <View className="flex-1 items-center justify-center">
           <Text className="text-lg font-bold font-now text-gray-800 text-center">
             Unable to fetch course data, kindly check your internet connection
           </Text>
           <Pressable
-            className="mt-5 bg-primary p-3 rounded px-5"
+            className="mt-5 bg-primary p-3 rounded px-5 flex-row items-center justify-center"
             onPress={() => {
               setDoneLoading(false);
               getCourse();
             }}>
-            <Text className="text-white font-bold font-now">Retry</Text>
+            <ArrowPathIcon size={20} color="#fff" />
+            <Text className="text-white ml-1 font-bold font-now">Retry</Text>
           </Pressable>
         </View>
-      </SafeAreaView>
-    );
-  }
+      ) : (
+        <>
+          <View className="px-5 pt-10">
+            <Pressable
+              className="flex-row items-center justify-start"
+              hitSlop={10}
+              onPress={() => {
+                navigation.navigate('Courses');
+              }}>
+              <ArrowLeftIcon color={'#000'} size={24} />
+              <Text className="font-now text-xl text-black font-bold ml-2">
+                {course?.title}
+              </Text>
+            </Pressable>
+            <View className="w-full bg-gray-300 rounded-md mt-3 h-3 overflow-hidden">
+              <View
+                className="bg-primary rounded-md h-full"
+                style={{
+                  width: `${Number(videoProgressData.progress)}%`,
+                }}
+              />
+            </View>
+            <Text className="text-sm text-gray-500 font-now font-normal mt-2">
+              {course && truncate(course?.description, 150)}
+            </Text>
+            <View className="rounded-md bg-primary px-2 py-2 mt-2 ">
+              <Text className="text-sm font-semibold  text-white ">
+                {enrollmentData?.points || 0} points earned
+              </Text>
+            </View>
+          </View>
+          <ScrollView className="flex-1 bg-gray-100 px-5 mt-10">
+            <View>
+              <Accordion
+                activeSections={activeSections}
+                sections={SECTIONS}
+                renderSectionTitle={_renderSectionTitle}
+                renderHeader={_renderHeader}
+                renderContent={_renderContent}
+                onChange={_updateSections}
+                touchableComponent={Pressable}
+              />
+            </View>
 
-  return (
-    <SafeAreaView className="flex-1">
-      <View className="px-5 pt-10">
-        <Pressable
-          className="flex-row items-center justify-start"
-          hitSlop={10}
-          onPress={() => {
-            navigation.navigate('Courses');
-          }}>
-          <ArrowLeftIcon color={'#000'} size={24} />
-          <Text className="font-now text-xl text-black font-bold ml-2">
-            {course?.title}
-          </Text>
-        </Pressable>
-        <View className="w-full bg-gray-300 rounded-md mt-3 h-3 overflow-hidden">
-          <View
-            className="bg-primary rounded-md h-full"
-            style={{
-              width: `${Number(videoProgressData.progress)}%`,
-            }}
-          />
-        </View>
-        <Text className="text-sm text-gray-500 font-now font-normal mt-2">
-          {course && truncate(course?.description, 150)}
-        </Text>
-        <View className="rounded-md bg-primary px-2 py-2 mt-2 ">
-          <Text className="text-sm font-semibold  text-white ">
-            {enrollmentData?.points || 0} points earned
-          </Text>
-        </View>
-      </View>
-      <ScrollView className="flex-1 bg-gray-100 px-5 mt-10">
-        <View>
-          <Accordion
-            activeSections={activeSections}
-            sections={SECTIONS}
-            renderSectionTitle={_renderSectionTitle}
-            renderHeader={_renderHeader}
-            renderContent={_renderContent}
-            onChange={_updateSections}
-            touchableComponent={Pressable}
-          />
-        </View>
-        <Text className="text-center font-now font-bold text-gray-900 mb-2">
-          {videoProgressData.totalWatchedClasses} out of{' '}
-          {videoProgressData.totalClasses} classes watched
-        </Text>
-        <PrimaryButton
-          title="Request Certificate"
-          wrapperClassNames={`mb-1 p-4 ${
-            videoProgressData.totalClasses !==
-            videoProgressData.totalWatchedClasses
-              ? 'bg-gray-300'
-              : 'bg-primary'
-          } `}
-          size="lg"
-          disabled={
-            videoProgressData.totalClasses !==
-            videoProgressData.totalWatchedClasses
-          }
-          onPress={() => {
-            navigation.navigate('Certificate', {
-              enrolledCourseId: enrolledCourse._id,
-            });
-          }}
-        />
-        <Text className="text-sm font-now text-gray-600 mb-10 ">
-          You can download your certificate after completing the course
-        </Text>
-      </ScrollView>
+            {SECTIONS.length > 0 && (
+              <>
+                <Text className="text-center font-now font-bold text-gray-900 mb-2">
+                  {videoProgressData.totalWatchedClasses} out of{' '}
+                  {videoProgressData.totalClasses} classes watched
+                </Text>
+                <PrimaryButton
+                  title="Request Certificate"
+                  wrapperClassNames={`mb-1 p-4 ${
+                    videoProgressData.totalClasses !==
+                    videoProgressData.totalWatchedClasses
+                      ? 'bg-gray-300'
+                      : 'bg-primary'
+                  } `}
+                  size="lg"
+                  disabled={
+                    videoProgressData.totalClasses !==
+                    videoProgressData.totalWatchedClasses
+                  }
+                  onPress={() => {
+                    navigation.navigate('Certificate', {
+                      enrolledCourseId: enrolledCourse._id,
+                    });
+                  }}
+                />
+              </>
+            )}
+
+            <Text className="text-sm font-now text-gray-600 mb-10 ">
+              You can download your certificate after completing the course
+            </Text>
+          </ScrollView>
+        </>
+      )}
     </SafeAreaView>
   );
 };
