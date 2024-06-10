@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "354319478839",
+    "project_id": "learnpally",
+    "storage_bucket": "learnpally.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:354319478839:android:8c6a69cdce84d74d324fb2",
+        "android_client_info": {
+          "package_name": "com.learnpally.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "354319478839-jt0ovqh168rfq35eknt4v6ce35sd3jsk.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.learnpally.app",
+            "certificate_hash": "42152f1868fc5442171139833cecbc40e37818ed"
+          }
+        },
+        {
+          "client_id": "354319478839-bm9r3p2ld5rhnpvkjngrhf6gs8g9cita.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDoS5Agd4BQGJSu7NtnfxHSUFXJw7nFJh8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "354319478839-bm9r3p2ld5rhnpvkjngrhf6gs8g9cita.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "354319478839-m8n7slt3sasdgoglmq3svbqlhoma0mok.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.learnpally.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
