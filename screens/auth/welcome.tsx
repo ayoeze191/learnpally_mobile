@@ -132,7 +132,7 @@ const WelcomeScreen = ({navigation}) => {
             className="w-10 h-10 mr-2 object-contain"
           />
           <Text className="font-now font-bold text-xl text-black">
-            learnpally;
+            Learnpally
           </Text>
         </View>
         <View className="flex-1 items-center justify-center">
@@ -187,7 +187,7 @@ const WelcomeScreen = ({navigation}) => {
                 Welcome back!
               </Text>
               <Text className="font-normal text-gray-400 font-now text-sm">
-                Welcome back to learnpally; Login to continue your learning
+                Welcome back to Learnpally Login to continue your learning
               </Text>
               <View className="mt-10">
                 <UITextInput
