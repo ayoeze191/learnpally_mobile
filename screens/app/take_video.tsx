@@ -193,11 +193,6 @@ const TakeVIdeo = ({route, navigation}) => {
     if (isDurationPast75Percent && !isPast75 && !updatingCourse) {
       setUpdatingCourse(true);
 
-      Toast.show(
-        'Awesome! You have completed this video. Playback is now enabled',
-        Toast.LONG,
-      );
-
       const data = route.params.enrolledData;
 
       const points = data.points || 0;
