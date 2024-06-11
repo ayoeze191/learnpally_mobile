@@ -1,5 +1,5 @@
 import {View, Text, SafeAreaView, Image, Pressable} from 'react-native';
-import React, {useCallback, useMemo, useRef} from 'react';
+import React, {useCallback, useEffect, useMemo, useRef} from 'react';
 import BottomSheet, {BottomSheetScrollView} from '@gorhom/bottom-sheet';
 import {UIPasswordInput, UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
@@ -10,6 +10,17 @@ import CreateAccountSheet from '../../components/auth/CreateAccount';
 import ForgetPasswordSheet from '../../components/auth/ForgetPasswordSheet';
 // import {setCustomUserId} from 'react-native-clarity';
 import useMixpanel from '../../hooks/useMixpanel';
+import gAuth from '@react-native-firebase/auth';
+import {GoogleSignin} from '@react-native-google-signin/google-signin';
+import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
+import {Colors} from '../../theme/shared';
+import useGlobalLoader from '../../state/globalLoader';
+import {Toast} from 'react-native-toast-notifications';
+
+GoogleSignin.configure({
+  webClientId:
+    '354319478839-bm9r3p2ld5rhnpvkjngrhf6gs8g9cita.apps.googleusercontent.com',
+});
 
 const defaultForm = {
   email: '',
@@ -37,6 +48,7 @@ const WelcomeScreen = ({navigation}) => {
   const {nonAuthAxios} = useAxios();
   const auth = useAuth();
   const mixpanel = useMixpanel();
+  const globalLoader = useGlobalLoader();
 
   const handleLogin = useCallback(() => {
     createAccountBottomRef.current?.close();
@@ -132,6 +144,63 @@ const WelcomeScreen = ({navigation}) => {
     }
   };
 
+  async function onGoogleButtonPress() {
+    try {
+      globalLoader.toggle();
+      await GoogleSignin.hasPlayServices({showPlayServicesUpdateDialog: true});
+      const {idToken} = await GoogleSignin.signIn();
+      const googleCredential = gAuth.GoogleAuthProvider.credential(idToken);
+      gAuth().signInWithCredential(googleCredential);
+
+      // eslint-disable-next-line no-catch-shadow
+    } catch (error) {
+      globalLoader.set(false);
+      console.log('error', error);
+      if (error.message === 'Sign in action cancelled') {
+        Toast.show('Sign in action cancelled', {
+          type: 'error',
+        });
+        return;
+      }
+      Toast.show(error.message || 'Unable to sign in', {
+        type: 'error',
+      });
+    }
+  }
+
+  useEffect(() => {
+    const subscriber = gAuth().onAuthStateChanged(async gUser => {
+      const authToken = await gUser?.getIdToken();
+
+      if (!authToken) {
+        globalLoader.set(false);
+        return;
+      }
+
+      const req = await nonAuthAxios?.post('/auth/google-signin', {
+        token: authToken,
+      });
+
+      const loginData = req?.data.data;
+      const {token, user} = loginData;
+
+      // setCustomUserId(user._id);
+      mixpanel.identify(user._id);
+      mixpanel.getPeople().set('$name', `${user.firstName} ${user.lastName}`);
+      mixpanel.getPeople().set('$email', user.email);
+      mixpanel.getPeople().set('Country', user.countryOfResidence);
+      mixpanel.track('Google Login', {
+        email: user.email,
+        name: `${user.firstName} ${user.lastName}`,
+      });
+
+      auth.login(token, user);
+      globalLoader.set(false);
+    });
+
+    return subscriber;
+  }, []);
+
   return (
     <>
       <SafeAreaView className="flex-1 bg-primary/10">
@@ -152,14 +221,25 @@ const WelcomeScreen = ({navigation}) => {
         </View>
         <View className="items-center justify-end px-5">
           <Pressable
-            className="bg-primary border-2 border-primary mt-2 w-full py-3 rounded-md shadow-md"
+            className="bg-transparent border-2 border-primary mt-2 w-full py-3 rounded-md shadow-md"
             onPress={() => {
               createAccountBottomRef.current?.snapToIndex(1);
             }}>
-            <Text className="text-white text-center font-bold uppercase text-sm font-now">
+            <Text className="text-primary text-center font-bold uppercase text-sm font-now">
               Sign up with email
             </Text>
           </Pressable>
+          <Pressable
+            className="bg-primary border-2 border-primary mt-2 flex flex-row items-center justify-center w-full py-3 rounded-md shadow-md"
+            onPress={() => {
+              onGoogleButtonPress();
+            }}>
+            <FontAwesomeIcon name="google" size={18} color={Colors.white} />
+            <Text className="text-white text-center font-bold uppercase text-sm font-now ml-2">
+              Continue with Google
+            </Text>
+          </Pressable>
+
           <Pressable
             className="my-10 items-center justify-center"
             onPress={handleLogin}>

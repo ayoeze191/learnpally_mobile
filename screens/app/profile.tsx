@@ -8,17 +8,21 @@ import {
 import {useAuth} from '../../content/AuthContext';
 import {Colors} from 'react-native/Libraries/NewAppScreen';
 import useMixpanel from '../../hooks/useMixpanel';
+import auth from '@react-native-firebase/auth';
 
 const Profile = ({navigation}) => {
   const {authState, logout} = useAuth();
   const mixpanel = useMixpanel();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     mixpanel.track('Logout', {
       userId: authState.user?._id,
       email: authState.user?.email,
     });
     mixpanel.reset();
+    if (authState.user.authMethod === 'google') {
+      await auth().signOut();
+    }
     logout();
   };
 

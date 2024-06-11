@@ -194,6 +194,7 @@ const CoursesScreen = ({navigation}) => {
         } catch (error) {
           Toast.show('An error occurred while fetching courses', Toast.LONG);
           // fetchCourses();
+          console.log(error.response);
         }
       };
       const getEnrollmentInfos = async () => {
@@ -203,7 +204,7 @@ const CoursesScreen = ({navigation}) => {
           setEnrolledCourses(enrollmentInfo.data);
           courseStore.setEnrolledCourses(enrollmentInfo.data);
         } catch (error) {
-          // console.log(error.response);
+          console.log(error.response);
           // getEnrollmentInfos();
         }
       };
