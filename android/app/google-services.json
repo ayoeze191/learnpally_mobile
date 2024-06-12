@@ -14,6 +14,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "354319478839-8tb1d04ii32dkcvtk76g9ejvfqbjl8q3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.learnpally.app",
+            "certificate_hash": "ed0d92965006a0219f5a00a0d371910942671732"
+          }
+        },
+        {
+          "client_id": "354319478839-fb7pqs0rac89u5v8tmsnttjhaq3qodq1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.learnpally.app",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
           "client_id": "354319478839-jt0ovqh168rfq35eknt4v6ce35sd3jsk.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
