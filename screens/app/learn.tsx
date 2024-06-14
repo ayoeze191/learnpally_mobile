@@ -41,11 +41,10 @@ const Learn = ({route, navigation}) => {
     totalWatchedClasses: 0,
     progress: 0,
   });
+  const [isError, setIsError] = React.useState(false);
 
   const startWatching = async item => {
     const enrolledCourseId = route.params.enrolledCourse._id;
-
-    console.log('enrolledCourseId', enrolledCourseId);
 
     if (item.status === 'NON_WATCHED') {
       Toast.show('You have to watch the previous classes first', Toast.LONG);
@@ -174,6 +173,7 @@ const Learn = ({route, navigation}) => {
       setDoneLoading(true);
     } catch (error) {
       setLoading(false);
+      setIsError(true);
       console.log('error', error);
     }
   };
@@ -197,10 +197,11 @@ const Learn = ({route, navigation}) => {
 
   return (
     <SafeAreaView className="flex-1">
-      {doneLoading && SECTIONS.length === 0 ? (
+      {doneLoading && isError ? (
         <View className="flex-1 items-center justify-center">
           <Text className="text-lg font-bold font-now text-gray-800 text-center">
-            Unable to fetch course information, kindly check your internet connection
+            Unable to fetch course information, kindly check your internet
+            connection
           </Text>
           <Pressable
             className="mt-5 bg-primary p-3 rounded px-5 flex-row items-center justify-center"

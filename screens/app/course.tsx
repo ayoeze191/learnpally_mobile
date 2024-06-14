@@ -231,13 +231,23 @@ const CoursesScreen = ({navigation}) => {
                 onPress={() => {
                   navigation.navigate('Profile');
                 }}>
-                <CogIcon
-                  size={24}
-                  color="#000"
-                  onPress={() => {
-                    navigation.navigate('Profile');
-                  }}
-                />
+                {authState.user?.profileImage ? (
+                  <View className="border border-primary rounded-full">
+                    <Image
+                      source={{uri: authState.user?.profileImage}}
+                      resizeMode="cover"
+                      className="w-8 h-8 rounded-full "
+                    />
+                  </View>
+                ) : (
+                  <CogIcon
+                    size={24}
+                    color="#000"
+                    onPress={() => {
+                      navigation.navigate('Profile');
+                    }}
+                  />
+                )}
               </Pressable>
             </View>
             <Text className="font-bold font-now text-2xl text-black">
