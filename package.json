@@ -1,6 +1,6 @@
 {
   "name": "learnpally",
-  "version": "0.2.9",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "postversion": "react-native-version --never-amend",
@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^4",
+    "@invertase/react-native-apple-authentication": "^2.3.0",
     "@react-native-async-storage/async-storage": "^1.21.0",
     "@react-native-community/slider": "^4.5.0",
     "@react-native-firebase/app": "^20.1.0",

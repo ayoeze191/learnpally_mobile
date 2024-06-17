@@ -1,4 +1,12 @@
-import {View, Text, SafeAreaView, Image, Pressable} from 'react-native';
+import {
+  View,
+  Text,
+  SafeAreaView,
+  Image,
+  Pressable,
+  Platform,
+  StyleSheet,
+} from 'react-native';
 import React, {useCallback, useEffect, useMemo, useRef} from 'react';
 import BottomSheet, {BottomSheetScrollView} from '@gorhom/bottom-sheet';
 import {UIPasswordInput, UITextInput} from '../../components/Input';
@@ -16,6 +24,10 @@ import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import {Colors} from '../../theme/shared';
 import useGlobalLoader from '../../state/globalLoader';
 import {Toast} from 'react-native-toast-notifications';
+import {
+  // AppleButton,
+  appleAuth,
+} from '@invertase/react-native-apple-authentication';
 
 GoogleSignin.configure({
   webClientId:
@@ -152,6 +164,8 @@ const WelcomeScreen = ({navigation}) => {
       const googleCredential = gAuth.GoogleAuthProvider.credential(idToken);
       gAuth().signInWithCredential(googleCredential);
 
+      globalLoader.set(false);
+
       // eslint-disable-next-line no-catch-shadow
     } catch (error) {
       globalLoader.set(false);
@@ -168,16 +182,52 @@ const WelcomeScreen = ({navigation}) => {
     }
   }
 
+  async function onAppleButtonPress() {
+    try {
+      globalLoader.toggle();
+      const appleAuthRequestResponse = await appleAuth.performRequest({
+        requestedOperation: appleAuth.Operation.LOGIN,
+        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
+      });
+
+      if (!appleAuthRequestResponse.identityToken) {
+        throw new Error('Apple Sign-In failed - no identify token returned');
+      }
+
+      const {identityToken, nonce} = appleAuthRequestResponse;
+      const appleCredential = gAuth.AppleAuthProvider.credential(
+        identityToken,
+        nonce,
+      );
+      globalLoader.set(false);
+
+      // Sign the user in with the credential
+      gAuth().signInWithCredential(appleCredential);
+
+      // eslint-disable-next-line no-catch-shadow
+    } catch (error) {
+      globalLoader.set(false);
+      console.log(error);
+      Toast.show('Unable to SignIn');
+      // Toast.show(error.message || 'Unable to sign in', {
+      //   type: 'error',
+      // });
+    }
+  }
+
   useEffect(() => {
     const subscriber = gAuth().onAuthStateChanged(async gUser => {
+      globalLoader.set(true);
+
       const authToken = await gUser?.getIdToken();
+      const signInMethod = gUser?.providerData[0]?.providerId;
 
       if (!authToken) {
         globalLoader.set(false);
         return;
       }
 
-      const req = await nonAuthAxios?.post('/auth/google-signin', {
+      const req = await nonAuthAxios?.post('/auth/oauth-signin', {
         token: authToken,
       });
 
@@ -189,7 +239,7 @@ const WelcomeScreen = ({navigation}) => {
       mixpanel.getPeople().set('$name', `${user.firstName} ${user.lastName}`);
       mixpanel.getPeople().set('$email', user.email);
       mixpanel.getPeople().set('Country', user.countryOfResidence);
-      mixpanel.track('Google Login', {
+      mixpanel.track(`${signInMethod} Login`, {
         email: user.email,
         name: `${user.firstName} ${user.lastName}`,
       });
@@ -229,6 +279,20 @@ const WelcomeScreen = ({navigation}) => {
               Sign up with email
             </Text>
           </Pressable>
+          {Platform.OS === 'ios' && (
+            <>
+              <Pressable
+                className="bg-primary border-2 border-primary mt-2 flex flex-row items-center justify-center w-full py-3 rounded-md shadow-md"
+                onPress={() => {
+                  onAppleButtonPress();
+                }}>
+                <FontAwesomeIcon name="apple" size={18} color={Colors.white} />
+                <Text className="text-white text-center font-bold uppercase text-sm font-now ml-2">
+                  Continue with Apple
+                </Text>
+              </Pressable>
+            </>
+          )}
           <Pressable
             className="bg-primary border-2 border-primary mt-2 flex flex-row items-center justify-center w-full py-3 rounded-md shadow-md"
             onPress={() => {
@@ -342,3 +406,11 @@ const WelcomeScreen = ({navigation}) => {
 };
 
 export default WelcomeScreen;
+
+// const styles = StyleSheet.create({
+//   iosButton: {
+//     width: '100%',
+//     height: 45,
+//     marginTop: 10,
+//   },
+// });

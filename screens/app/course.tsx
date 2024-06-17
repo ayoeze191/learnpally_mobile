@@ -222,7 +222,7 @@ const CoursesScreen = ({navigation}) => {
             <View className="flex flex-row items-center justify-between mb-5">
               <View>
                 <Text className="font-now font-medium text-gray-700">
-                  Hi, {greetings(authState.user?.firstName)}
+                  Hi, {greetings(authState.user?.firstName || 'User')}
                 </Text>
               </View>
 

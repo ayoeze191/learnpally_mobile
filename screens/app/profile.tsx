@@ -15,15 +15,23 @@ const Profile = ({navigation}) => {
   const mixpanel = useMixpanel();
 
   const handleLogout = async () => {
-    mixpanel.track('Logout', {
-      userId: authState.user?._id,
-      email: authState.user?.email,
-    });
-    mixpanel.reset();
-    if (authState.user.authMethod === 'google') {
-      await auth().signOut();
+    try {
+      mixpanel.track('Logout', {
+        userId: authState.user?._id,
+        email: authState.user?.email,
+      });
+      mixpanel.reset();
+      if (
+        (authState.user?.authMethod === 'google' ||
+          authState.user?.authMethod === 'apple') &&
+        auth().currentUser
+      ) {
+        await auth().signOut();
+      }
+      logout();
+    } catch (error) {
+      console.log(error);
     }
-    logout();
   };
 
   return (

@@ -15,6 +15,8 @@ export default function NavigationIndex() {
   const [needsUpdate, setNeedsUpdate] = React.useState(false);
   const [versionInfo, setVersionInfo] = React.useState(null);
 
+  const isDEV = process.env.NODE_ENV === 'development';
+
   useEffect(() => {
     const checkAppVersion = async () => {
       setCheckingVersion(true);
@@ -30,7 +32,7 @@ export default function NavigationIndex() {
     checkAppVersion();
   }, []);
 
-  if (needsUpdate) {
+  if (needsUpdate && !isDEV) {
     return (
       <View style={styles.container}>
         <View></View>
