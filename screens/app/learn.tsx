@@ -7,7 +7,7 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
-import React, {useCallback} from 'react';
+import React, {useCallback, useEffect} from 'react';
 import {
   ChevronDownIcon,
   PlayIcon,
@@ -26,6 +26,7 @@ import truncate from '../../utils/truncate';
 import Toast from 'react-native-simple-toast';
 import {useAxios} from '../../content/AxiosContext';
 import {ArrowLeftIcon} from 'react-native-heroicons/solid';
+import {getTime} from './take_video';
 
 const Learn = ({route, navigation}) => {
   const {authAxios} = useAxios();
@@ -133,11 +134,8 @@ const Learn = ({route, navigation}) => {
                 </View>
                 {item?.status === 'PRESENT' && (
                   <View className="mt-4">
-                    <PrimaryButton
-                      size="sm"
-                      title={`${
-                        item.type === 'QUIZ' ? 'Take Quiz' : 'Start Watching'
-                      }`}
+                    <ActionBtn
+                      item={item}
                       onPress={() => startWatching(item)}
                     />
                   </View>
@@ -156,6 +154,8 @@ const Learn = ({route, navigation}) => {
 
   const getCourse = async () => {
     setLoading(true);
+    setIsError(false);
+    setDoneLoading(false);
     try {
       const response = await authAxios?.get(
         `/enrollment/${enrolledCourse._id}`,
@@ -174,6 +174,7 @@ const Learn = ({route, navigation}) => {
     } catch (error) {
       setLoading(false);
       setIsError(true);
+      setDoneLoading(true);
       console.log('error', error);
     }
   };
@@ -296,3 +297,31 @@ const Learn = ({route, navigation}) => {
 };
 
 export default Learn;
+
+const ActionBtn = ({onPress, item}) => {
+  const [title, setTitle] = React.useState('Start');
+
+  useEffect(() => {
+    async function getT() {
+      if (item.type === 'QUIZ') {
+        setTitle('Take Quiz');
+        return;
+      }
+
+      const req = await getTime(item._id);
+      if (req && req !== '') {
+        setTitle('Continue');
+      }
+    }
+    getT();
+  }, [item._id, item.type]);
+
+  return (
+    <PrimaryButton
+      wrapperClassNames={''}
+      size="sm"
+      title={title}
+      onPress={onPress}
+    />
+  );
+};
