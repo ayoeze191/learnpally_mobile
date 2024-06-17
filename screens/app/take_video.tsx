@@ -13,10 +13,10 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {createThumbnail} from 'react-native-create-thumbnail';
+// import {createThumbnail} from 'react-native-create-thumbnail';
 import {ChevronLeftIcon} from 'react-native-heroicons/solid';
-import Toast from 'react-native-simple-toast';
-import convertToProxyURL from 'react-native-video-cache';
+// import Toast from 'react-native-simple-toast';
+// import convertToProxyURL from 'react-native-video-cache';
 import {StyleSheet} from 'react-native';
 import Orientation from 'react-native-orientation-locker';
 import {Colors} from '../../theme/shared';
@@ -35,14 +35,13 @@ const width = Dimensions.get('window').height;
 
 const saveTime = async (time, lessonId, from) => {
   try {
-    // console.log({time, lessonId, from});
-    await AsyncStorage.setItem(`lesson-${lessonId}`, time.toString());
+    AsyncStorage.setItem(`lesson-${lessonId}`, time.toString());
   } catch (error) {
     console.log({error});
   }
 };
 
-const getTime = async lessonId => {
+export const getTime = async lessonId => {
   try {
     const value = await AsyncStorage.getItem(`lesson-${lessonId}`);
     if (value !== null) {
@@ -60,9 +59,9 @@ const TakeVIdeo = ({route, navigation}) => {
   const videoSpeeds = [0.75, 1.0, 1.25, 1.5];
   const [videoSpeed, setVideoSpeed] = useState(1.0);
   const [isReady, setIsReady] = useState(false);
-  const [lockControl, setLockControl] = React.useState(false);
+  // const [lockControl, setLockControl] = React.useState(false);
   const [isPast75, setIsPast75] = useState(false);
-  const [thumbnail, setThumbnail] = useState(null);
+  // const [thumbnail, setThumbnail] = useState(null);
   const {authAxios} = useAxios();
   const [videoStatus, setVideoStatus] = useState({
     presentTime: 0,
@@ -74,6 +73,7 @@ const TakeVIdeo = ({route, navigation}) => {
 
   const [showControls, setShowControls] = useState(true);
   const [updatingCourse, setUpdatingCourse] = useState(false);
+  const position = useRef(0);
 
   useEffect(() => {
     setIsReady(false);
@@ -87,18 +87,19 @@ const TakeVIdeo = ({route, navigation}) => {
 
     if (takenLessons.includes(route.params.lesson?._id)) {
       setIsPast75(true);
-      setLockControl(false);
     }
 
-    createThumbnail({
-      url: convertToProxyURL(route.params.lesson.link),
-      timeStamp: 10000,
-    })
-      .then(response => {
-        setThumbnail(response.path);
-        setIsReady(true);
-      })
-      .catch(err => console.log({err}));
+    setIsReady(true);
+
+    // createThumbnail({
+    //   url: convertToProxyURL(route.params.lesson.link),
+    //   timeStamp: 10000,
+    // })
+    //   .then(response => {
+    //     setThumbnail(response.path);
+    //     setIsReady(true);
+    //   })
+    //   .catch(err => console.log({err}));
 
     return () => {
       deactivateKeepAwake();
@@ -111,6 +112,9 @@ const TakeVIdeo = ({route, navigation}) => {
     Orientation.addOrientationListener(handleOrientation);
     return () => {
       Orientation.removeOrientationListener(handleOrientation);
+      const p = position.current;
+      console.log('Saving Time', p, lessonId);
+      saveTime(p, lessonId, 'in interval');
     };
   }, []);
 
@@ -200,7 +204,7 @@ const TakeVIdeo = ({route, navigation}) => {
 
       const presentLessonId = route.params.lesson._id;
 
-      console.log({presentLessonId, t: data.takenLessons});
+      // console.log({presentLessonId, t: data.takenLessons});
 
       const pointsToAdd = data.takenLessons.includes(presentLessonId)
         ? 0
@@ -223,12 +227,11 @@ const TakeVIdeo = ({route, navigation}) => {
       });
 
       setIsPast75(true);
-      setLockControl(false);
-
       setUpdatingCourse(false);
     }
 
-    saveTime(positionMillis, lessonId, 'in interval');
+    position.current = positionMillis;
+    saveTime(position.current, lessonId, 'in interval');
     setVideoStatus(prev => ({
       ...prev,
       presentTime: positionMillis,
@@ -254,12 +257,12 @@ const TakeVIdeo = ({route, navigation}) => {
           controls={false}
           className="w-full h-full"
           resizeMode="contain"
-          poster={thumbnail || ''}
+          // poster={thumbnail || ''}
           posterResizeMode="cover"
           muted={false}
           rate={videoSpeed}
           source={{
-            uri: convertToProxyURL(route.params.lesson.link),
+            uri: route.params.lesson.link,
           }}
           onEnd={() => {
             console.log('Video Ended');
@@ -268,7 +271,6 @@ const TakeVIdeo = ({route, navigation}) => {
           onLoad={() => {
             getTime(lessonId).then(time => {
               if (time) {
-                console.log(time, 'onLoaded');
                 if (refVideo.current) {
                   const _30SecBefore = parseInt(time, 10) / 1000 - 60;
                   refVideo.current.seek(_30SecBefore);
