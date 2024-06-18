@@ -533,7 +533,7 @@
 				CODE_SIGN_ENTITLEMENTS = learnpally/learnpally.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 34;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = WDWQV56D26;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = learnpally/Info.plist;
@@ -572,7 +572,7 @@
 				CODE_SIGN_ENTITLEMENTS = learnpally/learnpally.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 34;
+				CURRENT_PROJECT_VERSION = 35;
 				DEVELOPMENT_TEAM = WDWQV56D26;
 				INFOPLIST_FILE = learnpally/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = learnpally;
