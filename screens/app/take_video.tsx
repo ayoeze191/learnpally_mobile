@@ -262,7 +262,7 @@ const TakeVIdeo = ({route, navigation}) => {
           muted={false}
           rate={videoSpeed}
           source={{
-            uri: route.params.lesson.link,
+            uri: encodeURI(route.params.lesson.link),
           }}
           onEnd={() => {
             console.log('Video Ended');
