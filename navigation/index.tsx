@@ -8,6 +8,7 @@ import {Colors} from '../theme/shared';
 import {checkVersion} from 'react-native-check-version';
 import {PrimaryButton} from '../components/Button';
 import {ArrowPathIcon} from 'react-native-heroicons/micro';
+import DeviceInfo from 'react-native-device-info';
 
 export default function NavigationIndex() {
   const {isAuthenticated, isAuthenticating} = useAuth();
@@ -15,16 +16,18 @@ export default function NavigationIndex() {
   const [needsUpdate, setNeedsUpdate] = React.useState(false);
   const [versionInfo, setVersionInfo] = React.useState(null);
 
-  const isDEV = process.env.NODE_ENV === 'development';
-
   useEffect(() => {
     const checkAppVersion = async () => {
       setCheckingVersion(true);
-      const version = await checkVersion();
+      const version = await checkVersion({
+        currentVersion: DeviceInfo.getBuildNumber(),
+      });
       setVersionInfo(version);
 
       if (version.needsUpdate) {
         setNeedsUpdate(true);
+      } else {
+        setNeedsUpdate(false);
       }
       setCheckingVersion(false);
     };
@@ -32,7 +35,7 @@ export default function NavigationIndex() {
     checkAppVersion();
   }, []);
 
-  if (needsUpdate && !isDEV) {
+  if (needsUpdate) {
     return (
       <View style={styles.container}>
         <View></View>
