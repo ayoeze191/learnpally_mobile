@@ -1,6 +1,0 @@
-2024-06-11 16:40:28.745244+0100 learnpally[533:40774] [javascript] 'enrolledCourseId', '6668327273ced64c38a6b603'
-2024-06-11 16:40:28.848816+0100 learnpally[533:40831] Unlocking All Orientations
-2024-06-11 16:40:28.849186+0100 learnpally[533:40831] Locking to Landscape Left
-2024-06-11 16:40:29.039226+0100 learnpally[533:40747] -[NSNull lowercaseString]: unrecognized selector sent to instance 0x1fb55fa88
-2024-06-11 16:40:29.220619+0100 learnpally[533:40519] [native] Reloading image https://faa-lms-course.fra1.cdn.digitaloceanspaces.com/learnpally/kaleidico-3V8xo5Gbusk-unsplash.jpg as size {627, 240}
-2024-06-11 16:40:29.498834+0100 learnpally[533:40774] [javascript] { err: [Error: -[NSNull lowercaseString]: unrecognized selector sent to instance 0x1fb55fa88] }

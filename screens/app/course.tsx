@@ -26,6 +26,7 @@ import {PrimaryButton} from '../../components/Button';
 // import usePaymentStore from '../../state/paymentStore';
 import useGlobalLoader from '../../state/globalLoader';
 import {useFocusEffect} from '@react-navigation/native';
+import {CoursePageHeader} from '../../components/course_page/header';
 
 const {width} = Dimensions.get('window');
 
@@ -81,43 +82,27 @@ const CoursesScreen = ({navigation}) => {
     [],
   );
 
-  const presentEnrollmentCourse = useCallback(() => {
-    // const courseIds = enrolledCourses.map(enrollment => enrollment.course);
-    const courseIds = courseStore.enrollmentCourses.map(
-      enrollment => enrollment.course,
-    );
-    const lastEnrolledCourse = courseIds[courseIds.length - 1];
-    const courseList = [
-      ...courseStore.popularCourses,
-      ...courseStore.suggestedCourses,
-      ...courseStore.otherCourses,
-    ];
-    const course = courseList.find(course => course._id === lastEnrolledCourse);
-    if (!course) {
-      return null;
-    }
-    return {
-      ...course,
-      points: enrolledCourses.find(
-        enrollment => enrollment.course === lastEnrolledCourse,
-      )?.points,
-    };
-  }, [
-    courseStore.enrollmentCourses,
-    courseStore.popularCourses,
-    courseStore.suggestedCourses,
-    courseStore.otherCourses,
-  ]);
+  const isEnrolledInCourse = useCallback(
+    courseId => {
+      console.log('courseId', courseId);
 
-  const isEnrolledInCourse = useCallback(() => {
-    const d = enrolledCourses.find(
-      enrollment => enrollment?.course === selectedCourse?._id,
-    );
-    return d;
-  }, [enrolledCourses, selectedCourse]);
+      if (courseId) {
+        const d = enrolledCourses.find(
+          enrollment => enrollment?.course === courseId,
+        );
+        return d;
+      }
+      const d = enrolledCourses.find(
+        enrollment => enrollment?.course === selectedCourse?._id,
+      );
+      return d;
+    },
+    [enrolledCourses, selectedCourse],
+  );
 
-  const startLearning = () => {
-    const enrolledCourse = isEnrolledInCourse();
+  const startLearning = (courseId = '') => {
+    console.log('courseId', courseId);
+    const enrolledCourse = isEnrolledInCourse(courseId);
     navigation.navigate('Learn', {
       enrolledCourse,
     });
@@ -215,85 +200,12 @@ const CoursesScreen = ({navigation}) => {
 
   return (
     <View className="flex-1">
-      {/* <SafeAreaView className="flex-1 bg-gray-50"> */}
       <ScrollView>
-        <SafeAreaView className="bg-primary/10">
-          <View className="px-5 py-4 mt-10">
-            <View className="flex flex-row items-center justify-between mb-5">
-              <View>
-                <Text className="font-now font-medium text-gray-700">
-                  Hi, {greetings(authState.user?.firstName || 'User')}
-                </Text>
-              </View>
-
-              <Pressable
-                className="p-2"
-                onPress={() => {
-                  navigation.navigate('Profile');
-                }}>
-                {authState.user?.profileImage ? (
-                  <View className="border border-primary rounded-full">
-                    <Image
-                      source={{uri: authState.user?.profileImage}}
-                      resizeMode="cover"
-                      className="w-8 h-8 rounded-full "
-                    />
-                  </View>
-                ) : (
-                  <CogIcon
-                    size={24}
-                    color="#000"
-                    onPress={() => {
-                      navigation.navigate('Profile');
-                    }}
-                  />
-                )}
-              </Pressable>
-            </View>
-            <Text className="font-bold font-now text-2xl text-black">
-              What are you learning today?
-            </Text>
-            <Text className="font-now font-normal text-gray-500 text-base">
-              What would you like to learn today? Choose from our wide range of
-              courses.
-            </Text>
-          </View>
-          {presentEnrollmentCourse() && (
-            <View className="px-5 py-4">
-              <Pressable
-                onPress={() => openCourse(presentEnrollmentCourse())}
-                className="rounded-md p-3 bg-primary shadow-md">
-                <View className="flex flex-row items-center justify-between">
-                  <Text className="font-now font-bold text-white text-md">
-                    Continue learning
-                  </Text>
-                  <Text className="font-now font-bold text-md text-white rounded-full text-xs px-3 py-1">
-                    {presentEnrollmentCourse().points} points earned
-                  </Text>
-                </View>
-                <View className="rounded-md shadow-lg bg-white mr-3 w-full p-2 flex-row mb-3 mt-3 relative">
-                  <Image
-                    source={{uri: presentEnrollmentCourse().image}}
-                    resizeMode="cover"
-                    className="w-20 h-20 rounded-md"
-                  />
-                  <View className="mx-2 flex-1">
-                    <Text
-                      className="font-bold font-now text-lg text-black"
-                      numberOfLines={1}>
-                      {presentEnrollmentCourse().title}
-                    </Text>
-                    <Text
-                      className="mt-1 font-normal font-now text-xs text-gray-600"
-                      ellipsizeMode="clip">
-                      {truncate(presentEnrollmentCourse().description, 80)}
-                    </Text>
-                  </View>
-                </View>
-              </Pressable>
-            </View>
-          )}
-        </SafeAreaView>
+        <CoursePageHeader
+          goToLearning={startLearning}
+          openCoursePreview={openCourse}
+          setSelectedCourse={setSelectedCourse}
+        />
 
         <View className="py-4 bg-gray-50">
           <Text className="font-now font-bold text-black text-xl mt-5 px-5">
@@ -487,7 +399,7 @@ const CoursesScreen = ({navigation}) => {
                     title="Go to Course"
                     wrapperClassNames="mt-1"
                     size="md"
-                    onPress={startLearning}
+                    onPress={() => startLearning('')}
                   />
                 </View>
               ) : (
@@ -503,7 +415,6 @@ const CoursesScreen = ({navigation}) => {
           </View>
         )}
       </BottomSheet>
-      {/* </SafeAreaView> */}
     </View>
   );
 };

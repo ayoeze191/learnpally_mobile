@@ -18,7 +18,7 @@ const AuthContext = React.createContext<AuthContextProps>({
   login: () => {},
   authState: {
     token: '',
-    user: {},
+    user: null,
   },
   logout: () => {},
   getAccessToken: () => '',
@@ -32,9 +32,16 @@ interface AuthProviderProps {
   children: React.ReactNode;
 }
 
+interface User {
+  firstName: string;
+  lastName: string;
+  email: string;
+  profileImage: string;
+}
+
 interface AuthState {
   token: string;
-  user: object;
+  user: User | null;
 }
 
 async function getTokenAndData() {
@@ -52,7 +59,7 @@ const AuthProvider = ({children}: AuthProviderProps) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authState, setAuthState] = useState<AuthState>({
     token: '',
-    user: {},
+    user: null,
   });
 
   useEffect(() => {

@@ -3,7 +3,9 @@ import React from 'react';
 import {cva} from 'class-variance-authority';
 
 const button = cva(
-  ['w-full flex flex-row items-center justify-center bg-primary rounded-sm'],
+  [
+    'w-full flex flex-row items-center justify-center bg-[#604170] rounded-sm rounded-lg',
+  ],
   {
     variants: {
       size: {
@@ -31,7 +33,7 @@ export const PrimaryButton = ({
       disabled={disabled || loading}
       {...props}>
       {loading && <ActivityIndicator color="white" className="mr-2" />}
-      <Text className="text-now uppercase font-bold text-white">{title}</Text>
+      <Text className="text-now font-bold text-white">{title}</Text>
     </Pressable>
   );
 };
