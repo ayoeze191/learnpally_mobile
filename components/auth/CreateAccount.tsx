@@ -104,10 +104,10 @@ const CreateAccountSheet = ({
           className="px-5"
           keyboardShouldPersistTaps="handled">
           <View className="mt-10" />
-          <Text className="font-bold text-2xl text-black font-now">
+          <Text className="font-bold text-2xl text-black font-dmsans">
             Let's create your account!
           </Text>
-          <Text className="font-normal text-gray-400 font-now text-sm">
+          <Text className="font-normal text-gray-400 font-dmsans text-sm">
             It's time to create your account, get your learning plan and save
             your progress.
           </Text>
@@ -184,7 +184,7 @@ const CreateAccountSheet = ({
 
             {errorMessage && (
               <View className="my-4 bg-red-50 p-4 rounded">
-                <Text className="text-red-500 font-now">{errorMessage}</Text>
+                <Text className="text-red-500 font-dmsans">{errorMessage}</Text>
               </View>
             )}
             <PrimaryButton
@@ -196,10 +196,10 @@ const CreateAccountSheet = ({
             <Pressable
               className="flex-row items-center justify-center mt-5 w-full py-4"
               onPress={() => handleLogin()}>
-              <Text className="text-gray-800 font-now">
+              <Text className="text-gray-800 font-dmsans">
                 I already have an account.{' '}
               </Text>
-              <Text className="text-primary font-now">Login</Text>
+              <Text className="text-primary font-dmsans">Login</Text>
             </Pressable>
           </View>
         </KeyboardAwareScrollView>

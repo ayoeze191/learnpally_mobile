@@ -16,6 +16,7 @@ module.exports = {
       },
       fontFamily: {
         now: ['now'],
+        dmsans: ['DM Sans'],
       },
     },
   },

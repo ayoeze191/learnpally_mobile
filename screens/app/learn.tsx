@@ -75,7 +75,7 @@ const Learn = ({route, navigation}) => {
         </View>
         <View className="flex-row -mt-1 flex-1">
           <Text
-            className={`font-now ${
+            className={`font-dmsans ${
               content?.title?.length > 30 ? 'text-lg' : 'text-xl'
             } text-xl font-bold text-black flex-1`}>
             {content?.title}
@@ -118,7 +118,7 @@ const Learn = ({route, navigation}) => {
                       height={20}
                       style={{marginRight: 5}}
                     />
-                    <Text className="text-md font-bold text-black font-now flex-1">
+                    <Text className="text-md font-bold text-black font-dmsans flex-1">
                       {item.title}
                     </Text>
                   </View>
@@ -200,7 +200,7 @@ const Learn = ({route, navigation}) => {
     <SafeAreaView className="flex-1">
       {doneLoading && isError ? (
         <View className="flex-1 items-center justify-center">
-          <Text className="text-lg font-bold font-now text-gray-800 text-center">
+          <Text className="text-lg font-bold font-dmsans text-gray-800 text-center">
             Unable to fetch course information, kindly check your internet
             connection
           </Text>
@@ -211,7 +211,7 @@ const Learn = ({route, navigation}) => {
               getCourse();
             }}>
             <ArrowPathIcon size={20} color="#fff" />
-            <Text className="text-white ml-1 font-bold font-now">Retry</Text>
+            <Text className="text-white ml-1 font-bold font-dmsans">Retry</Text>
           </Pressable>
         </View>
       ) : (
@@ -224,7 +224,7 @@ const Learn = ({route, navigation}) => {
                 navigation.navigate('Courses');
               }}>
               <ArrowLeftIcon color={'#000'} size={24} />
-              <Text className="font-now text-xl text-black font-bold ml-2">
+              <Text className="font-dmsans text-xl text-black font-bold ml-2">
                 {course?.title}
               </Text>
             </Pressable>
@@ -236,7 +236,7 @@ const Learn = ({route, navigation}) => {
                 }}
               />
             </View>
-            <Text className="text-sm text-gray-500 font-now font-normal mt-2">
+            <Text className="text-sm text-gray-500 font-dmsans font-normal mt-2">
               {course && truncate(course?.description, 150)}
             </Text>
             <View className="rounded-md bg-primary px-2 py-2 mt-2 ">
@@ -260,7 +260,7 @@ const Learn = ({route, navigation}) => {
 
             {SECTIONS.length > 0 && (
               <>
-                <Text className="text-center font-now font-bold text-gray-900 mb-2">
+                <Text className="text-center font-dmsans font-bold text-gray-900 mb-2">
                   {videoProgressData.totalWatchedClasses} out of{' '}
                   {videoProgressData.totalClasses} classes watched
                 </Text>
@@ -286,7 +286,7 @@ const Learn = ({route, navigation}) => {
               </>
             )}
 
-            <Text className="text-sm font-now text-gray-600 mb-10 ">
+            <Text className="text-sm font-dmsans text-gray-600 mb-10 ">
               You can download your certificate after completing the course
             </Text>
           </ScrollView>

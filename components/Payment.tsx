@@ -78,7 +78,7 @@ const PaymentModal = () => {
                 }`}
                 onPress={() => setActiveTab('yearly')}>
                 <Text
-                  className={`font-now font-semibold text-center ${
+                  className={`font-dmsans font-semibold text-center ${
                     activeTab === 'yearly' ? 'text-primary' : 'text-white'
                   }`}>
                   Yearly
@@ -90,14 +90,14 @@ const PaymentModal = () => {
                 }`}
                 onPress={() => setActiveTab('monthly')}>
                 <Text
-                  className={`font-now font-semibold text-center ${
+                  className={`font-dmsans font-semibold text-center ${
                     activeTab === 'monthly' ? 'text-primary' : 'text-white'
                   }`}>
                   Monthly
                 </Text>
               </Pressable>
             </View>
-            <Text className="font-now font-bold text-white text-2xl mt-5">
+            <Text className="font-dmsans font-bold text-white text-2xl mt-5">
               Go Pro!{' '}
               {activeTab === 'yearly'
                 ? ` ${
@@ -113,7 +113,7 @@ const PaymentModal = () => {
                   }
               `}
             </Text>
-            <Text className="font-now text-white mt-1 opacity-50">
+            <Text className="font-dmsans text-white mt-1 opacity-50">
               You can only enroll in one course, Go pro to unlock amazing
               features
             </Text>
@@ -154,13 +154,13 @@ const PaymentModal = () => {
                 onPress={() => {
                   initPayment();
                 }}>
-                <Text className="text-primary font-now font-bold text-center">
+                <Text className="text-primary font-dmsans font-bold text-center">
                   {isInit ? 'Processing...' : 'Go Pro'}
                 </Text>
               </TouchableOpacity>
 
               <Pressable className="p-4" onPress={toggleModal}>
-                <Text className="text-gray-100 font-now text-center text-xs">
+                <Text className="text-gray-100 font-dmsans text-center text-xs">
                   Continue using free
                 </Text>
               </Pressable>

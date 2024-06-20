@@ -43,7 +43,7 @@ export default function NavigationIndex() {
           <View className="flex items-center mb-5">
             <ArrowPathIcon size={75} color={Colors.primary} />
           </View>
-          <Text className="font-now font-bold text-xl text-gray-800 mt-2 text-center">
+          <Text className="font-dmsans font-bold text-xl text-gray-800 mt-2 text-center">
             Update Required
           </Text>
           <Text className="text-center text-gray-400 mt-2">
@@ -62,7 +62,7 @@ export default function NavigationIndex() {
           </View>
         </View>
         <View className="mb-10">
-          <Text className="text-center text-xs text-gray-400 max-w-sm font-now">
+          <Text className="text-center text-xs text-gray-400 max-w-sm font-dmsans">
             Practicing for 18 minutes a day for more than a year makes you
             better than 95% of everyone in the world in that discipline.
           </Text>
@@ -77,12 +77,12 @@ export default function NavigationIndex() {
         <View></View>
         <View>
           <ActivityIndicator size="large" color={Colors.primary} />
-          <Text className="font-now font-bold text-lg text-gray-800 mt-2 text-center">
+          <Text className="font-dmsans font-bold text-lg text-gray-800 mt-2 text-center">
             Setting things up...
           </Text>
         </View>
         <View className="mb-10">
-          <Text className="text-center text-xs text-gray-400 max-w-sm font-now">
+          <Text className="text-center text-xs text-gray-400 max-w-sm font-dmsans">
             Practicing for 18 minutes a day for more than a year makes you
             better than 95% of everyone in the world in that discipline.
           </Text>

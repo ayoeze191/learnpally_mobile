@@ -86,10 +86,10 @@ const ForgetPasswordSheet = ({
             keyboardShouldPersistTaps="handled">
             <View className="mt-10" />
 
-            <Text className="font-bold text-2xl text-black font-now">
+            <Text className="font-bold text-2xl text-black font-dmsans">
               Forgot Password?
             </Text>
-            <Text className="font-normal text-gray-400 font-now text-sm">
+            <Text className="font-normal text-gray-400 font-dmsans text-sm">
               Enter your email address to reset your password
             </Text>
             <View className="mt-10">
@@ -104,7 +104,7 @@ const ForgetPasswordSheet = ({
 
               {errorMessage && (
                 <View className="my-4 bg-red-50 p-4 rounded">
-                  <Text className="text-red-500 font-now">{errorMessage}</Text>
+                  <Text className="text-red-500 font-dmsans">{errorMessage}</Text>
                 </View>
               )}
 
@@ -118,10 +118,10 @@ const ForgetPasswordSheet = ({
               <Pressable
                 className="flex-row items-center justify-center mt-5 w-full py-4"
                 onPress={() => handleCreateAccount()}>
-                <Text className="text-gray-600 font-now">
+                <Text className="text-gray-600 font-dmsans">
                   I don't have an account.{' '}
                 </Text>
-                <Text className="text-primary font-now">Create Account</Text>
+                <Text className="text-primary font-dmsans">Create Account</Text>
               </Pressable>
             </View>
           </KeyboardAwareScrollView>
@@ -133,10 +133,10 @@ const ForgetPasswordSheet = ({
             keyboardShouldPersistTaps="handled">
             <View className="mt-10" />
 
-            <Text className="font-bold text-2xl text-black font-now">
+            <Text className="font-bold text-2xl text-black font-dmsans">
               Reset Password
             </Text>
-            <Text className="font-normal text-gray-400 font-now text-sm">
+            <Text className="font-normal text-gray-400 font-dmsans text-sm">
               Enter the code sent to your email address
             </Text>
             <View className="mt-10">
@@ -177,10 +177,10 @@ const ForgetPasswordSheet = ({
               <ArrowLeftIcon color={'#444444'} />
             </Pressable>
 
-            <Text className="font-bold text-2xl text-black font-now">
+            <Text className="font-bold text-2xl text-black font-dmsans">
               New Password
             </Text>
-            <Text className="font-normal text-gray-400 font-now text-sm">
+            <Text className="font-normal text-gray-400 font-dmsans text-sm">
               Enter your new password
             </Text>
             <View className="mt-10">
@@ -196,7 +196,7 @@ const ForgetPasswordSheet = ({
 
               {errorMessage && (
                 <View className="my-4 bg-red-50 p-4 rounded">
-                  <Text className="text-red-500 font-now">{errorMessage}</Text>
+                  <Text className="text-red-500 font-dmsans">{errorMessage}</Text>
                 </View>
               )}
 

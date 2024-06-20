@@ -208,7 +208,7 @@ const CoursesScreen = ({navigation}) => {
         />
 
         <View className="py-4 bg-gray-50">
-          <Text className="font-now font-bold text-black text-xl mt-5 px-5">
+          <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
             Popular Courses
           </Text>
           <FlatList
@@ -238,21 +238,21 @@ const CoursesScreen = ({navigation}) => {
                   className="flex flex-col justify-between flex-1"
                   onPress={() => {}}>
                   <View>
-                    <Text className="text-lg mt-2 font-now font-bold text-black">
+                    <Text className="text-lg mt-2 font-dmsans font-bold text-black">
                       {item.title}
                     </Text>
-                    <Text className="text-sm font-now font-normal text-gray-500">
+                    <Text className="text-sm font-dmsans font-normal text-gray-500">
                       {truncate(item.description, 80)}
                     </Text>
                   </View>
                   <View className="mt-2 flex-row pb-2">
-                    <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded">
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded">
                       {item?.tags?.lessons || 0} lessons
                     </Text>
-                    <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded ml-2">
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
                       {item?.tags?.hours} hours
                     </Text>
-                    <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded ml-2">
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
                       Beginner
                     </Text>
                   </View>
@@ -262,7 +262,7 @@ const CoursesScreen = ({navigation}) => {
           />
         </View>
         <View className="py-4 bg-gray-50">
-          <Text className="font-now font-bold text-black text-xl mt-5 px-5">
+          <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
             Suggested Courses
           </Text>
           <View>
@@ -290,11 +290,11 @@ const CoursesScreen = ({navigation}) => {
                     className="w-20 h-20 rounded-md"
                   />
                   <View className="mx-2 flex-1">
-                    <Text className="font-bold font-now text-lg text-black">
+                    <Text className="font-bold font-dmsans text-lg text-black">
                       {item.title}
                     </Text>
                     <Text
-                      className="mt-1 font-normal font-now text-xs text-gray-600"
+                      className="mt-1 font-normal font-dmsans text-xs text-gray-600"
                       ellipsizeMode="clip">
                       {truncate(item.description, 80)}
                     </Text>
@@ -305,7 +305,7 @@ const CoursesScreen = ({navigation}) => {
           </View>
         </View>
         <View className=" py-4 bg-gray-50">
-          <Text className="font-now font-bold text-black text-xl mt-5 px-5">
+          <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
             Other Courses
           </Text>
           <View className="mb-10">
@@ -330,11 +330,11 @@ const CoursesScreen = ({navigation}) => {
                     className="w-20 h-20 rounded-md"
                   />
                   <View className="mx-2 flex-1">
-                    <Text className="font-bold font-now text-lg text-black">
+                    <Text className="font-bold font-dmsans text-lg text-black">
                       {item.title}
                     </Text>
                     <Text
-                      className="mt-1 font-normal font-now text-xs text-gray-600"
+                      className="mt-1 font-normal font-dmsans text-xs text-gray-600"
                       ellipsizeMode="clip">
                       {truncate(item.description, 80)}
                     </Text>
@@ -369,20 +369,20 @@ const CoursesScreen = ({navigation}) => {
                   className="w-full h-60 rounded-md"
                 />
                 <View className="mt-4 flex-row pb-2">
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded">
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded">
                     {selectedCourse?.tags?.lessons || 0} lessons
                   </Text>
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded ml-2">
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
                     {selectedCourse?.tags?.hours} hours
                   </Text>
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-now text-primary rounded ml-2">
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
                     Beginner
                   </Text>
                 </View>
-                <Text className="text-2xl font-now font-bold text-black">
+                <Text className="text-2xl font-dmsans font-bold text-black">
                   {selectedCourse?.title}
                 </Text>
-                <Text className="text-sm mt-1 font-now font-normal text-gray-500">
+                <Text className="text-sm mt-1 font-dmsans font-normal text-gray-500">
                   {selectedCourse?.description}
                 </Text>
               </View>
@@ -391,7 +391,7 @@ const CoursesScreen = ({navigation}) => {
               {isEnrolledInCourse() ? (
                 <View>
                   <View className="bg-green-50 p-4 my-2">
-                    <Text className="font-medium text-clip font-now  text-green-500">
+                    <Text className="font-medium text-clip font-dmsans  text-green-500">
                       You have enrolled in this course
                     </Text>
                   </View>

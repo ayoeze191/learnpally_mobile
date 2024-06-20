@@ -17,14 +17,14 @@ export const UITextInput = ({
     <View
       className={`border-b-2 border-gray-500 h-14 bg-gray-100 ${props.wrapperClassNames}`}>
       <TextInput
-        className="w-full px-3 text-gray-500 font-now h-full placeholder:text-gray-500"
+        className="w-full px-3 text-gray-500 font-dmsans h-full placeholder:text-gray-500"
         placeholderTextColor={Colors.text}
         placeholder={placeholder}
         cursorColor={Colors.text}
         {...props}
       />
       {error && (
-        <Text className="text-red-400 font-now mt-1 text-sm">{error}</Text>
+        <Text className="text-red-400 font-dmsans mt-1 text-sm">{error}</Text>
       )}
     </View>
   );

@@ -27,7 +27,7 @@ export const UIPasswordInput = ({
       <View
         className={`flex justify-between flex-row items-center border-b-2 border-gray-500 h-14 bg-gray-100 ${props.wrapperClassNames}`}>
         <TextInput
-          className="w-[90%] text-gray-500 font-now bg-gray-50 px-3 h-full"
+          className="w-[90%] text-gray-500 font-dmsans bg-gray-50 px-3 h-full"
           placeholderTextColor={Colors.text}
           placeholder={placeholder}
           cursorColor={Colors.text}
@@ -45,7 +45,7 @@ export const UIPasswordInput = ({
         </Pressable>
       </View>
       {error && (
-        <Text className="text-red-400 font-now mt-1 text-sm">{error}</Text>
+        <Text className="text-red-400 font-dmsans mt-1 text-sm">{error}</Text>
       )}
     </View>
   );

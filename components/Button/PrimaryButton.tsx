@@ -33,7 +33,7 @@ export const PrimaryButton = ({
       disabled={disabled || loading}
       {...props}>
       {loading && <ActivityIndicator color="white" className="mr-2" />}
-      <Text className="text-now font-bold text-white">{title}</Text>
+      <Text className="font-dmsans font-bold text-white">{title}</Text>
     </Pressable>
   );
 };

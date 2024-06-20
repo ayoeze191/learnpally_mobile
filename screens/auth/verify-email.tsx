@@ -67,11 +67,11 @@ const VerifyEmail = ({navigation, route}) => {
             <ChevronLeftIcon size={30} color="black" />
           </Pressable>
         )}
-        <Text className="font-now text-3xl font-bold text-black">
+        <Text className="font-dmsans text-3xl font-bold text-black">
           Verify Email
         </Text>
       </View>
-      <Text className="font-now text-gray-600 mt-2 leading-relaxed">
+      <Text className="font-dmsans text-gray-600 mt-2 leading-relaxed">
         We've sent a verification email to your email address. Please check your
         <Text className="font-medium"> {email}</Text> inbox or spam/junk and
         enter the OTP below.

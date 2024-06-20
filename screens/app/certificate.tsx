@@ -32,11 +32,11 @@ const Certificate = ({navigation, route}) => {
         <Pressable onPress={() => navigation.goBack()}>
           <ChevronLeftIcon size={30} color="black" />
         </Pressable>
-        <Text className="font-now text-2xl font-bold text-black ml-4">
+        <Text className="font-dmsans text-2xl font-bold text-black ml-4">
           Request certificate
         </Text>
       </View>
-      <Text className="font-now text-gray-600 mt-2 leading-relaxed">
+      <Text className="font-dmsans text-gray-600 mt-2 leading-relaxed">
         Awesome! You have completed the course. You can now request for your
         certificate. Your certificate will be sent to your email.
       </Text>

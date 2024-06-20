@@ -62,7 +62,7 @@ export const CoursePageHeader = ({
       <View className="px-5 py-4 mt-10">
         <View className="flex flex-row items-center justify-between mb-5">
           <View>
-            <Text className="font-now font-medium text-gray-700">
+            <Text className="font-dmsans font-medium text-gray-700">
               Hi, {greetings(authState.user?.firstName || 'User')}
             </Text>
           </View>
@@ -91,17 +91,17 @@ export const CoursePageHeader = ({
             )}
           </Pressable>
         </View>
-        <Text className="font-bold font-now text-2xl text-black">
+        <Text className="font-bold font-dmsans text-2xl text-black">
           What are you learning today?
         </Text>
-        <Text className="font-now font-normal text-gray-500 text-base">
+        <Text className="font-dmsans font-normal text-gray-500 text-base text-sm">
           What would you like to learn today? Choose from our wide range of
           courses.
         </Text>
       </View>
       {enrollmentCourse.length > 0 && (
         <View className="px-5">
-          <Text className="text-[#2F2037] font-bold mb-2 text-base">
+          <Text className="text-[#2F2037] font-bold mb-2 text-base font-dmsans">
             Ongoing Lessons
           </Text>
           <CourseList
@@ -148,18 +148,19 @@ const CourseList = ({
               });
             }}>
             <View className="flex flex-row items-center justify-between">
-              <Text className="text-[#2F2037] text-xs">
+              <Text className="text-[#2F2037] text-xs font-dmsans">
                 {enrolled.course.feedback}
               </Text>
               <View className="bg-[#E7E6E7] p-2 rounded-lg flex flex-row items-center">
                 <CircleStackIcon size={20} color="#4E4E4E" />
-                <Text className="text-[#4E4E4E] text-xs  pl-1">
+                <Text className="text-[#4E4E4E] text-xs  pl-1 font-dmsans">
                   {enrolled.points} points
                 </Text>
               </View>
             </View>
             <View className="flex flex-row mt-2">
               <CircularProgress
+                key={enrolled._id}
                 radius={30}
                 value={enrolled.course.percentage}
                 inActiveStrokeColor={'#F4F4F4'}
@@ -176,13 +177,13 @@ const CourseList = ({
                 valueSuffixStyle={styles.valueSuffix}
               />
               <View className="ml-2 flex-1">
-                <Text className="text-[#664577] font-bold text-base">
+                <Text className="text-[#664577] font-bold text-base font-dmsans">
                   {enrolled.course.title}
                 </Text>
                 <Text
                   numberOfLines={1}
-                  className="text-[#545454] text-sm font-bold flex-1">
-                  <Text>
+                  className="text-[#545454] text-sm font-bold flex-1 font-dmsans">
+                  <Text className="font-dmsans">
                     {enrolled.course.takenLessons}/
                     {enrolled.course.totalLessons} Lessons |{' '}
                   </Text>

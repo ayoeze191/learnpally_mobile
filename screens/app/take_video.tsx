@@ -300,11 +300,11 @@ const TakeVIdeo = ({route, navigation}) => {
               }}>
               <ChevronLeftIcon color={'#fff'} width={22} height={22} />
             </TouchableOpacity>
-            <Text className="text-white text-sm truncate font-now font-semibold">
+            <Text className="text-white text-sm truncate font-dmsans font-semibold">
               {route.params.lesson.title}
             </Text>
             <TouchableOpacity onPress={handleVideoSpeed}>
-              <Text className="text-white font-now text-sm font-normal uppercase">
+              <Text className="text-white font-dmsans text-sm font-normal uppercase">
                 {videoSpeed}x
               </Text>
             </TouchableOpacity>
@@ -345,7 +345,7 @@ const TakeVIdeo = ({route, navigation}) => {
             className={`w-full py-4 flex items-center justify-start flex-row px-5 bg-black/80 ${
               showControls ? 'opacity-100' : 'opacity-0'
             }`}>
-            <Text className="font-now font-semibold text-white">
+            <Text className="font-dmsans font-semibold text-white">
               {getMinutesSecondsFromMilliseconds(videoStatus.presentTime || 0)}
             </Text>
             <Slider
@@ -375,7 +375,7 @@ const TakeVIdeo = ({route, navigation}) => {
               maximumValue={100}
               // disabled={lockControl}
             />
-            <Text className="font-now font-semibold text-white">
+            <Text className="font-dmsans font-semibold text-white">
               {getMinutesSecondsFromMilliseconds(videoStatus.totalTime || 0)}
             </Text>
           </View>

@@ -260,12 +260,12 @@ const WelcomeScreen = ({navigation}) => {
             source={require('../../assets/images/learnpally.png')}
             className="w-10 h-10 mr-2 object-contain"
           />
-          <Text className="font-now font-bold text-xl text-black">
+          <Text className="font-dmsans font-bold text-xl text-black">
             Learnpally
           </Text>
         </View>
         <View className="flex-1 items-center justify-center">
-          <Text className="font-bold text-3xl font-now px-5 text-center text-primary">
+          <Text className="font-bold text-3xl font-dmsans px-5 text-center text-primary">
             The best way to get started in tech. Learn from the best.
           </Text>
         </View>
@@ -275,7 +275,7 @@ const WelcomeScreen = ({navigation}) => {
             onPress={() => {
               createAccountBottomRef.current?.snapToIndex(1);
             }}>
-            <Text className="text-primary text-center font-bold uppercase text-sm font-now">
+            <Text className="text-primary text-center font-bold uppercase text-sm font-dmsans">
               Sign up with email
             </Text>
           </Pressable>
@@ -287,7 +287,7 @@ const WelcomeScreen = ({navigation}) => {
                   onAppleButtonPress();
                 }}>
                 <FontAwesomeIcon name="apple" size={18} color={Colors.white} />
-                <Text className="text-white text-center font-bold uppercase text-sm font-now ml-2">
+                <Text className="text-white text-center font-bold uppercase text-sm font-dmsans ml-2">
                   Continue with Apple
                 </Text>
               </Pressable>
@@ -299,7 +299,7 @@ const WelcomeScreen = ({navigation}) => {
               onGoogleButtonPress();
             }}>
             <FontAwesomeIcon name="google" size={18} color={Colors.white} />
-            <Text className="text-white text-center font-bold uppercase text-sm font-now ml-2">
+            <Text className="text-white text-center font-bold uppercase text-sm font-dmsans ml-2">
               Continue with Google
             </Text>
           </Pressable>
@@ -307,7 +307,7 @@ const WelcomeScreen = ({navigation}) => {
           <Pressable
             className="my-10 items-center justify-center"
             onPress={handleLogin}>
-            <Text className="font-normal font-now text-gray-800">
+            <Text className="font-normal font-dmsans text-gray-800">
               Already have an account?{' '}
               <Text className="text-primary">Login</Text>
             </Text>
@@ -337,10 +337,10 @@ const WelcomeScreen = ({navigation}) => {
               keyboardShouldPersistTaps="handled">
               <View className="mt-10" />
 
-              <Text className="font-bold text-2xl text-black font-now">
+              <Text className="font-bold text-2xl text-black font-dmsans">
                 Welcome back!
               </Text>
-              <Text className="font-normal text-gray-400 font-now text-sm">
+              <Text className="font-normal text-gray-400 font-dmsans text-sm">
                 Welcome back to Learnpally Login to continue your learning
               </Text>
               <View className="mt-10">
@@ -366,7 +366,7 @@ const WelcomeScreen = ({navigation}) => {
 
                 {errorMessage && (
                   <View className="my-4 bg-red-50 p-4 rounded">
-                    <Text className="text-red-500 font-now">
+                    <Text className="text-red-500 font-dmsans">
                       {errorMessage}
                     </Text>
                   </View>
@@ -376,7 +376,7 @@ const WelcomeScreen = ({navigation}) => {
                   onPress={() => {
                     handleForgetPassword();
                   }}>
-                  <Text className="text-right mt-5 font-now">
+                  <Text className="text-right mt-5 font-dmsans">
                     Forgot Password?
                   </Text>
                 </Pressable>
@@ -391,10 +391,10 @@ const WelcomeScreen = ({navigation}) => {
                 <Pressable
                   className="flex-row items-center justify-center mt-5 w-full py-4"
                   onPress={() => handleCreateAccount()}>
-                  <Text className="text-gray-600 font-now">
+                  <Text className="text-gray-600 font-dmsans">
                     I don't have an account.{' '}
                   </Text>
-                  <Text className="text-primary font-now">Create Account</Text>
+                  <Text className="text-primary font-dmsans">Create Account</Text>
                 </Pressable>
               </View>
             </KeyboardAwareScrollView>

@@ -42,11 +42,11 @@ const Profile = ({navigation}) => {
             <ChevronLeftIcon color={'#fff'} size={24} className="text-white" />
           </Pressable>
 
-          <Text className="text-white font-now font-bold text-lg">
+          <Text className="text-white font-dmsans font-bold text-lg">
             Your Profile
           </Text>
         </View>
-        <Text className="text-white mt-10 text-lg font-now font-bold">
+        <Text className="text-white mt-10 text-lg font-dmsans font-bold">
           {authState.user?.firstName} {authState.user?.lastName}
         </Text>
         <Text className="text-white opacity-50 mt-1">
@@ -97,7 +97,7 @@ const LinkAction = ({title, subtitle, onPress}) => {
         <ArrowTopRightOnSquareIcon size={24} color={Colors.black} />
       </View>
       <View className="flex-1 pb-3">
-        <Text className="text-base font-now font-bold mt-5 text-gray-900">
+        <Text className="text-base font-dmsans font-bold mt-5 text-gray-900">
           {title}
         </Text>
         <Text className="text-gray-400 text-sm">{subtitle}</Text>

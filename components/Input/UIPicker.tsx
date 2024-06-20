@@ -63,7 +63,7 @@ export const UIPicker = ({
         {...props}
       />
       {error && (
-        <Text className="text-red-400 font-now mt-1 text-sm">{error}</Text>
+        <Text className="text-red-400 font-dmsans mt-1 text-sm">{error}</Text>
       )}
     </View>
   );
