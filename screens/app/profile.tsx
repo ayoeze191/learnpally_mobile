@@ -36,7 +36,7 @@ const Profile = ({navigation}) => {
 
   return (
     <SafeAreaView>
-      <View className="bg-primary h-[210] px-5 pt-10">
+      <View className="bg-[#604170] h-[210] px-5 pt-10">
         <View className="flex-row items-center">
           <Pressable onPress={() => navigation.goBack()} className="pr-2 py-2">
             <ChevronLeftIcon color={'#fff'} size={24} className="text-white" />

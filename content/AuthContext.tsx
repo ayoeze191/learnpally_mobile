@@ -37,6 +37,7 @@ interface User {
   lastName: string;
   email: string;
   profileImage: string;
+  favoriteCourses: string[];
 }
 
 interface AuthState {

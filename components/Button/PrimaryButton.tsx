@@ -9,8 +9,8 @@ const button = cva(
   {
     variants: {
       size: {
-        sm: ['h-10'],
-        md: ['h-14'],
+        sm: ['px-4 py-1'],
+        md: ['px-6 py-2'],
       },
     },
     defaultVariants: {
@@ -19,6 +19,14 @@ const button = cva(
   },
 );
 
+interface PrimaryButtonProps {
+  title: string;
+  loading?: boolean;
+  disabled?: boolean;
+  wrapperClassNames?: string;
+  size?: 'sm' | 'md';
+}
+
 export const PrimaryButton = ({
   title,
   loading = false,
@@ -26,14 +34,16 @@ export const PrimaryButton = ({
   wrapperClassNames,
   size = 'md',
   ...props
-}) => {
+}: PrimaryButtonProps) => {
   return (
     <Pressable
       className={button({size}) + ' ' + wrapperClassNames}
       disabled={disabled || loading}
       {...props}>
       {loading && <ActivityIndicator color="white" className="mr-2" />}
-      <Text className="font-dmsans font-bold text-white">{title}</Text>
+      <Text className="font-dmsans font-bold text-white text-base leading-[24]">
+        {title}
+      </Text>
     </Pressable>
   );
 };

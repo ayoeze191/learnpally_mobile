@@ -1,0 +1,16 @@
+ LOG  bandWidth {"bitrate": 9192305, "height": 0, "trackId": "-1", "width": 0}
+ LOG  bandWidth {"bitrate": 9192305, "height": 0, "trackId": "-1", "width": 0}
+ LOG  Video Tracks {"videoTracks": [{"bitrate": 500000, "codecs": "", "height": 360, "index": 0, "selected": false, "trackId": "0", "width": 640}, {"bitrate": 800000, "codecs": "", "height": 480, "index": 1, "selected": false, "trackId": "1", "width": 854}, {"bitrate": 1200000, "codecs": "", "height": 720, "index": 2, "selected": false, "trackId": "2", "width": 1280}]}
+ LOG  bandWidth {"bitrate": 9192305, "height": 0, "trackId": "-1", "width": 0}
+ LOG  bandWidth {"bitrate": 9192305, "height": 0, "trackId": "-1", "width": 0}
+ LOG  Video Loaded {"audioTracks": [{"index": 0, "language": "en", "selected": true, "title": null, "type": "audio/mp4a-latm"}], "canPlayFastForward": true, "canPlayReverse": true, "canPlaySlowForward": true, "canPlaySlowReverse": true, "canStepBackward": true, "canStepForward": true, "currentTime": 0, "duration": 420.566, "naturalSize": {"height": 720, "orientation": "landscape", "width": 1280}, "textTracks": [{"index": 0, "language": null, "selected": false, "title": null, "type": "application/cea-608"}], "trackId": "2", "videoTracks": [{"bitrate": 500000, "codecs": "", "height": 360, "index": 0, "selected": false, "trackId": "0", "width": 640}, {"bitrate": 800000, "codecs": "", "height": 480, "index": 1, "selected": false, "trackId": "1", "width": 854}, {"bitrate": 1200000, "codecs": "", "height": 720, "index": 2, "selected": false, "trackId": "2", "width": 1280}]}
+ LOG  bandWidth {"bitrate": 15418827, "height": 720, "trackId": "2", "width": 1280}
+ LOG  bandWidth {"bitrate": 15418827, "height": 720, "trackId": "2", "width": 1280}
+ LOG  bandWidth {"bitrate": 10953353, "height": 720, "trackId": "2", "width": 1280}
+ LOG  bandWidth {"bitrate": 10953353, "height": 720, "trackId": "2", "width": 1280}
+ LOG  bandWidth {"bitrate": 11198261, "height": 720, "trackId": "2", "width": 1280}
+ LOG  bandWidth {"bitrate": 15220273, "height": 720, "trackId": "2", "width": 1280}
+ LOG  bandWidth {"bitrate": 15220273, "height": 720, "trackId": "2", "width": 1280}
+
+
+ {"audioTracks": [{"index": 0, "language": "", "selected": true, "title": ""}], "canPlayFastForward": false, "canPlayReverse": false, "canPlaySlowForward": true, "canPlaySlowReverse": false, "canStepBackward": false, "canStepForward": false, "currentTime": 0, "duration": 420.5660095214844, "naturalSize": {"height": 360, "orientation": "landscape", "width": 640}, "target": 3173, "textTracks": [{"index": 0, "language": "", "selected": false, "title": ""}]}

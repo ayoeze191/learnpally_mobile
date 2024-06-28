@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import BottomSheet, {
   BottomSheetBackdrop,
   BottomSheetScrollView,
@@ -8,17 +8,14 @@ import {
   FlatList,
   Image,
   Pressable,
-  SafeAreaView,
   Text,
   BackHandler,
   View,
   Alert,
 } from 'react-native';
 import Toast from 'react-native-simple-toast';
-import {CogIcon} from 'react-native-heroicons/solid';
 import {ScrollView} from 'react-native-gesture-handler';
 import {useAuth} from '../../content/AuthContext';
-import {greetings} from '../../utils/greeting';
 import {useAxios} from '../../content/AxiosContext';
 import useCourseStore from '../../state/courseStore';
 import truncate from '../../utils/truncate';
@@ -27,6 +24,7 @@ import {PrimaryButton} from '../../components/Button';
 import useGlobalLoader from '../../state/globalLoader';
 import {useFocusEffect} from '@react-navigation/native';
 import {CoursePageHeader} from '../../components/course_page/header';
+import PopularCourse from '../../components/course_page/course_view/popular_course';
 
 const {width} = Dimensions.get('window');
 
@@ -49,15 +47,12 @@ const getEnrollmentInfo = async authAxios => {
 };
 
 const CoursesScreen = ({navigation}) => {
-  const [loading, setLoading] = useState(true);
   const [enrolledCourses, setEnrolledCourses] = useState([]);
-  const {authState} = useAuth();
   const {authAxios} = useAxios();
   const courseStore = useCourseStore(state => state);
   const bottomSheetRef = React.useRef<BottomSheet>(null);
   const [selectedCourse, setSelectedCourse] = useState('');
   const [enrollingInCourse, setEnrollingInCourse] = useState(false);
-  // const togglePaymentModel = usePaymentStore(state => state.toggleModalVisible);
   const globalLoader = useGlobalLoader();
 
   function openCourse(course) {
@@ -200,7 +195,7 @@ const CoursesScreen = ({navigation}) => {
 
   return (
     <View className="flex-1">
-      <ScrollView>
+      <ScrollView bounces={false}>
         <CoursePageHeader
           goToLearning={startLearning}
           openCoursePreview={openCourse}
@@ -223,41 +218,11 @@ const CoursesScreen = ({navigation}) => {
             }}
             showsHorizontalScrollIndicator={false}
             renderItem={({item}) => (
-              <Pressable
-                onPress={() => openCourse(item)}
-                className="rounded-md shadow bg-white mr-3 p-3 h-[310px]"
-                style={{
-                  width: width - (width / 100) * 30,
-                }}>
-                <Image
-                  source={{uri: item.image}}
-                  resizeMode="cover"
-                  className="w-full h-32 rounded-md"
-                />
-                <View
-                  className="flex flex-col justify-between flex-1"
-                  onPress={() => {}}>
-                  <View>
-                    <Text className="text-lg mt-2 font-dmsans font-bold text-black">
-                      {item.title}
-                    </Text>
-                    <Text className="text-sm font-dmsans font-normal text-gray-500">
-                      {truncate(item.description, 80)}
-                    </Text>
-                  </View>
-                  <View className="mt-2 flex-row pb-2">
-                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded">
-                      {item?.tags?.lessons || 0} lessons
-                    </Text>
-                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
-                      {item?.tags?.hours} hours
-                    </Text>
-                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
-                      Beginner
-                    </Text>
-                  </View>
-                </View>
-              </Pressable>
+              <PopularCourse
+                course={item}
+                key={item._id}
+                openCourse={openCourse}
+              />
             )}
           />
         </View>
@@ -356,7 +321,7 @@ const CoursesScreen = ({navigation}) => {
             <BottomSheetScrollView>
               <View className="p-5 relative">
                 {isEnrolledInCourse() && (
-                  <View className="bg-primary py-2 px-4 rounded-full absolute top-8 right-8 z-10">
+                  <View className="bg-[#604170] py-2 px-4 rounded-full absolute top-8 right-8 z-10">
                     <Text className=" text-white text-xs">
                       {isEnrolledInCourse()?.points} points earned
                     </Text>
@@ -369,13 +334,13 @@ const CoursesScreen = ({navigation}) => {
                   className="w-full h-60 rounded-md"
                 />
                 <View className="mt-4 flex-row pb-2">
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded">
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded">
                     {selectedCourse?.tags?.lessons || 0} lessons
                   </Text>
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded ml-2">
                     {selectedCourse?.tags?.hours} hours
                   </Text>
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
+                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded ml-2">
                     Beginner
                   </Text>
                 </View>

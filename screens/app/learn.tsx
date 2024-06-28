@@ -66,7 +66,7 @@ const Learn = ({route, navigation}) => {
   const _renderHeader = (content, index, isActive, sections) => {
     return (
       <View className="flex-row items-start justify-start py-3">
-        <View className="bg-primary mr-2 rounded p-1">
+        <View className="bg-[#604170] mr-2 rounded p-1">
           {content?.type === 'QUIZ' ? (
             <BookmarkIcon color={Colors.white} width={20} height={20} />
           ) : (
@@ -190,7 +190,7 @@ const Learn = ({route, navigation}) => {
     return (
       <SafeAreaView className="flex-1">
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={Colors.primary} size="large" />
+          <ActivityIndicator color={'#604170'} size="large" />
         </View>
       </SafeAreaView>
     );
@@ -205,7 +205,7 @@ const Learn = ({route, navigation}) => {
             connection
           </Text>
           <Pressable
-            className="mt-5 bg-primary p-3 rounded px-5 flex-row items-center justify-center"
+            className="mt-5 bg-[#604170] p-3 rounded px-5 flex-row items-center justify-center"
             onPress={() => {
               setDoneLoading(false);
               getCourse();
@@ -230,7 +230,7 @@ const Learn = ({route, navigation}) => {
             </Pressable>
             <View className="w-full bg-gray-300 rounded-md mt-3 h-3 overflow-hidden">
               <View
-                className="bg-primary rounded-md h-full"
+                className="bg-[#604170] rounded-md h-full"
                 style={{
                   width: `${Number(videoProgressData.progress)}%`,
                 }}
@@ -239,7 +239,7 @@ const Learn = ({route, navigation}) => {
             <Text className="text-sm text-gray-500 font-dmsans font-normal mt-2">
               {course && truncate(course?.description, 150)}
             </Text>
-            <View className="rounded-md bg-primary px-2 py-2 mt-2 ">
+            <View className="rounded-md bg-[#604170] px-2 py-2 mt-2 ">
               <Text className="text-sm font-semibold  text-white ">
                 {enrollmentData?.points || 0} points earned
               </Text>

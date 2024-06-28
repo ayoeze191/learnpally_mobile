@@ -17,6 +17,7 @@ import CircularProgress from 'react-native-circular-progress-indicator';
 import {PrimaryButton} from '../Button';
 import useGlobalLoader from '../../state/globalLoader';
 import useMixpanel from '../../hooks/useMixpanel';
+import Icon from '../../assets/svgs';
 
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
@@ -118,14 +119,21 @@ export const CoursePageHeader = ({
 
 const CourseList = ({
   enrolledCourse,
-  setSelectedCourse,
+  // setSelectedCourse,
   goToLearning,
   openCoursePreview,
+}: {
+  enrolledCourse: any;
+  setSelectedCourse: any;
+  goToLearning: any;
+  openCoursePreview: any;
 }) => {
   const mixpanel = useMixpanel();
 
   return (
     <Swiper
+      key={enrolledCourse.length}
+      bounces={false}
       style={styles.wrapper}
       autoplay={false}
       dot={<View className="bg-[#FEFEFE] w-1 h-1 rounded-full mx-[2px]" />}
@@ -136,7 +144,9 @@ const CourseList = ({
             key={enrolled._id}
             className="bg-white rounded-lg p-4 mr-1"
             onPress={() => {
-              mixpanel.track('Course Preview');
+              mixpanel.track('Course Preview', {
+                course: enrolled.course.title,
+              });
               openCoursePreview({
                 _id: enrolled.course._id,
                 courseId: enrolled.course._id,
@@ -152,7 +162,7 @@ const CourseList = ({
                 {enrolled.course.feedback}
               </Text>
               <View className="bg-[#E7E6E7] p-2 rounded-lg flex flex-row items-center">
-                <CircleStackIcon size={20} color="#4E4E4E" />
+                <Icon.Coin fill="#000" />
                 <Text className="text-[#4E4E4E] text-xs  pl-1 font-dmsans">
                   {enrolled.points} points
                 </Text>
@@ -198,7 +208,9 @@ const CourseList = ({
                 wrapperClassNames={'mt-2'}
                 title="Continue Learning"
                 onPress={() => {
-                  mixpanel.track('Continue Learning');
+                  mixpanel.track('Continue Learning', {
+                    course: enrolled.course.title,
+                  });
                   goToLearning(enrolled.course._id);
                 }}
               />

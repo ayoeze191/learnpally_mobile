@@ -187,6 +187,8 @@ const TakeVIdeo = ({route, navigation}) => {
   };
 
   const onPlaybackStatusUpdate = async playbackStatus => {
+    // console.log({playbackStatus});
+
     const {currentTime, seekableDuration} = playbackStatus;
 
     const positionMillis = currentTime * 1000;
@@ -259,6 +261,9 @@ const TakeVIdeo = ({route, navigation}) => {
           resizeMode="contain"
           // poster={thumbnail || ''}
           posterResizeMode="cover"
+          reportBandwidth={true}
+          onBandwidthUpdate={(e: any) => console.log('bandWidth', e)}
+          playInBackground={false}
           muted={false}
           rate={videoSpeed}
           source={{
@@ -268,7 +273,11 @@ const TakeVIdeo = ({route, navigation}) => {
             console.log('Video Ended');
             navigation.goBack();
           }}
-          onLoad={() => {
+          onVideoTracks={e => {
+            console.log('Video Tracks', e);
+          }}
+          onLoad={e => {
+            console.log('Video Loaded', e);
             getTime(lessonId).then(time => {
               if (time) {
                 if (refVideo.current) {

@@ -1,0 +1,35 @@
+  <Pressable
+                onPress={() => openCourse(item)}
+                className="rounded-md shadow bg-white mr-3 p-3 h-[310px]"
+                style={{
+                  width: width - (width / 100) * 30,
+                }}>
+                <Image
+                  source={{uri: item.image}}
+                  resizeMode="cover"
+                  className="w-full h-32 rounded-md"
+                />
+                <View
+                  className="flex flex-col justify-between flex-1"
+                  onPress={() => {}}>
+                  <View>
+                    <Text className="text-lg mt-2 font-dmsans font-bold text-black">
+                      {item.title}
+                    </Text>
+                    <Text className="text-sm font-dmsans font-normal text-gray-500">
+                      {truncate(item.description, 80)}
+                    </Text>
+                  </View>
+                  <View className="mt-2 flex-row pb-2">
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded">
+                      {item?.tags?.lessons || 0} lessons
+                    </Text>
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
+                      {item?.tags?.hours} hours
+                    </Text>
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-primary rounded ml-2">
+                      Beginner
+                    </Text>
+                  </View>
+                </View>
+              </Pressable>

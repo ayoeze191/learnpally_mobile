@@ -176,7 +176,7 @@ const WelcomeScreen = ({navigation}) => {
         });
         return;
       }
-      Toast.show(error.message || 'Unable to sign in', {
+      Toast.show('Unable to sign in', {
         type: 'error',
       });
     }
@@ -266,7 +266,7 @@ const WelcomeScreen = ({navigation}) => {
         </View>
         <View className="flex-1 items-center justify-center">
           <Text className="font-bold text-3xl font-dmsans px-5 text-center text-primary">
-            The best way to get started in tech. Learn from the best.
+            Degrees, Certificates and Free Courses from top African Institutions
           </Text>
         </View>
         <View className="items-center justify-end px-5">
@@ -394,7 +394,9 @@ const WelcomeScreen = ({navigation}) => {
                   <Text className="text-gray-600 font-dmsans">
                     I don't have an account.{' '}
                   </Text>
-                  <Text className="text-primary font-dmsans">Create Account</Text>
+                  <Text className="text-primary font-dmsans">
+                    Create Account
+                  </Text>
                 </Pressable>
               </View>
             </KeyboardAwareScrollView>
