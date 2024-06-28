@@ -25,6 +25,7 @@ import useGlobalLoader from '../../state/globalLoader';
 import {useFocusEffect} from '@react-navigation/native';
 import {CoursePageHeader} from '../../components/course_page/header';
 import PopularCourse from '../../components/course_page/course_view/popular_course';
+import AppUpdate from '../../components/AppUpdate';
 
 const {width} = Dimensions.get('window');
 
@@ -194,48 +195,25 @@ const CoursesScreen = ({navigation}) => {
   );
 
   return (
-    <View className="flex-1">
-      <ScrollView bounces={false}>
-        <CoursePageHeader
-          goToLearning={startLearning}
-          openCoursePreview={openCourse}
-          setSelectedCourse={setSelectedCourse}
-        />
-
-        <View className="py-4 bg-gray-50">
-          <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
-            Popular Courses
-          </Text>
-          <FlatList
-            horizontal
-            className="mt-2"
-            keyExtractor={item => item._id}
-            data={courseStore.popularCourses}
-            contentContainerStyle={{
-              paddingHorizontal: 10,
-              paddingVertical: 15,
-              paddingLeft: 15,
-            }}
-            showsHorizontalScrollIndicator={false}
-            renderItem={({item}) => (
-              <PopularCourse
-                course={item}
-                key={item._id}
-                openCourse={openCourse}
-              />
-            )}
+    <>
+      <AppUpdate />
+      <View className="flex-1">
+        <ScrollView bounces={false}>
+          <CoursePageHeader
+            goToLearning={startLearning}
+            openCoursePreview={openCourse}
+            setSelectedCourse={setSelectedCourse}
           />
-        </View>
-        <View className="py-4 bg-gray-50">
-          <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
-            Suggested Courses
-          </Text>
-          <View>
+
+          <View className="py-4 bg-gray-50">
+            <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
+              Popular Courses
+            </Text>
             <FlatList
               horizontal
               className="mt-2"
               keyExtractor={item => item._id}
-              data={courseStore.suggestedCourses}
+              data={courseStore.popularCourses}
               contentContainerStyle={{
                 paddingHorizontal: 10,
                 paddingVertical: 15,
@@ -243,144 +221,170 @@ const CoursesScreen = ({navigation}) => {
               }}
               showsHorizontalScrollIndicator={false}
               renderItem={({item}) => (
-                <Pressable
-                  onPress={() => openCourse(item)}
-                  className="rounded-md shadow bg-white mr-3 w-full p-2 flex-row"
-                  style={{
-                    width: width - (width / 100) * 20,
-                  }}>
-                  <Image
-                    source={{uri: item.image}}
-                    resizeMode="cover"
-                    className="w-20 h-20 rounded-md"
-                  />
-                  <View className="mx-2 flex-1">
-                    <Text className="font-bold font-dmsans text-lg text-black">
-                      {item.title}
-                    </Text>
-                    <Text
-                      className="mt-1 font-normal font-dmsans text-xs text-gray-600"
-                      ellipsizeMode="clip">
-                      {truncate(item.description, 80)}
-                    </Text>
-                  </View>
-                </Pressable>
+                <PopularCourse
+                  course={item}
+                  key={item._id}
+                  openCourse={openCourse}
+                />
               )}
             />
           </View>
-        </View>
-        <View className=" py-4 bg-gray-50">
-          <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
-            Other Courses
-          </Text>
-          <View className="mb-10">
-            <FlatList
-              className="mt-2"
-              keyExtractor={item => item._id}
-              data={courseStore.otherCourses}
-              contentContainerStyle={{
-                paddingHorizontal: 10,
-                paddingVertical: 15,
-                paddingLeft: 15,
-              }}
-              showsHorizontalScrollIndicator={false}
-              showsVerticalScrollIndicator={false}
-              renderItem={({item}) => (
-                <Pressable
-                  onPress={() => openCourse(item)}
-                  className="rounded-md shadow bg-white mr-3 w-full p-2 flex-row mb-3">
-                  <Image
-                    source={{uri: item.image}}
-                    resizeMode="cover"
-                    className="w-20 h-20 rounded-md"
-                  />
-                  <View className="mx-2 flex-1">
-                    <Text className="font-bold font-dmsans text-lg text-black">
-                      {item.title}
-                    </Text>
-                    <Text
-                      className="mt-1 font-normal font-dmsans text-xs text-gray-600"
-                      ellipsizeMode="clip">
-                      {truncate(item.description, 80)}
-                    </Text>
-                  </View>
-                </Pressable>
-              )}
-            />
-          </View>
-        </View>
-      </ScrollView>
-      <BottomSheet
-        ref={bottomSheetRef}
-        index={-1}
-        snapPoints={['70%']}
-        enablePanDownToClose={true}
-        backdropComponent={renderBackdrop}>
-        {selectedCourse && (
-          <View style={{flex: 1}}>
-            <BottomSheetScrollView>
-              <View className="p-5 relative">
-                {isEnrolledInCourse() && (
-                  <View className="bg-[#604170] py-2 px-4 rounded-full absolute top-8 right-8 z-10">
-                    <Text className=" text-white text-xs">
-                      {isEnrolledInCourse()?.points} points earned
-                    </Text>
-                  </View>
+          <View className="py-4 bg-gray-50">
+            <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
+              Suggested Courses
+            </Text>
+            <View>
+              <FlatList
+                horizontal
+                className="mt-2"
+                keyExtractor={item => item._id}
+                data={courseStore.suggestedCourses}
+                contentContainerStyle={{
+                  paddingHorizontal: 10,
+                  paddingVertical: 15,
+                  paddingLeft: 15,
+                }}
+                showsHorizontalScrollIndicator={false}
+                renderItem={({item}) => (
+                  <Pressable
+                    onPress={() => openCourse(item)}
+                    className="rounded-md shadow bg-white mr-3 w-full p-2 flex-row"
+                    style={{
+                      width: width - (width / 100) * 20,
+                    }}>
+                    <Image
+                      source={{uri: item.image}}
+                      resizeMode="cover"
+                      className="w-20 h-20 rounded-md"
+                    />
+                    <View className="mx-2 flex-1">
+                      <Text className="font-bold font-dmsans text-lg text-black">
+                        {item.title}
+                      </Text>
+                      <Text
+                        className="mt-1 font-normal font-dmsans text-xs text-gray-600"
+                        ellipsizeMode="clip">
+                        {truncate(item.description, 80)}
+                      </Text>
+                    </View>
+                  </Pressable>
                 )}
-
-                <Image
-                  source={{uri: selectedCourse?.image}}
-                  resizeMode="cover"
-                  className="w-full h-60 rounded-md"
-                />
-                <View className="mt-4 flex-row pb-2">
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded">
-                    {selectedCourse?.tags?.lessons || 0} lessons
-                  </Text>
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded ml-2">
-                    {selectedCourse?.tags?.hours} hours
-                  </Text>
-                  <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded ml-2">
-                    Beginner
-                  </Text>
-                </View>
-                <Text className="text-2xl font-dmsans font-bold text-black">
-                  {selectedCourse?.title}
-                </Text>
-                <Text className="text-sm mt-1 font-dmsans font-normal text-gray-500">
-                  {selectedCourse?.description}
-                </Text>
-              </View>
-            </BottomSheetScrollView>
-            <View className="px-5 pb-5">
-              {isEnrolledInCourse() ? (
-                <View>
-                  <View className="bg-green-50 p-4 my-2">
-                    <Text className="font-medium text-clip font-dmsans  text-green-500">
-                      You have enrolled in this course
-                    </Text>
-                  </View>
-                  <PrimaryButton
-                    title="Go to Course"
-                    wrapperClassNames="mt-1"
-                    size="md"
-                    onPress={() => startLearning('')}
-                  />
-                </View>
-              ) : (
-                <PrimaryButton
-                  title="Enroll in Course"
-                  wrapperClassNames="mt-5"
-                  size="md"
-                  onPress={() => confirmEnrollment(selectedCourse?.title)}
-                  loading={enrollingInCourse}
-                />
-              )}
+              />
             </View>
           </View>
-        )}
-      </BottomSheet>
-    </View>
+          <View className=" py-4 bg-gray-50">
+            <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
+              Other Courses
+            </Text>
+            <View className="mb-10">
+              <FlatList
+                className="mt-2"
+                keyExtractor={item => item._id}
+                data={courseStore.otherCourses}
+                contentContainerStyle={{
+                  paddingHorizontal: 10,
+                  paddingVertical: 15,
+                  paddingLeft: 15,
+                }}
+                showsHorizontalScrollIndicator={false}
+                showsVerticalScrollIndicator={false}
+                renderItem={({item}) => (
+                  <Pressable
+                    onPress={() => openCourse(item)}
+                    className="rounded-md shadow bg-white mr-3 w-full p-2 flex-row mb-3">
+                    <Image
+                      source={{uri: item.image}}
+                      resizeMode="cover"
+                      className="w-20 h-20 rounded-md"
+                    />
+                    <View className="mx-2 flex-1">
+                      <Text className="font-bold font-dmsans text-lg text-black">
+                        {item.title}
+                      </Text>
+                      <Text
+                        className="mt-1 font-normal font-dmsans text-xs text-gray-600"
+                        ellipsizeMode="clip">
+                        {truncate(item.description, 80)}
+                      </Text>
+                    </View>
+                  </Pressable>
+                )}
+              />
+            </View>
+          </View>
+        </ScrollView>
+        <BottomSheet
+          ref={bottomSheetRef}
+          index={-1}
+          snapPoints={['70%']}
+          enablePanDownToClose={true}
+          backdropComponent={renderBackdrop}>
+          {selectedCourse && (
+            <View style={{flex: 1}}>
+              <BottomSheetScrollView>
+                <View className="p-5 relative">
+                  {isEnrolledInCourse() && (
+                    <View className="bg-[#604170] py-2 px-4 rounded-full absolute top-8 right-8 z-10">
+                      <Text className=" text-white text-xs">
+                        {isEnrolledInCourse()?.points} points earned
+                      </Text>
+                    </View>
+                  )}
+
+                  <Image
+                    source={{uri: selectedCourse?.image}}
+                    resizeMode="cover"
+                    className="w-full h-60 rounded-md"
+                  />
+                  <View className="mt-4 flex-row pb-2">
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded">
+                      {selectedCourse?.tags?.lessons || 0} lessons
+                    </Text>
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded ml-2">
+                      {selectedCourse?.tags?.hours} hours
+                    </Text>
+                    <Text className="bg-gray-100 py-1 px-2 text-xs font-dmsans text-[#604170] rounded ml-2">
+                      Beginner
+                    </Text>
+                  </View>
+                  <Text className="text-2xl font-dmsans font-bold text-black">
+                    {selectedCourse?.title}
+                  </Text>
+                  <Text className="text-sm mt-1 font-dmsans font-normal text-gray-500">
+                    {selectedCourse?.description}
+                  </Text>
+                </View>
+              </BottomSheetScrollView>
+              <View className="px-5 pb-5">
+                {isEnrolledInCourse() ? (
+                  <View>
+                    <View className="bg-green-50 p-4 my-2">
+                      <Text className="font-medium text-clip font-dmsans  text-green-500">
+                        You have enrolled in this course
+                      </Text>
+                    </View>
+                    <PrimaryButton
+                      title="Go to Course"
+                      wrapperClassNames="mt-1"
+                      size="md"
+                      onPress={() => startLearning('')}
+                    />
+                  </View>
+                ) : (
+                  <PrimaryButton
+                    title="Enroll in Course"
+                    wrapperClassNames="mt-5"
+                    size="md"
+                    onPress={() => confirmEnrollment(selectedCourse?.title)}
+                    loading={enrollingInCourse}
+                  />
+                )}
+              </View>
+            </View>
+          )}
+        </BottomSheet>
+      </View>
+    </>
   );
 };
 

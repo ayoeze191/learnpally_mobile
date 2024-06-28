@@ -88,6 +88,17 @@ const Coin = ({fill = '#000000', ...props}: IconProps) => (
   </Svg>
 );
 
+const CloseX12 = ({fill = '#000000', ...props}: IconProps) => (
+  <Svg width={12} height={12} viewBox="0 0 12 12" fill="none" {...props}>
+    <Path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M2.646 2.646a.5.5 0 01.708 0L6 5.293l2.646-2.647a.5.5 0 11.708.708L6.707 6l2.647 2.646a.5.5 0 11-.708.708L6 6.707 3.354 9.354a.5.5 0 11-.708-.708L5.293 6 2.646 3.354a.5.5 0 010-.708z"
+      fill={fill}
+    />
+  </Svg>
+);
+
 const Icon = {} as {
   HeartRounded: React.FC<IconProps>;
   Share06: React.FC<IconProps>;
@@ -95,6 +106,7 @@ const Icon = {} as {
   Clock: React.FC<IconProps>;
   Organization: React.FC<IconProps>;
   Coin: React.FC<IconProps>;
+  CloseX12: React.FC<IconProps>;
 };
 
 Icon.HeartRounded = HeartRounded;
@@ -103,5 +115,6 @@ Icon.Beginner = Beginner;
 Icon.Clock = Clock;
 Icon.Organization = Organization;
 Icon.Coin = Coin;
+Icon.CloseX12 = CloseX12;
 
 export default Icon;

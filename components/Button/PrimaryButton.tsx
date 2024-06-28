@@ -25,6 +25,7 @@ interface PrimaryButtonProps {
   disabled?: boolean;
   wrapperClassNames?: string;
   size?: 'sm' | 'md';
+  onPress: () => void;
 }
 
 export const PrimaryButton = ({
