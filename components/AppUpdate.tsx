@@ -4,9 +4,10 @@ import {checkVersion} from 'react-native-check-version';
 import {PrimaryButton} from '../components/Button';
 import DeviceInfo from 'react-native-device-info';
 import Icon from '../assets/svgs';
-import {useNavigation} from '@react-navigation/native';
+import useMixpanel from '../hooks/useMixpanel';
 
 const AppUpdate = () => {
+  const mixpanel = useMixpanel();
   const [checkingVersion, setCheckingVersion] = React.useState(false);
   const [needsUpdate, setNeedsUpdate] = React.useState(false);
   const [versionInfo, setVersionInfo] = React.useState(null);
@@ -37,11 +38,20 @@ const AppUpdate = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.modal}>
+      <Pressable
+        style={styles.modal}
+        onPress={() => {
+          mixpanel.track('App Update Modal - Area Clicked', {
+            version: versionInfo?.version,
+          });
+        }}>
         <View style={styles.imageView}>
           <Pressable
             onPress={() => {
               setClose(true);
+              mixpanel.track('App Update Modal - Closed', {
+                version: versionInfo?.version,
+              });
             }}
             style={styles.closeX}
             hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
@@ -63,11 +73,14 @@ const AppUpdate = () => {
             wrapperClassNames={'mt-4 w-[80%] mx-auto'}
             title="UPDATE NOW"
             onPress={() => {
+              mixpanel.track('App Update Modal - Update Now', {
+                version: versionInfo?.version,
+              });
               Linking.openURL(versionInfo?.url);
             }}
           />
         </View>
-      </View>
+      </Pressable>
     </View>
   );
 };
