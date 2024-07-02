@@ -117,7 +117,7 @@ const PopularCourse = ({course, openCourse}) => {
               <View>
                 <Icon.Beginner fill="#4E4E4E" />
               </View>
-              <Text className="text-[##4E4E4E] font-dmsans text-xs">
+              <Text className="text-[#4E4E4E]  font-dmsans text-xs">
                 Beginner
               </Text>
             </View>
@@ -125,12 +125,12 @@ const PopularCourse = ({course, openCourse}) => {
               <View>
                 <Icon.Clock fill="#4E4E4E" />
               </View>
-              <Text className="text-[##4E4E4E] font-dmsans text-xs">
+              <Text className="text-[#4E4E4E] font-dmsans text-xs">
                 {calculateWeeksToCompleteCourse(course?.tags?.hours)} Weeks
               </Text>
             </View>
             <View className="bg-[#DCD3E5] flex flex-row py-2 px-4 rounded-lg">
-              <Text>+2</Text>
+              <Text className="text-[#4E4E4E] font-dmsans text-xs">+2</Text>
             </View>
           </View>
         </View>
