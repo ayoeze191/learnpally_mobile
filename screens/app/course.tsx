@@ -11,27 +11,26 @@ import {
   Text,
   BackHandler,
   View,
-  Alert,
+  StyleSheet,
 } from 'react-native';
 import Toast from 'react-native-simple-toast';
 import {ScrollView} from 'react-native-gesture-handler';
-import {useAuth} from '../../content/AuthContext';
 import {useAxios} from '../../content/AxiosContext';
 import useCourseStore from '../../state/courseStore';
 import truncate from '../../utils/truncate';
 import {PrimaryButton} from '../../components/Button';
-// import usePaymentStore from '../../state/paymentStore';
 import useGlobalLoader from '../../state/globalLoader';
 import {useFocusEffect} from '@react-navigation/native';
 import {CoursePageHeader} from '../../components/course_page/header';
 import PopularCourse from '../../components/course_page/course_view/popular_course';
 import AppUpdate from '../../components/AppUpdate';
+import {Linking} from 'react-native';
 
 const {width} = Dimensions.get('window');
 
 const getCourse = async authAxios => {
   try {
-    const response = await authAxios.get('/course');
+    const response = await authAxios.get('/v1/course');
     return response.data;
   } catch (error) {
     throw error;
@@ -40,7 +39,7 @@ const getCourse = async authAxios => {
 
 const getEnrollmentInfo = async authAxios => {
   try {
-    const response = await authAxios.get('/enrollment');
+    const response = await authAxios.get('/v1/enrollment');
     return response.data;
   } catch (error) {
     throw error;
@@ -104,35 +103,18 @@ const CoursesScreen = ({navigation}) => {
     });
   };
 
-  const confirmEnrollment = async (course: string) => {
-    Alert.alert(
-      'Confirm Enrollment',
-      `Are you sure you want to enroll in ${course}, you can only enroll in one course at a time, you'll have to complete it to enroll in another course`,
-      [
-        {
-          text: 'Cancel',
-          onPress: () => {},
-          style: 'cancel',
-        },
-        {
-          text: 'Enroll',
-          onPress: () => enrollCourse(),
-        },
-      ],
-    );
-  };
-
   const enrollCourse = async () => {
     setEnrollingInCourse(true);
     globalLoader.set(true);
     try {
-      const req = await authAxios?.post('/enrollment/enroll', {
+      const req = await authAxios?.post('/v2/enrollment/enroll', {
         courseId: selectedCourse?._id,
       });
+
       const res = req?.data;
-      const enrollmentInfo = await getEnrollmentInfo(authAxios);
-      setEnrolledCourses(enrollmentInfo.data);
-      Toast.show('Enrolled in course successfully 🎊', Toast.LONG);
+      const url = new URL(res.data.link);
+
+      await Linking.openURL(url.toString());
       setEnrollingInCourse(false);
       globalLoader.set(false);
     } catch (error) {
@@ -205,18 +187,18 @@ const CoursesScreen = ({navigation}) => {
             setSelectedCourse={setSelectedCourse}
           />
 
-          <View className="py-4 bg-gray-50">
-            <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
+          <View className="py-4 bg-white">
+            <Text className="font-dmsans font-bold text-black text-xl px-5">
               Popular Courses
             </Text>
             <FlatList
               horizontal
-              className="mt-2"
+              className=""
               keyExtractor={item => item._id}
               data={courseStore.popularCourses}
               contentContainerStyle={{
                 paddingHorizontal: 10,
-                paddingVertical: 15,
+                paddingVertical: 10,
                 paddingLeft: 15,
               }}
               showsHorizontalScrollIndicator={false}
@@ -355,11 +337,11 @@ const CoursesScreen = ({navigation}) => {
                   </Text>
                 </View>
               </BottomSheetScrollView>
-              <View className="px-5 pb-5">
+              <View className="px-5 pb-7" style={styles.shadow}>
                 {isEnrolledInCourse() ? (
                   <View>
                     <View className="bg-green-50 p-4 my-2">
-                      <Text className="font-medium text-clip font-dmsans  text-green-500">
+                      <Text className="font-medium text-clip font-dmsans text-green-500 text-sm">
                         You have enrolled in this course
                       </Text>
                     </View>
@@ -375,7 +357,7 @@ const CoursesScreen = ({navigation}) => {
                     title="Enroll in Course"
                     wrapperClassNames="mt-5"
                     size="md"
-                    onPress={() => confirmEnrollment(selectedCourse?.title)}
+                    onPress={() => enrollCourse()}
                     loading={enrollingInCourse}
                   />
                 )}
@@ -389,3 +371,14 @@ const CoursesScreen = ({navigation}) => {
 };
 
 export default CoursesScreen;
+
+const styles = StyleSheet.create({
+  shadow: {
+    elevation: 10,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 3},
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    backgroundColor: 'white',
+  },
+});

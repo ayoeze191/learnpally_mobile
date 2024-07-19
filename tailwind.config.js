@@ -10,7 +10,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#612AD0',
+        primary: '#604170',
         accent: '#EDA80F',
         background: '#F9F9F9',
       },

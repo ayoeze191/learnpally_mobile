@@ -3,9 +3,7 @@ import React from 'react';
 import {cva} from 'class-variance-authority';
 
 const button = cva(
-  [
-    'w-full flex flex-row items-center justify-center bg-[#604170] rounded-sm rounded-lg',
-  ],
+  ['w-full flex flex-row items-center justify-center bg-[#604170] rounded-lg'],
   {
     variants: {
       size: {
@@ -48,5 +46,3 @@ export const PrimaryButton = ({
     </Pressable>
   );
 };
-
-const styles = StyleSheet.create({});

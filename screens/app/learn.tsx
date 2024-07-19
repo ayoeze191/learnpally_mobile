@@ -158,7 +158,7 @@ const Learn = ({route, navigation}) => {
     setDoneLoading(false);
     try {
       const response = await authAxios?.get(
-        `/enrollment/${enrolledCourse._id}`,
+        `/v1/enrollment/${enrolledCourse._id}`,
       );
       const r = response?.data.data;
       const {module, stats} = r;

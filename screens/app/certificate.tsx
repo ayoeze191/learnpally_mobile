@@ -14,7 +14,7 @@ const Certificate = ({navigation, route}) => {
   const requestCertificate = async () => {
     setLoading(true);
     try {
-      await authAxios?.post('/course/request-certificate', {
+      await authAxios?.post('/v1/course/request-certificate', {
         enrollmentId: enrolledCourseId,
       });
       Toast.show('Certificate will be sent to your email', Toast.LONG);

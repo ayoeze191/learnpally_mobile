@@ -21,9 +21,9 @@ const {Provider} = AxiosContext;
 const isDEV = process.env.NODE_ENV === 'development';
 // const isDEV = false;
 
-let devUrl = 'http://localhost:3000/api/v1';
+let devUrl = 'http://localhost:3000/api/';
 
-const URL = isDEV ? devUrl : 'https://mapi.learnpally.com/api/v1/';
+const URL = isDEV ? devUrl : 'https://mapi.learnpally.com/api/';
 
 const AxiosProvider = ({children}: {children: React.ReactNode}) => {
   const authContext = useContext(AuthContext);

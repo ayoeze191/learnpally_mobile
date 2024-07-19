@@ -69,7 +69,7 @@ const CreateAccountSheet = ({
     setErrorMessage('');
     try {
       setLoading(true);
-      await nonAuthAxios?.post('/auth/signup', {
+      await nonAuthAxios?.post('/v1/auth/signup', {
         ...form,
         countryOfResidence: form.country || 'Nigeria',
       });

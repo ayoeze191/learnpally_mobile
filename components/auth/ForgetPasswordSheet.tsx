@@ -40,7 +40,7 @@ const ForgetPasswordSheet = ({
     setErrorMessage('');
     try {
       setLoading(true);
-      await nonAuthAxios?.post('/auth/forget-password', {
+      await nonAuthAxios?.post('/v1/auth/forget-password', {
         email: form.email,
       });
 
@@ -59,7 +59,7 @@ const ForgetPasswordSheet = ({
     setErrorMessage('');
     try {
       setLoading(true);
-      await nonAuthAxios?.post('/auth/reset-password', resetForm);
+      await nonAuthAxios?.post('/v1/auth/reset-password', resetForm);
 
       Toast.show('Password reset successfully', Toast.LONG);
       handleLogin();

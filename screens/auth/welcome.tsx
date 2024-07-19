@@ -5,7 +5,6 @@ import {
   Image,
   Pressable,
   Platform,
-  StyleSheet,
 } from 'react-native';
 import React, {useCallback, useEffect, useMemo, useRef} from 'react';
 import BottomSheet, {BottomSheetScrollView} from '@gorhom/bottom-sheet';
@@ -113,7 +112,7 @@ const WelcomeScreen = ({navigation}) => {
     setErrorMessage('');
     try {
       setLoading(true);
-      const req = await nonAuthAxios?.post('/auth/signin', {
+      const req = await nonAuthAxios?.post('/v1/auth/signin', {
         ...form,
       });
       const loginData = req?.data.data;
@@ -227,7 +226,7 @@ const WelcomeScreen = ({navigation}) => {
         return;
       }
 
-      const req = await nonAuthAxios?.post('/auth/oauth-signin', {
+      const req = await nonAuthAxios?.post('/v1/auth/oauth-signin', {
         token: authToken,
       });
 
@@ -271,7 +270,7 @@ const WelcomeScreen = ({navigation}) => {
         </View>
         <View className="items-center justify-end px-5">
           <Pressable
-            className="bg-transparent border-2 border-primary mt-2 w-full py-3 rounded-md shadow-md"
+            className="bg-transparent border-2 border-primary mt-2 w-full px-6 py-2 rounded-lg shadow-md"
             onPress={() => {
               createAccountBottomRef.current?.snapToIndex(1);
             }}>
@@ -282,7 +281,7 @@ const WelcomeScreen = ({navigation}) => {
           {Platform.OS === 'ios' && (
             <>
               <Pressable
-                className="bg-primary border-2 border-primary mt-2 flex flex-row items-center justify-center w-full py-3 rounded-md shadow-md"
+                className="bg-primary border-2 border-primary mt-2 px-6 py-2 flex flex-row items-center justify-center w-full rounded-lg shadow-md"
                 onPress={() => {
                   onAppleButtonPress();
                 }}>
@@ -294,7 +293,7 @@ const WelcomeScreen = ({navigation}) => {
             </>
           )}
           <Pressable
-            className="bg-primary border-2 border-primary mt-2 flex flex-row items-center justify-center w-full py-3 rounded-md shadow-md"
+            className="bg-primary border-2 border-primary mt-2 flex flex-row items-center justify-center w-full px-6 py-2 rounded-lg shadow-md"
             onPress={() => {
               onGoogleButtonPress();
             }}>
@@ -376,7 +375,7 @@ const WelcomeScreen = ({navigation}) => {
                   onPress={() => {
                     handleForgetPassword();
                   }}>
-                  <Text className="text-right mt-5 font-dmsans">
+                  <Text className="text-right mt-5 font-dmsans text-primary/50">
                     Forgot Password?
                   </Text>
                 </Pressable>

@@ -27,7 +27,7 @@ const VerifyEmail = ({navigation, route}) => {
 
     setLoading(true);
     try {
-      const req = await authAxios?.post('/auth/verify-email', {
+      const req = await authAxios?.post('/v1/auth/verify-email', {
         token,
       });
 

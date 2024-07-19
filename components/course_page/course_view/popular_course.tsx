@@ -1,36 +1,22 @@
 import React, {useMemo} from 'react';
 import {
-  // Dimensions,
+  Dimensions,
   Image,
-  // Platform,
   Pressable,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
 import Icon from '../../../assets/svgs';
-// import Share from 'react-native-share';
-import {BlurView} from '@react-native-community/blur';
 import {useAxios} from '../../../content/AxiosContext';
 import {Toast} from 'react-native-toast-notifications';
 import {useAuth} from '../../../content/AuthContext';
 
-// const width = Dimensions.get('window').width;
+import LinearGradient from 'react-native-linear-gradient';
+
+const width = Dimensions.get('window').width;
 
 const PopularCourse = ({course, openCourse}) => {
-  // const shareCourse = () => {
-  //   Share.open({
-  //     title: 'Discover a great course on Learnpally!',
-  //     message: `Hey friends! 🚀\n\nI found an awesome course on Learnpally: ${course.title}. It's all about [brief description of the course topic], and it's super cool! Jump in and let's learn some new tech tricks together!\n\n`,
-  //     url:
-  //       Platform.OS === 'android'
-  //         ? 'https://play.google.com/store/apps/details?id=com.learnpally.app&hl=en'
-  //         : 'https://apps.apple.com/ng/app/learnpally/id6479989039',
-  //   })
-  //     .then(res => console.log(res))
-  //     .catch(err => console.log(err));
-  // };
-
   const {authAxios} = useAxios();
   const {authState, setUser} = useAuth();
 
@@ -54,7 +40,7 @@ const PopularCourse = ({course, openCourse}) => {
         });
       }
 
-      const req = await authAxios?.post('/user/favorite', {
+      const req = await authAxios?.post('/v1/user/favorite', {
         courseId: course._id,
       });
       setUser(req?.data.data.user);
@@ -73,18 +59,34 @@ const PopularCourse = ({course, openCourse}) => {
   return (
     <Pressable style={style.container} onPress={() => openCourse(course)}>
       <View style={style.imageSection}>
+        <LinearGradient
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100%',
+            height: '100%',
+            zIndex: 2,
+          }}
+          colors={['#121212cc', '#12121200']}
+        />
         <View style={style.imageSectionTagline}>
-          <BlurView
-            style={style.blurView}
-            blurType="light"
-            blurAmount={3}
-            reducedTransparencyFallbackColor="white"
-          />
-          <View>
-            <Icon.Organization fill="#fff" />
+          <View
+            style={{
+              width: 18,
+              height: 18,
+              backgroundColor: '#fff',
+              borderRadius: 4,
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            <Image
+              source={{uri: course.organization?.logo}}
+              style={{width: 12, height: 12}}
+            />
           </View>
           <Text style={style.imageSectionTaglineText}>
-            Future Academy Africa
+            {course.organization?.name}
           </Text>
         </View>
         <Image
@@ -94,13 +96,36 @@ const PopularCourse = ({course, openCourse}) => {
         />
       </View>
       <View style={style.infoSection}>
-        <View className="flex flex-row items-start justify-between w-ful">
+        <View className="mt-3">
+          <View className="flex flex-row items-start justify-start gap-x-1">
+            <View className="bg-[#F5F5F5] flex flex-row items-center p-2 rounded-[4px] gap-x-1">
+              <View>
+                <Icon.Beginner fill="#5C6068" />
+              </View>
+              <Text className="text-[#5C6068]  font-dmsans text-xs">
+                Beginner
+              </Text>
+            </View>
+            <View className="bg-[#F5F5F5] flex flex-row items-center p-2 rounded-[4px] gap-x-1">
+              <View>
+                <Icon.Clock fill="#5C6068" />
+              </View>
+              <Text className="text-[#5C6068] font-dmsans text-xs">
+                {calculateWeeksToCompleteCourse(course?.tags?.hours)} Weeks
+              </Text>
+            </View>
+            <View className="bg-[#F5F5F5] flex flex-row p-2 items-center rounded-[4px]">
+              <Text className="text-[#5C6068] font-dmsans text-xs">+2</Text>
+            </View>
+          </View>
+        </View>
+        <View className="flex flex-row items-center justify-between w-full mt-3 flex-1">
           <View style={style.infoSectionTitleContainer}>
-            <Text numberOfLines={4} style={style.infoSectionTitle}>
+            <Text numberOfLines={2} style={style.infoSectionTitle}>
               {course.title}
             </Text>
           </View>
-          <View className="flex-shrink-0">
+          <View className="flex-shrink-0 ml-2">
             <Pressable
               className="w-8 h-8 rounded-full p-2 border border-[#989898] items-center justify-center"
               onPress={addCourseToFavorites}>
@@ -109,29 +134,6 @@ const PopularCourse = ({course, openCourse}) => {
                 outlineFill={isCourseFavorite ? '#744F87' : '#000000'}
               />
             </Pressable>
-          </View>
-        </View>
-        <View className="mt-2 ">
-          <View className="flex flex-row items-start justify-between">
-            <View className="bg-[#E7E6E7] flex flex-row p-2 rounded-lg gap-x-1">
-              <View>
-                <Icon.Beginner fill="#4E4E4E" />
-              </View>
-              <Text className="text-[#4E4E4E]  font-dmsans text-xs">
-                Beginner
-              </Text>
-            </View>
-            <View className="bg-[#E7E6E7] flex flex-row py-2 px-4 rounded-lg gap-x-1">
-              <View>
-                <Icon.Clock fill="#4E4E4E" />
-              </View>
-              <Text className="text-[#4E4E4E] font-dmsans text-xs">
-                {calculateWeeksToCompleteCourse(course?.tags?.hours)} Weeks
-              </Text>
-            </View>
-            <View className="bg-[#DCD3E5] flex flex-row py-2 px-4 rounded-lg">
-              <Text className="text-[#4E4E4E] font-dmsans text-xs">+2</Text>
-            </View>
           </View>
         </View>
       </View>
@@ -151,76 +153,64 @@ function calculateWeeksToCompleteCourse(totalCourseHours: number) {
 
 const style = StyleSheet.create({
   container: {
-    width: 297,
-    height: 300,
+    // width: width - (width / 100) * 42,
+    width: 220,
     position: 'relative',
-    borderRadius: 8,
-    shadowColor: 'rgba(0, 0, 0, 0.15)',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowRadius: 60,
-    shadowOpacity: 1,
-    elevation: 5,
     overflow: 'hidden',
-    marginRight: 8,
+    paddingTop: 8,
+    paddingBottom: 12,
+    paddingHorizontal: 8,
   },
   imageSection: {
-    height: 150,
     width: '100%',
+    height: 120,
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   imageSectionImage: {
-    height: 150,
+    width: '100%',
+    height: '100%',
+    borderRadius: 8,
   },
   imageSectionTagline: {
     position: 'absolute',
-    top: 0,
-    left: 0,
-    zIndex: 1,
-    maxWidth: 270,
-    borderBottomRightRadius: 8,
-    padding: 8,
-    backgroundColor: 'rgba(101, 96, 101, 0.60)',
+    top: 8,
+    left: 8,
+    display: 'flex',
     flexDirection: 'row',
-    alignItems: 'center',
-    rowGap: 4,
-    overflow: 'hidden',
+    gap: 4,
+    zIndex: 2,
   },
-  blurView: {
+  gradientContainer: {
     position: 'absolute',
-    borderBottomRightRadius: 8,
-    zIndex: 0,
     top: 0,
     left: 0,
-    bottom: 0,
-    right: 0,
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'rgba(0, 0, 0, 0.4)',
+    zIndex: 2,
   },
   imageSectionTaglineText: {
     padding: 4,
     fontSize: 10,
     fontFamily: 'DM Sans',
-    color: '#ECE4EF',
+    color: '#FAFAFA',
     fontWeight: '700',
   },
   infoSection: {
-    minHeight: 150,
     backgroundColor: 'white',
-    padding: 16,
-    width: 297,
+    flex: 1,
   },
   infoSectionTitleContainer: {
-    width: 210,
-    minHeight: 76,
+    width: '100%',
+    flex: 1,
   },
   infoSectionTitle: {
     fontSize: 16,
-    fontWeight: '500',
+    fontWeight: '700',
     fontFamily: 'DM Sans',
     color: '#4E4E4E',
     lineHeight: 19.2,
     letterSpacing: -0.069,
-    width: '100%',
-    // flex: 1,
   },
 });

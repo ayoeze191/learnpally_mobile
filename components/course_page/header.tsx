@@ -21,7 +21,7 @@ import Icon from '../../assets/svgs';
 
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
-    const req = await authAxios.get('/enrollment/overview');
+    const req = await authAxios.get('/v1/enrollment/overview');
     return req.data.data;
   } catch (error) {
     throw new Error(error);
@@ -95,7 +95,7 @@ export const CoursePageHeader = ({
         <Text className="font-bold font-dmsans text-2xl text-black">
           What are you learning today?
         </Text>
-        <Text className="font-dmsans font-normal text-gray-500 text-base text-sm">
+        <Text className="font-dmsans font-normal text-gray-500 text-sm">
           What would you like to learn today? Choose from our wide range of
           courses.
         </Text>
@@ -168,7 +168,7 @@ const CourseList = ({
                 </Text>
               </View>
             </View>
-            <View className="flex flex-row mt-2">
+            <View className="flex flex-row mt-2 justify-center">
               <CircularProgress
                 key={enrolled._id}
                 radius={30}
@@ -186,18 +186,18 @@ const CourseList = ({
                 progressValueStyle={styles.progressValue}
                 valueSuffixStyle={styles.valueSuffix}
               />
-              <View className="ml-2 flex-1">
+              <View className="ml-2 flex-1 flex-col justify-center">
                 <Text className="text-[#664577] font-bold text-base font-dmsans">
                   {enrolled.course.title}
                 </Text>
                 <Text
                   numberOfLines={1}
-                  className="text-[#545454] text-sm font-bold flex-1 font-dmsans">
-                  <Text className="font-dmsans">
+                  className="text-[#545454] text-sm font-bold flex-row font-dmsans ">
+                  <Text className="font-dmsans font-bold mb-0">
                     {enrolled.course.takenLessons}/
                     {enrolled.course.totalLessons} Lessons |{' '}
                   </Text>
-                  <Text className="font-normal mt-1">
+                  <Text className="font-normal">
                     {enrolled.course.currentLesson.title}
                   </Text>
                 </Text>

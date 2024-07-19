@@ -222,7 +222,7 @@ const TakeVIdeo = ({route, navigation}) => {
       // };
 
       // update the points and takenLessons
-      await authAxios?.patch('/enrollment/update-enroll', {
+      await authAxios?.patch('/v1/enrollment/update-enroll', {
         enrollId: route.params.enrolledCourseId,
         points: points + pointsToAdd,
         takenLessons,

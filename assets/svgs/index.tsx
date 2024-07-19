@@ -25,13 +25,13 @@ const HeartRounded = ({
   </Svg>
 );
 
-const Beginner = ({fill = '#4E4E4E', ...props}: IconProps) => (
-  <Svg width={16} height={16} viewBox="0 0 16 16" fill="none" {...props}>
+const Beginner = ({fill = '#5C6068', ...props}: IconProps) => (
+  <Svg width={12} height={12} viewBox="0 0 12 12" fill="none" {...props}>
     <Path
       fillRule="evenodd"
       clipRule="evenodd"
-      d="M8 2a4 4 0 100 8 4 4 0 000-8zm3.401 8.108a5.333 5.333 0 10-6.802 0l-.593 4.47a.667.667 0 001.004.66L8 13.444l2.99 1.794a.666.666 0 001.005-.66l-.594-4.47zm-1.242.77c-.66.292-1.39.455-2.159.455a5.315 5.315 0 01-2.157-.455l-.333 2.505 1.873-1.124.02-.012c.07-.043.215-.132.383-.169.141-.031.287-.031.429 0 .168.037.313.126.383.17l.02.011-.343.572m1.884-1.953l.332 2.505-1.873-1.124-.343.572"
-      fill={fill}
+      d="M6 1.5a3 3 0 100 6 3 3 0 000-6zm2.55 6.081a4 4 0 10-5.101 0l-.445 3.353a.5.5 0 00.753.495L6 10.083l2.243 1.346a.5.5 0 00.753-.495L8.55 7.581zm-.931.578A3.986 3.986 0 016 8.5a3.986 3.986 0 01-1.618-.34l-.25 1.878 1.405-.843.014-.01c.053-.031.162-.098.288-.126a.75.75 0 01.322 0c.126.028.235.095.288.127l.014.009-.257.428M7.619 8.16l.249 1.879-1.405-.843-.257.428"
+      fill="#5C6068"
     />
   </Svg>
 );
@@ -48,18 +48,22 @@ const Share06 = ({fill = '#989898', ...props}: IconProps) => (
 );
 
 const Clock = ({fill = '#4E4E4E', ...props}: IconProps) => (
-  <Svg width={17} height={16} viewBox="0 0 17 16" fill="none" {...props}>
+  <Svg
+    width={12}
+    height={12}
+    viewBox="0 0 12 12"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}>
     <Path
-      d="M15.166 8A6.669 6.669 0 018.5 14.668a6.669 6.669 0 01-6.667-6.666A6.67 6.67 0 018.5 1.334a6.67 6.67 0 016.666 6.667z"
-      stroke={fill}
-      strokeWidth={1.5}
+      d="M11 6c0 2.76-2.24 5-5 5S1 8.76 1 6s2.24-5 5-5 5 2.24 5 5z"
+      stroke="#4E4E4E"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <Path
-      d="M10.973 10.12L8.906 8.885c-.36-.213-.653-.727-.653-1.147V5.006"
-      stroke={fill}
-      strokeWidth={1.5}
+      d="M7.855 7.59l-1.55-.924c-.27-.16-.49-.545-.49-.86v-2.05"
+      stroke="#4E4E4E"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
