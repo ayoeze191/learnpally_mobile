@@ -1,5 +1,5 @@
 import * as React from 'react';
-import Svg, {Path} from 'react-native-svg';
+import Svg, {Path, G, Defs, ClipPath} from 'react-native-svg';
 
 interface IconProps {
   fill?: string;
@@ -103,6 +103,80 @@ const CloseX12 = ({fill = '#000000', ...props}: IconProps) => (
   </Svg>
 );
 
+const CloseX24 = ({fill = '#000000', ...props}: IconProps) => (
+  <Svg width={24} height={24} viewBox="0 0 24 24" fill="none" {...props}>
+    <Path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M6.293 6.293a1 1 0 011.414 0L12 10.586l4.293-4.293a1 1 0 111.414 1.414L13.414 12l4.293 4.293a1 1 0 01-1.414 1.414L12 13.414l-4.293 4.293a1 1 0 01-1.414-1.414L10.586 12 6.293 7.707a1 1 0 010-1.414z"
+      fill={fill}
+    />
+  </Svg>
+);
+
+const ChevronRight = ({fill = '#fff', ...props}: IconProps) => (
+  <Svg width={24} height={24} viewBox="0 0 24 24" fill="none" {...props}>
+    <Path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M8.293 5.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L13.586 12 8.293 6.707a1 1 0 010-1.414z"
+      fill={fill}
+    />
+  </Svg>
+);
+
+const GoogleIcon = ({}) => (
+  <Svg width={25} height={29} viewBox="0 0 25 29" fill="none">
+    <G clipPath="url(#clip0_4318_25133)">
+      <Path
+        d="M24.891 14.754c0-.99-.086-1.712-.274-2.461H12.445v4.467h7.145c-.144 1.11-.922 2.782-2.65 3.905l-.025.15 3.849 2.767.267.025c2.448-2.1 3.86-5.189 3.86-8.853z"
+        fill="#3380FF"
+      />
+      <Path
+        d="M12.177 27.003c3.338 0 6.141-1.128 8.188-3.074l-3.902-3.103c-1.044.747-2.445 1.269-4.286 1.269-3.27 0-6.045-2.214-7.034-5.275l-.145.013-3.817 3.032-.05.143c2.033 4.146 6.21 6.995 11.046 6.995z"
+        fill="#2F8F49"
+      />
+      <Path
+        d="M5.657 17.065a7.405 7.405 0 01-.437-2.479c0-.863.16-1.699.423-2.479l-.008-.166-4.101-3.043-.134.061C.51 10.66 0 12.567 0 14.586c0 2.02.51 3.928 1.4 5.627l4.257-3.148z"
+        fill="#FBBC05"
+      />
+      <Path
+        d="M12.777 7.017c2.448 0 4.099 1.03 5.04 1.89l3.68-3.497c-2.26-2.045-5.2-3.3-8.72-3.3-5.099 0-9.502 2.848-11.646 6.995l4.215 3.187a7.862 7.862 0 017.43-5.275z"
+        fill="#EB4335"
+      />
+    </G>
+    <Defs>
+      <ClipPath id="clip0_4318_25133">
+        <Path
+          fill="#fff"
+          transform="translate(0 2.11)"
+          d="M0 0H24.8914V24.8914H0z"
+        />
+      </ClipPath>
+    </Defs>
+  </Svg>
+);
+
+const AppleIcon = ({}) => (
+  <Svg width={23} height={28} viewBox="0 0 23 28" fill="none">
+    <G clipPath="url(#clip0_4394_1385)">
+      <Path
+        d="M21.34 9.34c-1.805 1.112-2.92 3.018-2.92 5.136 0 2.382 1.434 4.553 3.61 5.453a14.125 14.125 0 01-1.858 3.812c-1.168 1.64-2.389 3.335-4.194 3.335-1.804 0-2.335-1.059-4.459-1.059-2.07 0-2.813 1.112-4.512 1.112-1.699 0-2.866-1.535-4.193-3.441C1.062 21.04.054 17.97 0 14.74c0-5.242 3.397-8.047 6.795-8.047 1.805 0 3.291 1.164 4.406 1.164 1.062 0 2.76-1.217 4.777-1.217a6.343 6.343 0 015.362 2.7zm-6.317-4.923c.902-1.059 1.38-2.382 1.433-3.759 0-.159 0-.37-.053-.53-1.54.16-2.972.9-3.981 2.066a5.77 5.77 0 00-1.487 3.653c0 .158 0 .317.054.476.106 0 .265.053.371.053 1.434-.106 2.76-.847 3.663-1.959z"
+        fill="#101010"
+      />
+    </G>
+    <Defs>
+      <ClipPath id="clip0_4394_1385">
+        <Path
+          fill="#fff"
+          transform="translate(0 .129)"
+          d="M0 0H22.0302V27H0z"
+        />
+      </ClipPath>
+    </Defs>
+  </Svg>
+);
+
 const Icon = {} as {
   HeartRounded: React.FC<IconProps>;
   Share06: React.FC<IconProps>;
@@ -111,6 +185,10 @@ const Icon = {} as {
   Organization: React.FC<IconProps>;
   Coin: React.FC<IconProps>;
   CloseX12: React.FC<IconProps>;
+  CloseX24: React.FC<IconProps>;
+  ChevronRight: React.FC<IconProps>;
+  GoogleIcon: React.FC<IconProps>;
+  AppleIcon: React.FC<IconProps>;
 };
 
 Icon.HeartRounded = HeartRounded;
@@ -120,5 +198,9 @@ Icon.Clock = Clock;
 Icon.Organization = Organization;
 Icon.Coin = Coin;
 Icon.CloseX12 = CloseX12;
+Icon.CloseX24 = CloseX24;
+Icon.ChevronRight = ChevronRight;
+Icon.GoogleIcon = GoogleIcon;
+Icon.AppleIcon = AppleIcon;
 
 export default Icon;

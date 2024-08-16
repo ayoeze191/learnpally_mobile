@@ -72,10 +72,12 @@ const AuthProvider = ({children}: AuthProviderProps) => {
         setTimeout(() => {
           setIsAuthenticating(false);
           setIsAuthenticated(true);
-        }, 2000);
+        }, 4000);
       } else {
-        setIsAuthenticating(false);
-        setIsAuthenticated(false);
+        setTimeout(() => {
+          setIsAuthenticating(false);
+          setIsAuthenticated(false);
+        }, 4000);
       }
     };
 

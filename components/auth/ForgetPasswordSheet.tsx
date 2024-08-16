@@ -24,7 +24,7 @@ const ForgetPasswordSheet = ({
   handleCreateAccount,
   handleLogin,
 }: forgetPasswordProps) => {
-  const snapPoints = useMemo(() => ['1%', '50%'], []);
+  const snapPoints = useMemo(() => ['1%', '70%'], []);
 
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [form, setForm] = React.useState(defaultForm);
@@ -104,7 +104,9 @@ const ForgetPasswordSheet = ({
 
               {errorMessage && (
                 <View className="my-4 bg-red-50 p-4 rounded">
-                  <Text className="text-red-500 font-dmsans">{errorMessage}</Text>
+                  <Text className="text-red-500 font-dmsans">
+                    {errorMessage}
+                  </Text>
                 </View>
               )}
 
@@ -196,7 +198,9 @@ const ForgetPasswordSheet = ({
 
               {errorMessage && (
                 <View className="my-4 bg-red-50 p-4 rounded">
-                  <Text className="text-red-500 font-dmsans">{errorMessage}</Text>
+                  <Text className="text-red-500 font-dmsans">
+                    {errorMessage}
+                  </Text>
                 </View>
               )}
 

@@ -18,8 +18,8 @@ const AxiosContext = React.createContext<AxiosContextProps>({
 });
 const {Provider} = AxiosContext;
 
-const isDEV = process.env.NODE_ENV === 'development';
-// const isDEV = false;
+// const isDEV = process.env.NODE_ENV === 'development';
+const isDEV = false;
 
 let devUrl = 'http://localhost:3000/api/';
 
