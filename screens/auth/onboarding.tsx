@@ -85,7 +85,7 @@ const Onboarding = () => {
   };
 
   const toWelcome = () => {
-    navigate.navigate('login');
+    navigate.navigate('signup');
   };
 
   return (

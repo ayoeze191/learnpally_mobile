@@ -7,12 +7,19 @@ import {
   Text,
   ScrollView,
   View,
+  Pressable,
 } from 'react-native';
 import {UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
 import {OAuthButton} from '../../components/Button/OAuthButton';
+import {useNavigation} from '@react-navigation/native';
 
-const Login = () => {
+const Signup = () => {
+  const navigate = useNavigation();
+  const toLogin = () => {
+    navigate.navigate('signin');
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
@@ -29,9 +36,16 @@ const Login = () => {
           Willkommen
         </Text>
         <View className="mt-[30] flex-col">
-          <UITextInput placeholder="Email" />
+          <UITextInput label="Email" placeholder="Enter your email" />
           <View className="mt-8">
-            <PrimaryButton title="Sign up with email" onPress={() => {}} />
+            <PrimaryButton
+              title="Sign up with email"
+              onPress={() => {
+                navigate.navigate('verify-email', {
+                  email: 'adegoketemitope1909@gmail.com',
+                });
+              }}
+            />
           </View>
         </View>
         <View className="flex-row items-center justify-between mt-[15] mx-8">
@@ -52,10 +66,14 @@ const Login = () => {
           />
         </View>
         <View className="mt-8">
-          <Text className="font-dmsans text-[#989898] text-base text-center">
-            Already have an account?{' '}
-            <Text className="text-[#744F87] underline">Sign in</Text>
-          </Text>
+          <Pressable onPress={toLogin}>
+            <Text className="font-dmsans text-[#989898] text-base text-center">
+              Already have an account?{' '}
+              <Text className="text-[#744F87] font-bold underline">
+                Sign in
+              </Text>
+            </Text>
+          </Pressable>
         </View>
         <Text className="absolute bottom-8 text-center text-xs text-[#989898] max-w-sm font-dmsans">
           Practicing for 18 minutes a day for more than a year makes you better
@@ -72,8 +90,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FAFAFA',
   },
   scrollView: {
-    paddingHorizontal: 16,
     marginTop: 20.52,
+    paddingHorizontal: 16,
     flex: 1,
     position: 'relative',
   },
@@ -88,4 +106,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Login;
+export default Signup;

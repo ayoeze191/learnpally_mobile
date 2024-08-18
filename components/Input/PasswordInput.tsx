@@ -11,12 +11,14 @@ import {EyeIcon, EyeSlashIcon} from 'react-native-heroicons/solid';
 import {Colors} from '../../theme/shared';
 
 interface UIPasswordInputProps extends TextInputProps {
-  placeholder: string;
+  placeholder?: string;
+  label: string;
   error?: string;
   wrapperClassNames?: string;
 }
 
 export const UIPasswordInput = ({
+  label,
   placeholder,
   error,
   ...props
@@ -24,18 +26,19 @@ export const UIPasswordInput = ({
   const [showPassword, setShowPassword] = useState(true);
   return (
     <View>
+      <Text className="mb-1 font-dmsans text-[#989898] text-sm">{label}</Text>
       <View
-        className={`flex justify-between flex-row items-center border-b-2 border-gray-500 h-14 bg-gray-100 ${props.wrapperClassNames}`}>
+        className={`border-[#989898] h-[48] border w-full px-4 py-2 text-base font-dmsans rounded-lg text-[#989898] flex justify-between flex-row items-center ${props.wrapperClassNames}`}>
         <TextInput
-          className="w-[90%] text-gray-500 font-dmsans bg-gray-50 px-3 h-full"
-          placeholderTextColor={Colors.text}
+          className="w-[90%] font-dmsans h-full"
+          placeholderTextColor={'#989898'}
           placeholder={placeholder}
-          cursorColor={Colors.text}
+          cursorColor={Colors.primary}
           secureTextEntry={showPassword}
           {...props}
         />
         <Pressable
-          className="flex-shrink-0 flex items-center justify-center w-[10%] h-full bg-gray-50"
+          className="flex-shrink-0 flex items-center justify-center w-[10%] h-full"
           onPress={() => setShowPassword(!showPassword)}>
           {showPassword ? (
             <EyeSlashIcon style={styles.icon} />
@@ -53,8 +56,8 @@ export const UIPasswordInput = ({
 
 const styles = StyleSheet.create({
   icon: {
-    width: 20,
-    height: 20,
-    color: Colors.text,
+    width: 24,
+    height: 24,
+    color: '#989898',
   },
 });

@@ -28,7 +28,7 @@ const AuthLoading = ({isAuthenticated}) => {
         navigate.navigate('Courses');
       } else {
         if (seenOnboarding) {
-          navigate.navigate('login');
+          navigate.navigate('signup');
         } else {
           navigate.navigate('onboarding');
         }
