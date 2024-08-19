@@ -13,7 +13,7 @@ import {Colors} from '../../theme/shared';
 interface UIPasswordInputProps extends TextInputProps {
   placeholder?: string;
   label: string;
-  error?: string;
+  error?: string | boolean;
   wrapperClassNames?: string;
 }
 

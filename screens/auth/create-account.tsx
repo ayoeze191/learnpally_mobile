@@ -33,6 +33,7 @@ interface FromData {
 
 const CreateAccount = ({route}) => {
   const email = route.params.email;
+  console.log(route.params);
 
   const navigate = useNavigation();
   const form = useFormik<FromData>({

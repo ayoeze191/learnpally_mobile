@@ -137,7 +137,10 @@ const styles = StyleSheet.create({
     flex: 1,
     position: 'relative',
   },
-  logo: {},
+  logo: {
+    width: 100,
+    height: 100,
+  },
   titleGreetings: {
     color: '#744F87',
     fontSize: 32,

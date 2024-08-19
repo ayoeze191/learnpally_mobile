@@ -7,6 +7,7 @@ import {
 } from 'react-native';
 import React from 'react';
 import Icon from '../../assets/svgs';
+import {Colors} from '../../theme/shared';
 
 interface PrimaryButtonProps {
   title: string;
@@ -21,17 +22,16 @@ export const OAuthButton = ({
   title,
   loading = false,
   disabled = false,
-  style = {},
   type = 'google',
   ...props
 }: PrimaryButtonProps) => {
   return (
     <Pressable
-      style={[styles.container, style]}
+      style={[styles.container, disabled && styles.disabled]}
       disabled={disabled || loading}
       {...props}>
       {loading ? (
-        <ActivityIndicator color="white" className="mr-2" />
+        <ActivityIndicator color={Colors.primary} className="mr-2" />
       ) : (
         <View className="flex flex-row items-center justify-between h-full w-full">
           {type === 'google' ? <Icon.GoogleIcon /> : <Icon.AppleIcon />}
@@ -56,5 +56,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     borderWidth: 1,
     borderColor: '#D0D1DA',
+  },
+  disabled: {
+    opacity: 0.5,
+    backgroundColor: '#D0D1DA',
   },
 });
