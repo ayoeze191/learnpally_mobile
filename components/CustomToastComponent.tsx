@@ -73,7 +73,7 @@ CustomToasterProps) => {
       onSwipeEdge={({filter}) => filter(e => !e.dismissible)}
       ref={CustomToasterRef}
       render={CustomToastComponent}
-      displayFromBottom={true}
+      displayFromBottom={false}
       useSafeArea={useSafeArea}
     />
   );

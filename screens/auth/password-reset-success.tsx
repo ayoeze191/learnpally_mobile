@@ -8,8 +8,11 @@ import {
 } from 'react-native';
 import React from 'react';
 import {PrimaryButton} from '../../components/Button';
+import {useNavigation} from '@react-navigation/native';
 
-const PasswordResetSuccess = ({route}) => {
+const PasswordResetSuccess = () => {
+  const navigate = useNavigation();
+
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
@@ -34,7 +37,12 @@ const PasswordResetSuccess = ({route}) => {
         </View>
 
         <View className="mb-[48] w-full">
-          <PrimaryButton title="Sign in" onPress={() => {}} />
+          <PrimaryButton
+            title="Sign in"
+            onPress={() => {
+              navigate.navigate('signin');
+            }}
+          />
         </View>
       </ScrollView>
     </SafeAreaView>

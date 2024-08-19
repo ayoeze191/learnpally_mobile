@@ -100,7 +100,7 @@ const SetPassword = ({route}) => {
           <View className="mt-8 mb-10">
             <PrimaryButton
               title="Set Password"
-              disabled={!isPasswordMatch}
+              disabled={!isPasswordMatch || loading}
               loading={loading}
               onPress={handleCreateAccount}
             />

@@ -13,18 +13,41 @@ import {UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
 import {useNavigation} from '@react-navigation/native';
 import {ChevronLeftIcon} from 'react-native-heroicons/solid';
+import {CustomToasterHelper} from '../../components/CustomToastComponent';
+import {useAxios} from '../../content/AxiosContext';
 
 const ForgetPassword = () => {
   const navigate = useNavigation();
+  const {nonAuthAxios} = useAxios();
+  const [loading, setLoading] = React.useState(false);
+  const [form, setForm] = React.useState({
+    email: '',
+  });
 
   const toLogin = () => {
-    navigate.navigate('signin');
+    navigate.goBack();
   };
 
   const handleForgetPassword = async () => {
-    navigate.navigate('verify-password-token', {
-      email: 'email',
-    });
+    try {
+      setLoading(true);
+      await nonAuthAxios?.post('/v1/auth/forget-password', {
+        email: form.email,
+      });
+
+      navigate.navigate('verify-password-token', {
+        email: 'email',
+      });
+
+      setLoading(false);
+    } catch (err: any) {
+      const messageError = err?.response?.data?.data?.message;
+      CustomToasterHelper.show({
+        text: messageError || 'Something went wrong',
+        title: 'Error',
+      });
+      setLoading(false);
+    }
   };
 
   return (
@@ -47,10 +70,20 @@ const ForgetPassword = () => {
           to reset your password.
         </Text>
         <View className="mt-[54] flex-col flex-1">
-          <UITextInput label="Email" placeholder="Enter your email" />
+          <UITextInput
+            label="Email"
+            placeholder="Enter your email"
+            value={form.email}
+            onChangeText={text => setForm({...form, email: text})}
+          />
           <View className="mt-8 absolute w-full bottom-12">
             <KeyboardAvoidingView>
-              <PrimaryButton title="Confirm" onPress={handleForgetPassword} />
+              <PrimaryButton
+                title="Confirm"
+                onPress={handleForgetPassword}
+                loading={loading}
+                disabled={loading || !form.email}
+              />
             </KeyboardAvoidingView>
           </View>
         </View>

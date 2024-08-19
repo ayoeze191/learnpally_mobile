@@ -1,45 +1,51 @@
 import React, {useEffect, useMemo} from 'react';
 
-import {
-  StyleSheet,
-  SafeAreaView,
-  Text,
-  ScrollView,
-  View,
-  Pressable,
-} from 'react-native';
-import {UIPasswordInput, UITextInput} from '../../components/Input';
+import {StyleSheet, SafeAreaView, Text, ScrollView, View} from 'react-native';
+import {UIPasswordInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
 import {useNavigation} from '@react-navigation/native';
 import {ChevronLeftIcon} from 'react-native-heroicons/solid';
-import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {CustomToasterHelper} from '../../components/CustomToastComponent';
+import {useAxios} from '../../content/AxiosContext';
 
-const ResetPassword = () => {
+const ResetPassword = ({route}) => {
   const navigate = useNavigation();
-  const [timer, setTimer] = React.useState(30);
-  const [token, setToken] = React.useState('');
+  const {nonAuthAxios} = useAxios();
 
+  const token = route.params.token;
+
+  const [loading, setLoading] = React.useState(false);
   const [password, setPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
-  const [loading, setLoading] = React.useState(false);
 
   const isPasswordMatch = useMemo(() => {
     return password === confirmPassword && password.length >= 6;
   }, [password, confirmPassword]);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (timer === 0) {
-        clearInterval(interval);
-        return;
-      }
+  const handleResetPassword = async () => {
+    console.log({
+      token,
+      password,
+    });
 
-      setTimer(timer - 1);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [timer]);
+    try {
+      setLoading(true);
+      await nonAuthAxios?.post('/v1/auth/reset-password', {
+        token,
+        newPassword: password,
+      });
+      setLoading(false);
+      navigate.navigate('password-reset-success');
+    } catch (err: any) {
+      const messageError = err?.response?.data?.data?.message;
+      CustomToasterHelper.show({
+        text: messageError || 'Something went wrong',
+        title: 'Error',
+      });
+      setLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -88,16 +94,14 @@ const ResetPassword = () => {
           <View className="mt-8 mb-10">
             <Text className="text-[#4E4E4E] mt-2 leading-[24] text-sm font-medium mb-6 font-dmsans">
               Choose a strong password that you haven't used before. It should
-              be at least 8 characters long and include a mix of letters,
+              be at least 6 characters long and include a mix of letters,
               numbers, and symbols.
             </Text>
             <PrimaryButton
               title="Confirm"
-              // disabled={!isPasswordMatch}
+              disabled={!isPasswordMatch || loading}
               loading={loading}
-              onPress={() => {
-                navigate.navigate('password-reset-success');
-              }}
+              onPress={handleResetPassword}
             />
           </View>
         </KeyboardAwareScrollView>

@@ -7,9 +7,7 @@ import {
   ScrollView,
   View,
   Pressable,
-  KeyboardAvoidingView,
 } from 'react-native';
-import {UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
 import {useNavigation} from '@react-navigation/native';
 import {ChevronLeftIcon} from 'react-native-heroicons/solid';
@@ -22,22 +20,22 @@ const VerifyPasswordToken = () => {
 
   const handleVerify = async () => {
     navigate.navigate('reset-password', {
-      email: 'email',
+      token,
     });
   };
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (timer === 0) {
-        clearInterval(interval);
-        return;
-      }
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     if (timer === 0) {
+  //       clearInterval(interval);
+  //       return;
+  //     }
 
-      setTimer(timer - 1);
-    }, 1000);
+  //     setTimer(timer - 1);
+  //   }, 1000);
 
-    return () => clearInterval(interval);
-  }, [timer]);
+  //   return () => clearInterval(interval);
+  // }, [timer]);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -79,7 +77,7 @@ const VerifyPasswordToken = () => {
               />
             </View>
             <View className="mt-4">
-              <Pressable disabled={timer !== 0} onPress={() => {}}>
+              {/* <Pressable disabled={timer !== 0} onPress={() => {}}>
                 <Text
                   className={` {
                   ${timer === 0 ? 'text-[#744F87]' : 'text-[#989898]'}
@@ -89,7 +87,7 @@ const VerifyPasswordToken = () => {
                     ? `(00:${timer < 10 ? `0${timer})` : `${timer})`}`
                     : ''}
                 </Text>
-              </Pressable>
+              </Pressable> */}
             </View>
           </View>
           <View className="mt-8 absolute w-full bottom-12">
@@ -98,7 +96,11 @@ const VerifyPasswordToken = () => {
               a new code.
             </Text>
             <View>
-              <PrimaryButton title="Confirm" onPress={handleVerify} />
+              <PrimaryButton
+                title="Confirm"
+                onPress={handleVerify}
+                disabled={!token}
+              />
             </View>
           </View>
         </View>
