@@ -13,7 +13,8 @@ const SetPassword = ({route}) => {
   const navigate = useNavigation();
   const {nonAuthAxios} = useAxios();
 
-  const form = route.params;
+  const form = route.params.values;
+  // const token = route.params.token;
 
   const [password, setPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');

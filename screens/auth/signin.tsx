@@ -168,12 +168,15 @@ const Signin = () => {
       const {token, user, isNewUser} = loginData;
 
       if (isNewUser) {
+        globalLoader.toggle();
         navigate.navigate('create-account', {
           email: user.email,
           token,
+          user,
           signInMethod,
         });
       } else {
+        globalLoader.toggle();
         mixpanel.identify(user._id);
         mixpanel.getPeople().set('$name', `${user.firstName} ${user.lastName}`);
         mixpanel.getPeople().set('$email', user.email);

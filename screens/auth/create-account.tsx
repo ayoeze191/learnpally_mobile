@@ -33,17 +33,18 @@ interface FromData {
 
 const CreateAccount = ({route}) => {
   const email = route.params.email;
-  console.log(route.params);
+  const user = route.params.user;
+  const token = route.params.token;
 
   const navigate = useNavigation();
   const form = useFormik<FromData>({
     initialValues: {
       email: email,
-      firstName: '',
-      lastName: '',
-      nameOnCertificate: '',
-      gender: '',
-      phoneNumber: '',
+      firstName: user?.firstName || '',
+      lastName: user?.lastName || '',
+      nameOnCertificate: user?.nameOnCertificate || '',
+      gender: user?.gender || '',
+      phoneNumber: user?.phoneNumber || '',
       countryOfResidence: 'Nigeria',
     },
     validationSchema: yup.object().shape({
@@ -62,8 +63,8 @@ const CreateAccount = ({route}) => {
         .matches(/^[0-9]+$/, 'Phone number must be a number'),
       countryOfResidence: yup.string().required('Country is required'),
     }),
-    onSubmit(values, formikHelpers) {
-      navigate.navigate('set-password', values);
+    onSubmit(values) {
+      navigate.navigate('set-password', {values, token});
     },
   });
 

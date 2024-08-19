@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {
   StyleSheet,
   Image,
@@ -14,13 +14,29 @@ import {OAuthButton} from '../../components/Button/OAuthButton';
 import {useNavigation} from '@react-navigation/native';
 import {useAxios} from '../../content/AxiosContext';
 import {CustomToasterHelper} from '../../components/CustomToastComponent';
+import useMixpanel from '../../hooks/useMixpanel';
+import {GoogleSignin} from '@react-native-google-signin/google-signin';
+import gAuth from '@react-native-firebase/auth';
+import {appleAuth} from '@invertase/react-native-apple-authentication';
+import useGlobalLoader from '../../state/globalLoader';
+import {useAuth} from '../../content/AuthContext';
 
 const Signup = () => {
   const navigate = useNavigation();
-  const {nonAuthAxios} = useAxios();
+  const mixpanel = useMixpanel();
+  const {nonAuthAxios, authAxios} = useAxios();
+  const globalLoader = useGlobalLoader();
+
+  const auth = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [loadingGoogle, setLoadingGoogle] = useState(false);
+  const [loadingApple, setLoadingApple] = useState(false);
 
   const email = useRef('');
-  const [loading, setLoading] = useState(false);
+
+  const disabledOtherAuth = useMemo(() => {
+    return loading || loadingGoogle || loadingApple;
+  }, [loadingGoogle, loadingApple, loading]);
 
   const handleSignup = async () => {
     setLoading(true);
@@ -53,12 +69,110 @@ const Signup = () => {
   };
 
   const toLogin = () => {
-    // CustomToasterHelper.show({
-    //   title: 'Custom Toaster',
-    //   text: 'This is a custom toaster',
-    // });
     navigate.navigate('signin');
   };
+
+  async function onGoogleButtonPress() {
+    try {
+      setLoadingGoogle(true);
+      await GoogleSignin.hasPlayServices({showPlayServicesUpdateDialog: true});
+      const {idToken} = await GoogleSignin.signIn();
+      const googleCredential = gAuth.GoogleAuthProvider.credential(idToken);
+      gAuth().signInWithCredential(googleCredential);
+      setLoadingGoogle(false);
+    } catch (error: any) {
+      setLoadingGoogle(false);
+      if (error.message === 'Sign in action cancelled') {
+        CustomToasterHelper.show({
+          title: 'Sign up Cancelled',
+          text: 'Sign up action cancelled',
+        });
+        return;
+      }
+
+      CustomToasterHelper.show({
+        title: 'Sign up Failed',
+        text: 'Unable to sign in',
+      });
+    }
+  }
+
+  async function onAppleButtonPress() {
+    try {
+      setLoadingApple(true);
+      const appleAuthRequestResponse = await appleAuth.performRequest({
+        requestedOperation: appleAuth.Operation.LOGIN,
+        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
+      });
+
+      if (!appleAuthRequestResponse.identityToken) {
+        throw new Error('Apple Sign-In failed - no identify token returned');
+      }
+
+      const {identityToken, nonce} = appleAuthRequestResponse;
+      const appleCredential = gAuth.AppleAuthProvider.credential(
+        identityToken,
+        nonce,
+      );
+
+      gAuth().signInWithCredential(appleCredential);
+      setLoadingApple(false);
+    } catch (error) {
+      setLoadingApple(false);
+      CustomToasterHelper.show({
+        title: 'Sign up Failed',
+        text: 'Unable to sign up',
+      });
+    }
+  }
+
+  useEffect(() => {
+    const subscriber = gAuth().onAuthStateChanged(async gUser => {
+      const authToken = await gUser?.getIdToken();
+      const signInMethod = gUser?.providerData[0]?.providerId;
+
+      if (!authToken) {
+        return;
+      }
+
+      globalLoader.toggle();
+
+      const req = await nonAuthAxios?.post('/v1/auth/continue/oauth-signin', {
+        token: authToken,
+      });
+
+      const loginData = req?.data.data;
+      const {token, user, isNewUser} = loginData;
+
+      if (isNewUser) {
+        globalLoader.toggle();
+        navigate.navigate('create-account', {
+          email: user.email,
+          user,
+          token,
+          signInMethod,
+        });
+      } else {
+        globalLoader.toggle();
+        mixpanel.identify(user._id);
+        mixpanel.getPeople().set('$name', `${user.firstName} ${user.lastName}`);
+        mixpanel.getPeople().set('$email', user.email);
+        mixpanel.getPeople().set('Country', user.countryOfResidence);
+        mixpanel.track(`${signInMethod} Login`, {
+          email: user.email,
+          name: `${user.firstName} ${user.lastName}`,
+        });
+
+        auth.login(token, user);
+        CustomToasterHelper.show({
+          title: 'Signin Successful',
+          text: 'You have successfully signed in',
+        });
+      }
+    });
+
+    return subscriber;
+  }, []);
 
   return (
     <SafeAreaView style={styles.container}>
@@ -98,13 +212,20 @@ const Signup = () => {
           <View className="border-b border-[#E7E6E7] w-full flex-1" />
         </View>
         <View className="mt-8">
-          <OAuthButton onPress={() => {}} title={'Continue with Google'} />
+          <OAuthButton
+            onPress={onGoogleButtonPress}
+            title={'Continue with Google'}
+            loading={loadingGoogle}
+            disabled={disabledOtherAuth}
+          />
         </View>
         <View className="mt-8">
           <OAuthButton
             type="apple"
-            onPress={() => {}}
+            onPress={onAppleButtonPress}
             title={'Continue with Apple'}
+            loading={loadingApple}
+            disabled={disabledOtherAuth}
           />
         </View>
         <View className="mt-8">
