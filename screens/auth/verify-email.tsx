@@ -13,11 +13,8 @@ import {PrimaryButton} from '../../components/Button';
 import {ChevronLeftIcon} from 'react-native-heroicons/solid';
 import {useAxios} from '../../content/AxiosContext';
 
-import {useToast} from 'react-native-toast-notifications';
-import {useAuth} from '../../content/AuthContext';
 import useMixpanel from '../../hooks/useMixpanel';
 import {useNavigation} from '@react-navigation/native';
-// import * as burnt from 'burnt';
 
 import OTPInputView from '@twotalltotems/react-native-otp-input';
 import {CustomToasterHelper} from '../../components/CustomToastComponent';

@@ -2,25 +2,29 @@ import React from 'react';
 
 import {
   StyleSheet,
-  Image,
   SafeAreaView,
   Text,
   ScrollView,
   View,
   Pressable,
   KeyboardAvoidingView,
-  Platform,
 } from 'react-native';
 import {UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
-import {OAuthButton} from '../../components/Button/OAuthButton';
 import {useNavigation} from '@react-navigation/native';
 import {ChevronLeftIcon} from 'react-native-heroicons/solid';
 
 const ForgetPassword = () => {
   const navigate = useNavigation();
+
   const toLogin = () => {
     navigate.navigate('signin');
+  };
+
+  const handleForgetPassword = async () => {
+    navigate.navigate('verify-password-token', {
+      email: 'email',
+    });
   };
 
   return (
@@ -46,7 +50,7 @@ const ForgetPassword = () => {
           <UITextInput label="Email" placeholder="Enter your email" />
           <View className="mt-8 absolute w-full bottom-12">
             <KeyboardAvoidingView>
-              <PrimaryButton title="Confirm" onPress={() => {}} />
+              <PrimaryButton title="Confirm" onPress={handleForgetPassword} />
             </KeyboardAvoidingView>
           </View>
         </View>
@@ -72,7 +76,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     lineHeight: 38.5,
     letterSpacing: -0.128,
-    marginTop: 64.52,
+    marginTop: 24,
   },
 });
 

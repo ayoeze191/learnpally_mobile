@@ -11,6 +11,9 @@ import EmailConfirmed from '../screens/auth/email-confirmed';
 import CreateAccount from '../screens/auth/create-account';
 import SetPassword from '../screens/auth/set-password';
 import AccountCreated from '../screens/auth/account-created';
+import VerifyPasswordToken from '../screens/auth/verify-password-token';
+import ResetPassword from '../screens/auth/reset-password';
+import PasswordResetSuccess from '../screens/auth/password-reset-success';
 
 const Stack = createStackNavigator();
 
@@ -83,6 +86,27 @@ const AuthNavigation = () => {
       <Stack.Screen
         name="account-created"
         component={AccountCreated}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="verify-password-token"
+        component={VerifyPasswordToken}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="reset-password"
+        component={ResetPassword}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="password-reset-success"
+        component={PasswordResetSuccess}
         options={{
           headerShown: false,
         }}
