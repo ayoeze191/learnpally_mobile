@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  Pressable,
   StyleSheet,
   KeyboardAvoidingView,
   ScrollView,
@@ -9,17 +8,12 @@ import {
   Platform,
   Image,
 } from 'react-native';
-import React, {useEffect} from 'react';
+import React from 'react';
 import {PrimaryButton} from '../../components/Button';
-import {ChevronLeftIcon} from 'react-native-heroicons/solid';
-import {useAxios} from '../../content/AxiosContext';
 
-import {useToast} from 'react-native-toast-notifications';
-import {useAuth} from '../../content/AuthContext';
-import useMixpanel from '../../hooks/useMixpanel';
 import {useNavigation} from '@react-navigation/native';
 
-const EmailConfirmed = ({navigation, route}) => {
+const EmailConfirmed = ({route}) => {
   const email = route.params.email;
 
   const navigate = useNavigation();

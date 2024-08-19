@@ -5,7 +5,7 @@ import {Colors} from '../../theme/shared';
 interface UITextInputProps extends TextInputProps {
   label: string;
   placeholder?: string;
-  error?: string;
+  error?: boolean | string;
   wrapperClassNames?: string;
 }
 

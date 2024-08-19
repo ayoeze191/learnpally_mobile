@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  Pressable,
   StyleSheet,
   KeyboardAvoidingView,
   ScrollView,
@@ -9,20 +8,42 @@ import {
   Platform,
   Image,
 } from 'react-native';
-import React, {useEffect} from 'react';
+import React from 'react';
 import {PrimaryButton} from '../../components/Button';
-import {ChevronLeftIcon} from 'react-native-heroicons/solid';
-import {useAxios} from '../../content/AxiosContext';
 
-import {useToast} from 'react-native-toast-notifications';
 import {useAuth} from '../../content/AuthContext';
 import useMixpanel from '../../hooks/useMixpanel';
-import {useNavigation} from '@react-navigation/native';
+import useCourseStore from '../../state/courseStore';
+import {useAxios} from '../../content/AxiosContext';
 
-const AccountCreated = ({navigation, route}) => {
-  // const email = route.params.email;
+const AccountCreated = ({route}) => {
+  const {token, user} = route.params;
+  const mixpanel = useMixpanel();
+  const auth = useAuth();
+  const courseStore = useCourseStore();
+  const {authAxios} = useAxios();
 
-  const navigate = useNavigation();
+  const startLearning = async () => {
+    // setCustomUserId(user._id);
+    mixpanel.identify(user._id);
+    mixpanel.getPeople().set('$name', `${user.firstName} ${user.lastName}`);
+    mixpanel.getPeople().set('$email', user.email);
+    mixpanel.getPeople().set('Country', user.countryOfResidence);
+
+    mixpanel.track('Onboarding Complete', {
+      email: user.email,
+      firstName: user.firstName,
+      country: user.countryOfResidence,
+    });
+
+    auth.login(token, user, () => {
+      if (authAxios) {
+        authAxios.defaults.headers.common.Authorization = `Bearer ${token}`;
+        courseStore.getCourses(authAxios);
+        courseStore.getEnrollmentInfo(authAxios);
+      }
+    });
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -50,12 +71,7 @@ const AccountCreated = ({navigation, route}) => {
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           className="mb-[48] w-full">
-          <PrimaryButton
-            title="Start Learning"
-            onPress={() => {
-              navigate.navigate('create-account', {});
-            }}
-          />
+          <PrimaryButton title="Start Learning" onPress={startLearning} />
         </KeyboardAvoidingView>
       </ScrollView>
     </SafeAreaView>

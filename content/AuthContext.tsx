@@ -5,7 +5,12 @@ interface AuthContextProps {
   authState: AuthState;
   isAuthenticating: boolean;
   isAuthenticated: boolean;
-  login: (token: string, user: any) => void;
+  login: (
+    token: string,
+    user: any,
+    funcBeforeAuthChange?: () => void,
+    funcAfterAuthChange?: () => void,
+  ) => void;
   logout: () => void;
   getAccessToken: () => string;
   getUser: () => object;
@@ -108,9 +113,20 @@ const AuthProvider = ({children}: AuthProviderProps) => {
     setIsAuthenticated(false);
   };
 
-  const login = async (token: string, user: any) => {
+  const login = async (
+    token: string,
+    user: any,
+    funcBeforeAuthChange?: () => void,
+    funcAfterAuthChange?: () => void,
+  ) => {
     await setUserAndToken(user, token);
+    if (funcBeforeAuthChange) {
+      funcBeforeAuthChange();
+    }
     setIsAuthenticated(true);
+    if (funcAfterAuthChange) {
+      funcAfterAuthChange();
+    }
   };
 
   const setUser = async (user: any) => {

@@ -17,8 +17,10 @@ import {useToast} from 'react-native-toast-notifications';
 import {useAuth} from '../../content/AuthContext';
 import useMixpanel from '../../hooks/useMixpanel';
 import {useNavigation} from '@react-navigation/native';
+// import * as burnt from 'burnt';
 
 import OTPInputView from '@twotalltotems/react-native-otp-input';
+import {CustomToasterHelper} from '../../components/CustomToastComponent';
 
 const VerifyEmail = ({navigation, route}) => {
   const email = route.params.email;
@@ -26,8 +28,6 @@ const VerifyEmail = ({navigation, route}) => {
   const navigate = useNavigation();
 
   const {authAxios} = useAxios();
-  const auth = useAuth();
-  const toast = useToast();
 
   const [token, setToken] = React.useState('');
   const [loading, setLoading] = React.useState(false);
@@ -54,35 +54,54 @@ const VerifyEmail = ({navigation, route}) => {
 
     setLoading(true);
     try {
-      const req = await authAxios?.post('/v1/auth/verify-email', {
+      await authAxios?.post('/v1/auth/onboarding/verify-email', {
         token,
       });
 
-      toast.show('Email verified successfully', {
-        type: 'custom',
+      mixpanel.track('Verified Email', {
+        email: email,
       });
 
-      const loginData = req?.data.data;
-      const {user} = loginData;
-
-      // setCustomUserId(user._id);
-      mixpanel.identify(user._id);
-      mixpanel.getPeople().set('$name', `${user.firstName} ${user.lastName}`);
-      mixpanel.getPeople().set('$email', user.email);
-      mixpanel.getPeople().set('Country', user.countryOfResidence);
-
-      mixpanel.track('Create Account', {
-        email: user.email,
-        name: `${user.firstName} ${user.lastName}`,
+      setLoading(false);
+      navigate.navigate('email-confirmed', {
+        email,
       });
 
-      auth.login(loginData.token, user);
+      // auth.login(loginData.token, user);
+    } catch (error: any) {
+      console.log(error.response?.data?.data?.message);
+      CustomToasterHelper.show({
+        title: 'Error',
+        text: error.response?.data?.data?.message || 'An error occurred',
+      });
       setLoading(false);
+    }
+  };
 
-      setLoading(false);
-    } catch (error) {
-      console.log('Error requesting certificate', {error});
-      setLoading(false);
+  const resendToken = async () => {
+    try {
+      await authAxios?.post('/v1/auth/onboarding/resend-token', {
+        email,
+      });
+
+      CustomToasterHelper.show({
+        title: 'Token sent',
+        text: 'We have sent a new token to your email',
+      });
+
+      setTimer(50);
+    } catch (error: any) {
+      console.log(error);
+      if (error.response?.data?.data?.message === 'Email is already verified') {
+        navigate.navigate('email-confirmed', {
+          email,
+        });
+      } else {
+        CustomToasterHelper.show({
+          title: 'Error',
+          text: 'An error occurred while sending token, please try again',
+        });
+      }
     }
   };
 
@@ -126,10 +145,13 @@ const VerifyEmail = ({navigation, route}) => {
               codeInputFieldStyle={styles.underlineStyleBase}
               codeInputHighlightStyle={styles.underlineStyleHighLighted}
               keyboardType="number-pad"
+              onCodeFilled={code => {
+                setToken(code);
+              }}
             />
           </View>
           <View className="mt-4">
-            <Pressable>
+            <Pressable disabled={timer !== 0} onPress={resendToken}>
               <Text
                 className={` {
                   ${timer === 0 ? 'text-[#744F87]' : 'text-[#989898]'}
@@ -147,11 +169,9 @@ const VerifyEmail = ({navigation, route}) => {
           className="mb-[48]">
           <PrimaryButton
             title="Confirm"
-            onPress={() => {
-              navigate.navigate('email-confirmed', {
-                email,
-              });
-            }}
+            onPress={verifyEmail}
+            loading={loading}
+            disabled={token.length < 6}
           />
         </KeyboardAvoidingView>
       </ScrollView>

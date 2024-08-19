@@ -16,7 +16,7 @@ const Stack = createStackNavigator();
 
 const AuthNavigation = () => {
   return (
-    <Stack.Navigator initialRouteName="welcome">
+    <Stack.Navigator initialRouteName="signup">
       <Stack.Screen
         name="onboarding"
         component={Onboarding}

@@ -1,13 +1,12 @@
 import {Text, View} from 'react-native';
 import React from 'react';
-import {Colors} from '../../theme/shared';
 import RNPickerSelect from 'react-native-picker-select';
 
 export interface UIPickerProps {
   label: string;
   placeholder: string;
   items: Array<any>;
-  error?: string;
+  error?: string | boolean;
   wrapperClassNames?: string;
   key?: string;
   onChange?: (value: any) => void;

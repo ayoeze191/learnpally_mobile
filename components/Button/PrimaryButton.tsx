@@ -16,7 +16,7 @@ export const PrimaryButton = ({
 }: PrimaryButtonProps) => {
   return (
     <Pressable
-      style={styles.container}
+      style={[styles.container, disabled && styles.disabled]}
       disabled={disabled || loading}
       {...props}>
       {loading ? (
@@ -40,5 +40,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: 48,
     flexDirection: 'row',
+  },
+  disabled: {
+    opacity: 0.7,
   },
 });

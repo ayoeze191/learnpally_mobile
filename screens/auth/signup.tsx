@@ -1,5 +1,4 @@
-import React from 'react';
-
+import React, {useRef, useState} from 'react';
 import {
   StyleSheet,
   Image,
@@ -13,10 +12,51 @@ import {UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
 import {OAuthButton} from '../../components/Button/OAuthButton';
 import {useNavigation} from '@react-navigation/native';
+import {useAxios} from '../../content/AxiosContext';
+import {CustomToasterHelper} from '../../components/CustomToastComponent';
 
 const Signup = () => {
   const navigate = useNavigation();
+  const {nonAuthAxios} = useAxios();
+
+  const email = useRef('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSignup = async () => {
+    setLoading(true);
+    try {
+      await nonAuthAxios?.post('/v1/auth/onboarding/check-email', {
+        email: email.current.toLowerCase(),
+      });
+      setLoading(false);
+      navigate.navigate('verify-email', {
+        email: email.current,
+      });
+    } catch (e: any) {
+      const message = e.response?.data?.data?.message;
+      if (message === 'Account already exists, finish onboarding') {
+        CustomToasterHelper.show({
+          title: 'Account created',
+          text: 'This email is already registered. Kindly complete onboarding.',
+        });
+        navigate.navigate('email-confirmed', {
+          email: email.current,
+        });
+        return;
+      }
+      CustomToasterHelper.show({
+        title: 'Email already exists',
+        text: 'This email is already registered. Please sign in instead.',
+      });
+      setLoading(false);
+    }
+  };
+
   const toLogin = () => {
+    // CustomToasterHelper.show({
+    //   title: 'Custom Toaster',
+    //   text: 'This is a custom toaster',
+    // });
     navigate.navigate('signin');
   };
 
@@ -36,15 +76,17 @@ const Signup = () => {
           Willkommen
         </Text>
         <View className="mt-[30] flex-col">
-          <UITextInput label="Email" placeholder="Enter your email" />
+          <UITextInput
+            onChangeText={text => (email.current = text)}
+            label="Email"
+            placeholder="Enter your email"
+          />
           <View className="mt-8">
             <PrimaryButton
+              loading={loading}
+              disabled={loading}
               title="Sign up with email"
-              onPress={() => {
-                navigate.navigate('verify-email', {
-                  email: 'adegoketemitope1909@gmail.com',
-                });
-              }}
+              onPress={handleSignup}
             />
           </View>
         </View>

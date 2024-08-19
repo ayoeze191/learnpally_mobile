@@ -1,6 +1,7 @@
 import {create} from 'zustand';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {persist, createJSONStorage} from 'zustand/middleware';
+import {AxiosInstance} from 'axios';
 
 interface CourseState {
   courses: any[];
@@ -10,11 +11,13 @@ interface CourseState {
   enrollmentCourses: any[];
   setCourses: (courses: any[]) => void;
   setEnrolledCourses: (course: any[]) => void;
+  getCourses: (authAxios: AxiosInstance) => void;
+  getEnrollmentInfo: (authAxios: AxiosInstance) => void;
 }
 
 const useCourseStore = create(
   persist<CourseState>(
-    set => ({
+    (set, get) => ({
       courses: [],
       popularCourses: [],
       suggestedCourses: [],
@@ -36,6 +39,28 @@ const useCourseStore = create(
         set({
           enrollmentCourses: course,
         });
+      },
+      getCourses: async authAxios => {
+        try {
+          const response = await authAxios.get('/v1/course');
+          if (response) {
+            console.log('courses', response.data.data);
+            get().setCourses(response.data.data);
+          }
+        } catch (error) {
+          console.log('Error getting courses', error);
+        }
+      },
+      getEnrollmentInfo: async authAxios => {
+        try {
+          const response = await authAxios.get('/v1/enrollment');
+          if (response) {
+            console.log('enrollment info', response.data.data);
+            get().setEnrolledCourses(response.data.data);
+          }
+        } catch (error) {
+          console.log('Error getting enrollment info', error);
+        }
       },
     }),
     {

@@ -1,13 +1,13 @@
 import React from 'react';
 
 import {StyleSheet, SafeAreaView, Text, ScrollView, View} from 'react-native';
-import {UIPasswordInput, UIPicker, UITextInput} from '../../components/Input';
+import {UIPicker, UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
-import {OAuthButton} from '../../components/Button/OAuthButton';
 import {useNavigation} from '@react-navigation/native';
-import {ChevronLeftIcon} from 'react-native-heroicons/outline';
 import COUNTRIES from '../../assets/data/counties.json';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {useFormik} from 'formik';
+import * as yup from 'yup';
 
 const COUNTRIES_LIST = COUNTRIES.map(country => {
   return {
@@ -21,14 +21,50 @@ const GENDER_LIST = [
   {value: 'Female', label: 'Female'},
 ];
 
-const CreateAccount = () => {
+interface FromData {
+  email: string;
+  firstName: string;
+  lastName: string;
+  nameOnCertificate: string;
+  gender: string;
+  phoneNumber: string;
+  countryOfResidence: string;
+}
+
+const CreateAccount = ({route}) => {
+  const email = route.params.email;
+
   const navigate = useNavigation();
-  const signup = () => {
-    navigate.navigate('signup');
-  };
-  const toForgetPassword = () => {
-    navigate.navigate('forgot-password');
-  };
+  const form = useFormik<FromData>({
+    initialValues: {
+      email: email,
+      firstName: '',
+      lastName: '',
+      nameOnCertificate: '',
+      gender: '',
+      phoneNumber: '',
+      countryOfResidence: 'Nigeria',
+    },
+    validationSchema: yup.object().shape({
+      email: yup.string(),
+      firstName: yup.string().required('First Name is required'),
+      lastName: yup.string().required('Last Name is required'),
+      nameOnCertificate: yup
+        .string()
+        .required('Name on certificate is required'),
+      gender: yup.string().required('Name on certificate is required'),
+      phoneNumber: yup
+        .string()
+        .required('Phone number is required')
+        .min(10)
+        .max(15)
+        .matches(/^[0-9]+$/, 'Phone number must be a number'),
+      countryOfResidence: yup.string().required('Country is required'),
+    }),
+    onSubmit(values, formikHelpers) {
+      navigate.navigate('set-password', values);
+    },
+  });
 
   return (
     <SafeAreaView style={styles.container}>
@@ -38,27 +74,45 @@ const CreateAccount = () => {
         contentContainerStyle={{
           flex: 1,
         }}>
-        <Text className="font-dmsans" style={styles.titleGreetings}>
-          Create Account
-        </Text>
-        <Text className="font-dmsans text-[#707070] text-base mt-2">
-          Let's get your profile set up. Please fill in the forms with your
-          details to complete your registration.
-        </Text>
         <KeyboardAwareScrollView
           keyboardShouldPersistTaps="handled"
-          className="mt-[30] flex-col">
-          <UITextInput label="First Name" placeholder="Enter your first name" />
+          showsVerticalScrollIndicator={false}
+          className="flex-col">
+          <Text className="font-dmsans" style={styles.titleGreetings}>
+            Create Account
+          </Text>
+          <Text className="font-dmsans text-[#707070] text-base mt-2">
+            Let's get your profile set up. Please fill in the forms with your
+            details to complete your registration.
+          </Text>
+          <View className="mt-[30]" />
+          <UITextInput
+            value={form.values.firstName}
+            label="First Name"
+            placeholder="Enter your first name"
+            onChangeText={text => form.setFieldValue('firstName', text)}
+            error={form.touched.firstName && form.errors.firstName}
+          />
           <View className="mt-4">
             <UITextInput
               label="Last Name"
               placeholder="Enter your last email"
+              value={form.values.lastName}
+              onChangeText={text => form.setFieldValue('lastName', text)}
+              error={form.touched.lastName && form.errors.lastName}
             />
           </View>
           <View className="mt-4">
             <UITextInput
               label="Name as you want it on certificate"
               placeholder="Name as you want it on certificate"
+              value={form.values.nameOnCertificate}
+              onChangeText={text =>
+                form.setFieldValue('nameOnCertificate', text)
+              }
+              error={
+                form.touched.nameOnCertificate && form.errors.nameOnCertificate
+              }
             />
           </View>
           <View>
@@ -67,6 +121,9 @@ const CreateAccount = () => {
               items={GENDER_LIST}
               placeholder={'Gender at Birth'}
               label="Gender at Birth"
+              value={form.values.gender}
+              onChange={value => form.setFieldValue('gender', value)}
+              error={form.touched.gender && form.errors.gender}
             />
           </View>
 
@@ -76,6 +133,14 @@ const CreateAccount = () => {
               items={COUNTRIES_LIST}
               placeholder={'Select your country'}
               label="Country"
+              onChange={value =>
+                form.setFieldValue('countryOfResidence', value)
+              }
+              value={form.values.countryOfResidence}
+              error={
+                form.touched.countryOfResidence &&
+                form.errors.countryOfResidence
+              }
             />
           </View>
 
@@ -84,16 +149,14 @@ const CreateAccount = () => {
               label="Phone number"
               placeholder="(234) 123 456 7890"
               keyboardType="phone-pad"
+              value={form.values.phoneNumber}
+              onChangeText={text => form.setFieldValue('phoneNumber', text)}
+              error={form.touched.phoneNumber && form.errors.phoneNumber}
             />
           </View>
 
-          <View className="mt-8">
-            <PrimaryButton
-              title="Continue"
-              onPress={() => {
-                navigate.navigate('set-password');
-              }}
-            />
+          <View className="mt-8 mb-10">
+            <PrimaryButton title="Continue" onPress={form.handleSubmit} />
           </View>
         </KeyboardAwareScrollView>
       </ScrollView>
