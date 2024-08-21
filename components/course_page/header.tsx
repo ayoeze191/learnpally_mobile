@@ -1,16 +1,7 @@
 import React, {useEffect} from 'react';
-import {
-  Image,
-  Pressable,
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import {greetings} from '../../utils/greeting';
+import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {useAuth} from '../../content/AuthContext';
-import {CircleStackIcon, CogIcon} from 'react-native-heroicons/outline';
 import {useAxios} from '../../content/AxiosContext';
 import Swiper from 'react-native-swiper';
 import CircularProgress from 'react-native-circular-progress-indicator';
@@ -18,6 +9,8 @@ import {PrimaryButton} from '../Button';
 import useGlobalLoader from '../../state/globalLoader';
 import useMixpanel from '../../hooks/useMixpanel';
 import Icon from '../../assets/svgs';
+import {LearnpallyGradientText} from '../../assets/svgs/learnpally_gradient_text';
+import {Megaphone} from '../../assets/svgs/megaphone_img';
 
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
@@ -59,50 +52,87 @@ export const CoursePageHeader = ({
   }, []);
 
   return (
-    <SafeAreaView className="bg-primary/10">
-      <View className="px-5 py-4 mt-10">
-        <View className="flex flex-row items-center justify-between mb-5">
-          <View>
-            <Text className="font-dmsans font-medium text-gray-700">
-              Hi, {greetings(authState.user?.firstName || 'User')}
-            </Text>
+    <View className="">
+      <View className="py-2 px-4">
+        <View className="flex-row items-center justify-between">
+          <View className="flex-1">
+            <View>
+              <Image
+                source={require('../../assets/images/learnpally.png')}
+                resizeMode="contain"
+                className="w-8 h-8"
+              />
+            </View>
+
+            <View className="mt-4">
+              <LearnpallyGradientText />
+            </View>
+
+            <View className="mt-2 flex-1">
+              <Text className="font-dmsans font-normal text-[#4E4E4E] text-2xl">
+                Welcome, {authState.user?.firstName}
+              </Text>
+              <Text className="font-dmsans font-normal text-[#989898] text-base mt-2">
+                What would you like to learn today? Choose from our wide range
+                of courses.
+              </Text>
+            </View>
           </View>
 
-          <Pressable
-            className="p-2"
-            onPress={() => {
-              navigation.navigate('Profile');
-            }}>
-            {authState.user?.profileImage ? (
-              <View className="border border-primary rounded-full">
-                <Image
-                  source={{uri: authState.user?.profileImage}}
-                  resizeMode="cover"
-                  className="w-8 h-8 rounded-full "
-                />
+          <View className="flex-shrink-0">
+            <Pressable
+              className="p-2"
+              onPress={() => {
+                navigation.navigate('Profile');
+              }}>
+              <View className="relative flex items-center justify-center">
+                <Icon.ProfilePictureCircle />
+                {authState.user?.profileImage ? (
+                  <View className="absolute">
+                    <Image
+                      source={{uri: authState.user?.profileImage}}
+                      resizeMode="cover"
+                      className="w-[50] h-[50] p-[5] rounded-full "
+                    />
+                  </View>
+                ) : (
+                  // TODO: Change the text to the user's initials and style it
+                  <View>
+                    {authState.user?.firstName && (
+                      <Text className="text-white text-xs font-bold">
+                        {authState.user?.firstName.charAt(0)}
+                      </Text>
+                    )}
+                  </View>
+                )}
               </View>
-            ) : (
-              <CogIcon
-                size={24}
-                color="#000"
-                onPress={() => {
-                  navigation.navigate('Profile');
-                }}
-              />
-            )}
-          </Pressable>
+            </Pressable>
+          </View>
         </View>
-        <Text className="font-bold font-dmsans text-2xl text-black">
-          What are you learning today?
-        </Text>
-        <Text className="font-dmsans font-normal text-gray-500 text-sm">
-          What would you like to learn today? Choose from our wide range of
-          courses.
-        </Text>
       </View>
+      <View className="bg-[#FFF] h-[2] w-full" />
+      <View className="px-4 py-4">
+        <View className="bg-[#ECE4EF] pt-5 pl-5 pb-5 pr-[100] border-4 border-white rounded-lg relative">
+          <Text className="text-[#4E4E4E] font-bold text-sm font-dmsans">
+            Start learning for N2700/Month
+          </Text>
+          <Text className="text-[#4E4E4E] font-normal leading-[21] text-sm font-dmsans">
+            Take advantage of our 70% discount. Take your first steps in a
+            career path of choice for as low as N2700/Month. Offer valid for the
+            first 100,000 Africans.
+          </Text>
+          <Pressable className="absolute right-4 top-4">
+            <Icon.CloseX24 fill="#e05744" />
+          </Pressable>
+          <View className="absolute z-[1] right-[8] bottom-[-15]">
+            <Megaphone />
+          </View>
+        </View>
+      </View>
+      <View className="bg-[#FFF] h-[2] w-full" />
       {enrollmentCourse.length > 0 && (
-        <View className="px-5">
-          <Text className="text-[#2F2037] font-bold mb-2 text-base font-dmsans">
+        <View className="mt-4">
+          <Text className="text-[#2F2037] font-normal mb-2 text-lg font-dmsans px-4">
             Ongoing Lessons
           </Text>
           <CourseList
@@ -113,7 +143,8 @@ export const CoursePageHeader = ({
           />
         </View>
       )}
-    </SafeAreaView>
+      {/* <View className="mb-4" /> */}
+    </View>
   );
 };
 
@@ -136,13 +167,13 @@ const CourseList = ({
       bounces={false}
       style={styles.wrapper}
       autoplay={false}
-      dot={<View className="bg-[#FEFEFE] w-1 h-1 rounded-full mx-[2px]" />}
+      dot={<View className="bg-[#D0D1DA] w-1 h-1 rounded-full mx-[2px]" />}
       activeDot={<View className="bg-[#664577] w-4 h-1 rounded-full" />}>
       {enrolledCourse.map(enrolled => {
         return (
           <Pressable
             key={enrolled._id}
-            className="bg-white rounded-lg p-4 mr-1"
+            className="bg-white rounded-lg p-4 mx-4 shadow-md"
             onPress={() => {
               mixpanel.track('Course Preview', {
                 course: enrolled.course.title,
@@ -162,7 +193,7 @@ const CourseList = ({
                 {enrolled.course.feedback}
               </Text>
               <View className="bg-[#E7E6E7] p-2 rounded-lg flex flex-row items-center">
-                <Icon.Coin fill="#000" />
+                <Icon.Coin fill="#4E4E4E" />
                 <Text className="text-[#4E4E4E] text-xs  pl-1 font-dmsans">
                   {enrolled.points} points
                 </Text>
@@ -203,14 +234,20 @@ const CourseList = ({
                 </Text>
               </View>
             </View>
-            <View className="w-full">
+            <View className="w-full mt-2">
               <PrimaryButton
-                wrapperClassNames={'mt-2'}
-                title="Continue Learning"
+                title={
+                  enrolled.course.percentage === 0
+                    ? 'Start Learning'
+                    : enrolled.course.percentage === 100
+                    ? 'Request Certificate'
+                    : 'Continue Learning'
+                }
                 onPress={() => {
                   mixpanel.track('Continue Learning', {
                     course: enrolled.course.title,
                   });
+                  //TODO: If Request Certificate is clicked, navigate to the certificate page
                   goToLearning(enrolled.course._id);
                 }}
               />
@@ -224,7 +261,9 @@ const CourseList = ({
 
 const styles = StyleSheet.create({
   wrapper: {
-    height: 250,
+    height: 232,
+    // paddingLeft: 16,
+    // marginRight: 16,
   },
   progressValue: {
     fontSize: 14,

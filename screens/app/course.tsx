@@ -17,7 +17,6 @@ import Toast from 'react-native-simple-toast';
 import {ScrollView} from 'react-native-gesture-handler';
 import {useAxios} from '../../content/AxiosContext';
 import useCourseStore from '../../state/courseStore';
-import truncate from '../../utils/truncate';
 import {PrimaryButton} from '../../components/Button';
 import useGlobalLoader from '../../state/globalLoader';
 import {useFocusEffect} from '@react-navigation/native';
@@ -25,6 +24,8 @@ import {CoursePageHeader} from '../../components/course_page/header';
 import PopularCourse from '../../components/course_page/course_view/popular_course';
 import AppUpdate from '../../components/AppUpdate';
 import {Linking} from 'react-native';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import OtherCourse from '../../components/course_page/course_view/other_course';
 
 const {width} = Dimensions.get('window');
 
@@ -54,6 +55,7 @@ const CoursesScreen = ({navigation}) => {
   const [selectedCourse, setSelectedCourse] = useState('');
   const [enrollingInCourse, setEnrollingInCourse] = useState(false);
   const globalLoader = useGlobalLoader();
+  const {top, bottom} = useSafeAreaInsets();
 
   function openCourse(course) {
     setSelectedCourse(course);
@@ -154,6 +156,7 @@ const CoursesScreen = ({navigation}) => {
         try {
           const courses = await getCourse(authAxios);
           courseStore.setCourses(courses.data);
+          // console.log(courses.data);
         } catch (error) {
           Toast.show('An error occurred while fetching courses', Toast.LONG);
           // fetchCourses();
@@ -179,17 +182,24 @@ const CoursesScreen = ({navigation}) => {
   return (
     <>
       <AppUpdate />
-      <View className="flex-1">
-        <ScrollView bounces={false}>
+      <View
+        className="flex-1 bg-[#FAFAFA]"
+        style={{
+          marginTop: top,
+        }}>
+        <ScrollView
+          bounces={false}
+          contentContainerStyle={{
+            paddingBottom: bottom + 20,
+          }}>
           <CoursePageHeader
             goToLearning={startLearning}
             openCoursePreview={openCourse}
             setSelectedCourse={setSelectedCourse}
           />
-
-          <View className="py-4 bg-white">
-            <Text className="font-dmsans font-bold text-black text-xl px-5">
-              Popular Courses
+          <View className="">
+            <Text className="text-[#2F2037] font-normal text-lg font-dmsans px-4">
+              Popular Classes
             </Text>
             <FlatList
               horizontal
@@ -197,9 +207,9 @@ const CoursesScreen = ({navigation}) => {
               keyExtractor={item => item._id}
               data={courseStore.popularCourses}
               contentContainerStyle={{
-                paddingHorizontal: 10,
+                paddingHorizontal: 16,
                 paddingVertical: 10,
-                paddingLeft: 15,
+                marginTop: 2,
               }}
               showsHorizontalScrollIndicator={false}
               renderItem={({item}) => (
@@ -211,85 +221,75 @@ const CoursesScreen = ({navigation}) => {
               )}
             />
           </View>
-          <View className="py-4 bg-gray-50">
-            <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
-              Suggested Courses
+          <View className="mt-8">
+            <Text className="text-[#4E4E4E] font-medium text-[20px] font-dmsans px-4">
+              Suggested courses
             </Text>
             <View>
               <FlatList
-                horizontal
                 className="mt-2"
                 keyExtractor={item => item._id}
                 data={courseStore.suggestedCourses}
                 contentContainerStyle={{
-                  paddingHorizontal: 10,
-                  paddingVertical: 15,
-                  paddingLeft: 15,
+                  paddingHorizontal: 16,
+                  marginTop: 12,
                 }}
                 showsHorizontalScrollIndicator={false}
                 renderItem={({item}) => (
                   <Pressable
                     onPress={() => openCourse(item)}
-                    className="rounded-md shadow bg-white mr-3 w-full p-2 flex-row"
-                    style={{
-                      width: width - (width / 100) * 20,
-                    }}>
+                    className="rounded-lg border border-[#E1E2E9] p-2 bg-white flex-row flex-1 mb-4">
                     <Image
                       source={{uri: item.image}}
                       resizeMode="cover"
-                      className="w-20 h-20 rounded-md"
+                      className="w-[96] h-[100] rounded-md mr-4"
                     />
-                    <View className="mx-2 flex-1">
-                      <Text className="font-bold font-dmsans text-lg text-black">
+                    <View className="flex-1">
+                      <Text className="font-medium font-dmsans text-lg text-[#343839]">
                         {item.title}
                       </Text>
-                      <Text
-                        className="mt-1 font-normal font-dmsans text-xs text-gray-600"
-                        ellipsizeMode="clip">
-                        {truncate(item.description, 80)}
-                      </Text>
+                      <View className="flex-row mt-2">
+                        <Image
+                          source={{uri: item.organization?.logo}}
+                          style={{width: 16, height: 16, marginRight: 4}}
+                          resizeMode="contain"
+                        />
+                        <Text className="font-dmsans text-[#989898] text-xs font-normal">
+                          {item.organization?.name}
+                        </Text>
+                      </View>
+                      <View className="mt-[14]">
+                        <Text className="font-dmsans text-[#4E4E4E] text-xs font-normal p-[4] text-right">
+                          +{item.lifetimeSubscribers}
+                        </Text>
+                      </View>
                     </View>
                   </Pressable>
                 )}
               />
             </View>
           </View>
-          <View className=" py-4 bg-gray-50">
-            <Text className="font-dmsans font-bold text-black text-xl mt-5 px-5">
-              Other Courses
+          <View className="mt-8">
+            <Text className="text-[#4E4E4E] font-medium text-[20px] font-dmsans px-4">
+              Others courses
             </Text>
-            <View className="mb-10">
+            <View className="">
               <FlatList
-                className="mt-2"
+                horizontal
                 keyExtractor={item => item._id}
                 data={courseStore.otherCourses}
                 contentContainerStyle={{
-                  paddingHorizontal: 10,
-                  paddingVertical: 15,
-                  paddingLeft: 15,
+                  paddingHorizontal: 16,
+                  marginTop: 12,
                 }}
                 showsHorizontalScrollIndicator={false}
                 showsVerticalScrollIndicator={false}
                 renderItem={({item}) => (
-                  <Pressable
-                    onPress={() => openCourse(item)}
-                    className="rounded-md shadow bg-white mr-3 w-full p-2 flex-row mb-3">
-                    <Image
-                      source={{uri: item.image}}
-                      resizeMode="cover"
-                      className="w-20 h-20 rounded-md"
-                    />
-                    <View className="mx-2 flex-1">
-                      <Text className="font-bold font-dmsans text-lg text-black">
-                        {item.title}
-                      </Text>
-                      <Text
-                        className="mt-1 font-normal font-dmsans text-xs text-gray-600"
-                        ellipsizeMode="clip">
-                        {truncate(item.description, 80)}
-                      </Text>
-                    </View>
-                  </Pressable>
+                  <OtherCourse
+                    course={item}
+                    key={item._id}
+                    openCourse={openCourse}
+                  />
                 )}
               />
             </View>
@@ -337,7 +337,7 @@ const CoursesScreen = ({navigation}) => {
                   </Text>
                 </View>
               </BottomSheetScrollView>
-              <View className="px-5 pb-7" style={styles.shadow}>
+              <View className="px-5 pb-7">
                 {isEnrolledInCourse() ? (
                   <View>
                     <View className="bg-green-50 p-4 my-2">
@@ -371,14 +371,3 @@ const CoursesScreen = ({navigation}) => {
 };
 
 export default CoursesScreen;
-
-const styles = StyleSheet.create({
-  shadow: {
-    elevation: 10,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 3},
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    backgroundColor: 'white',
-  },
-});
