@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 
 import {FlatList, Text, Animated, StyleSheet, View} from 'react-native';
 import {OnboardingItem} from '../../components/onboarding/onboardingItem';
@@ -85,8 +85,21 @@ const Onboarding = () => {
   };
 
   const toWelcome = () => {
+    // TODO: save last time user saw onboarding
+    STORAGE.NON_SECURE.storeString('@seenOnboarding', 'true');
     navigate.navigate('signup');
   };
+
+  useEffect(() => {
+    (async () => {
+      const seenOnboarding = await STORAGE.NON_SECURE.getString(
+        '@seenOnboarding',
+      );
+      if (seenOnboarding) {
+        navigate.navigate('signup');
+      }
+    })();
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -108,7 +121,7 @@ const Onboarding = () => {
           onViewableItemsChanged={viewableItemsChanged}
           viewabilityConfig={viewConfig}
         />
-        <View className="absolute bottom-10">
+        <View className="absolute bottom-8">
           <Paginator items={data} scrollX={scrollX} />
           <OnboardingAction
             item={data}

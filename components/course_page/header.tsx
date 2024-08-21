@@ -21,6 +21,17 @@ const getEnrollmentCourse = async ({authAxios}) => {
   }
 };
 
+const getMessage = async ({authAxios}) => {
+  try {
+    const req = await authAxios.post('/v1/config', {
+      key: ['homepage_banner_title', 'homepage_banner_description'],
+    });
+    return req.data.data;
+  } catch (error) {
+    throw new Error(error);
+  }
+};
+
 export const CoursePageHeader = ({
   goToLearning,
   setSelectedCourse,
@@ -30,8 +41,10 @@ export const CoursePageHeader = ({
   const {authState} = useAuth();
   const {authAxios} = useAxios();
   const [enrollmentCourse, setEnrollmentCourse] = React.useState([]);
+  const [config, setConfig] = React.useState({});
   const [loading, setLoading] = React.useState(true);
   const globalLoader = useGlobalLoader();
+  const [isBannerOpen, setIsBannerOpen] = React.useState(false);
 
   useEffect(() => {
     (async () => {
@@ -41,6 +54,13 @@ export const CoursePageHeader = ({
         const enrollmentC = await getEnrollmentCourse({
           authAxios: authAxios,
         });
+        const configReq = await getMessage({
+          authAxios: authAxios,
+        });
+        setConfig(configReq);
+        if (configReq?.homepage_banner_title && enrollmentC.length === 0) {
+          setIsBannerOpen(true);
+        }
         setEnrollmentCourse(enrollmentC);
         setLoading(false);
         globalLoader.set(false);
@@ -110,25 +130,31 @@ export const CoursePageHeader = ({
           </View>
         </View>
       </View>
-      <View className="bg-[#FFF] h-[2] w-full" />
-      <View className="px-4 py-4">
-        <View className="bg-[#ECE4EF] pt-5 pl-5 pb-5 pr-[100] border-4 border-white rounded-lg relative">
-          <Text className="text-[#4E4E4E] font-bold text-sm font-dmsans">
-            Start learning for N2700/Month
-          </Text>
-          <Text className="text-[#4E4E4E] font-normal leading-[21] text-sm font-dmsans">
-            Take advantage of our 70% discount. Take your first steps in a
-            career path of choice for as low as N2700/Month. Offer valid for the
-            first 100,000 Africans.
-          </Text>
-          <Pressable className="absolute right-4 top-4">
-            <Icon.CloseX24 fill="#e05744" />
-          </Pressable>
-          <View className="absolute z-[1] right-[8] bottom-[-15]">
-            <Megaphone />
+      {config?.homepage_banner_title && isBannerOpen && (
+        <>
+          <View className="bg-[#FFF] h-[2] w-full" />
+          <View className="px-4 py-4">
+            <View className="bg-[#ECE4EF] pt-5 pl-5 pb-5 pr-[100] border-4 border-white rounded-lg relative">
+              <Text className="text-[#4E4E4E] font-bold text-sm font-dmsans">
+                {config?.homepage_banner_title}
+              </Text>
+              <Text className="text-[#4E4E4E] font-normal leading-[21] text-sm font-dmsans">
+                {config?.homepage_banner_description}
+              </Text>
+              <Pressable
+                className="absolute right-4 top-4"
+                onPress={() => {
+                  setIsBannerOpen(false);
+                }}>
+                <Icon.CloseX24 fill="#e05744" />
+              </Pressable>
+              <View className="absolute z-[1] right-[8] bottom-[-15]">
+                <Megaphone />
+              </View>
+            </View>
           </View>
-        </View>
-      </View>
+        </>
+      )}
       <View className="bg-[#FFF] h-[2] w-full" />
       {enrollmentCourse.length > 0 && (
         <View className="mt-4">
@@ -247,8 +273,8 @@ const CourseList = ({
                   mixpanel.track('Continue Learning', {
                     course: enrolled.course.title,
                   });
-                  //TODO: If Request Certificate is clicked, navigate to the certificate page
-                  goToLearning(enrolled.course._id);
+                  const isCompleted = enrolled.course.percentage === 100;
+                  goToLearning(enrolled.course._id, isCompleted);
                 }}
               />
             </View>

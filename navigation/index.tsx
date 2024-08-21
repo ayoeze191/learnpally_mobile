@@ -8,11 +8,16 @@ import AuthLoading from './loading';
 export default function NavigationIndex() {
   const {isAuthenticated, isAuthenticating} = useAuth();
 
+  console.log({isAuthenticated, isAuthenticating, NavigationIndex: true});
+
   return (
     <NavigationContainer>
-      {isAuthenticating ? (
-        <AuthLoading isAuthenticated={isAuthenticated} />
-      ) : null}
+      {/* {isAuthenticating && ( */}
+      <AuthLoading
+        isAuthenticated={isAuthenticated}
+        isAuthenticating={isAuthenticating}
+      />
+      {/* )} */}
       {isAuthenticated ? <AppNavigation /> : <AuthNavigation />}
     </NavigationContainer>
   );

@@ -75,11 +75,6 @@ const Signin = () => {
         console.log('loginData', loginData);
         auth.login(token, user);
         setLoading(false);
-
-        CustomToasterHelper.show({
-          title: 'Signin Successful',
-          text: 'You have successfully signed in',
-        });
       } catch (err: any) {
         CustomToasterHelper.show({
           title: 'Signin Failed',

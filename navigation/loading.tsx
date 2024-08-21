@@ -1,5 +1,5 @@
 import {useNavigation} from '@react-navigation/native';
-import React, {useEffect} from 'react';
+import React, {useCallback, useEffect} from 'react';
 
 import {StyleSheet, View, useWindowDimensions} from 'react-native';
 import Animated, {
@@ -13,15 +13,24 @@ import Animated, {
 } from 'react-native-reanimated';
 import STORAGE from '../storage';
 
-const AuthLoading = ({isAuthenticated}) => {
+const AuthLoading = ({isAuthenticated, isAuthenticating}) => {
+  console.log({
+    isAuthenticated,
+    isAuthenticating,
+  });
+
   const {width} = useWindowDimensions();
 
   const navigate = useNavigation();
 
-  const onComplete = async () => {
+  const onComplete = useCallback(async () => {
+    console.log('isAuthenticating', isAuthenticating, 'onComplete');
+
+    if (isAuthenticating) return;
     const seenOnboarding = await STORAGE.NON_SECURE.getString(
       '@seenOnboarding',
     );
+    console.log({seenOnboarding});
     // STORAGE.NON_SECURE.storeString('@seenOnboarding', '');
     setTimeout(() => {
       if (isAuthenticated) {
@@ -33,8 +42,14 @@ const AuthLoading = ({isAuthenticated}) => {
           navigate.navigate('onboarding');
         }
       }
-    }, 3000);
-  };
+    }, 5000);
+  }, [isAuthenticated, isAuthenticating, navigate]);
+
+  useEffect(() => {
+    if (!isAuthenticating) {
+      onComplete();
+    }
+  }, [isAuthenticating, onComplete]);
 
   const translateX1 = useSharedValue(width); // Image 1 starts off-screen left
   const translateX2 = useSharedValue(-width); // Image 2 starts off-screen right
@@ -100,6 +115,10 @@ const AuthLoading = ({isAuthenticated}) => {
       opacity: textOpacity.value,
     };
   });
+
+  if (!isAuthenticating) {
+    return null;
+  }
 
   return (
     <View className="absolute z-10 top-0 left-0 right-0 bottom-0 bg-white">

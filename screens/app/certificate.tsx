@@ -40,10 +40,9 @@ const Certificate = ({navigation, route}) => {
         Awesome! You have completed the course. You can now request for your
         certificate. Your certificate will be sent to your email.
       </Text>
-      <View>
+      <View className="mt-4">
         <PrimaryButton
           title="Request Certificate"
-          wrapperClassNames="mt-4"
           loading={loading}
           onPress={() => {
             requestCertificate();

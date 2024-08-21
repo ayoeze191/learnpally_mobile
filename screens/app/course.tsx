@@ -62,13 +62,21 @@ const CoursesScreen = ({navigation}) => {
   const globalLoader = useGlobalLoader();
   const {top, bottom} = useSafeAreaInsets();
   const [openedLesson, setOpenedLesson] = useState('');
+  const [autoplayVideo, setAutoplayVideo] = useState(false);
+  const playerRef = React.useRef(null);
+  const [hideThumbnail, setHideThumbnail] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
-  const openCourse = async course => {
+  const openCourse = async (course, playVideo) => {
     const inputCourseId = course._id;
     const courses = courseStore.courses;
     const inputCourseInCourses = courses.find(
       course => course._id === inputCourseId,
     );
+
+    if (playVideo) {
+      setAutoplayVideo(true);
+    }
 
     if (inputCourseInCourses) {
       setSelectedCourse(inputCourseInCourses);
@@ -89,7 +97,11 @@ const CoursesScreen = ({navigation}) => {
 
   function closeCourse() {
     bottomSheetRef.current?.close();
-    setSelectedCourse('');
+    setSelectedCourse({});
+    setAutoplayVideo(false);
+    setHideThumbnail(false);
+    setIsPlaying(false);
+    playerRef.current?.pause();
   }
 
   const renderBackdrop = useCallback(
@@ -129,12 +141,31 @@ const CoursesScreen = ({navigation}) => {
     return d;
   }, [selectedCourse, enrolledCourses]);
 
-  const startLearning = (courseId = '') => {
-    console.log('courseId', courseId);
-    const enrolledCourse = isEnrolledInCourse;
-    navigation.navigate('Learn', {
-      enrolledCourse,
-    });
+  const getEnrolledCourse = useCallback(
+    courseId => {
+      const d = enrolledCourses.find(
+        enrollment => enrollment?.course === courseId,
+      );
+      return d;
+    },
+    [enrolledCourses],
+  );
+
+  const startLearning = (courseId = '', complete = false) => {
+    let enrolledCourse = isEnrolledInCourse;
+    if (courseId) {
+      enrolledCourse = getEnrolledCourse(courseId);
+    }
+
+    if (courseId && complete) {
+      navigation.navigate('Certificate', {
+        enrolledCourseId: enrolledCourse?._id,
+      });
+    } else {
+      navigation.navigate('Learn', {
+        enrolledCourse,
+      });
+    }
   };
 
   const enrollCourse = async () => {
@@ -331,10 +362,11 @@ const CoursesScreen = ({navigation}) => {
           ref={bottomSheetRef}
           index={-1}
           snapPoints={['75%', '95%']}
-          enablePanDownToClose={true}
+          enablePanDownToClose={false}
           style={{
             backgroundColor: '#FAFAFA',
           }}
+          // onClose={() => closeCourse()}
           backdropComponent={renderBackdrop}>
           {selectedCourse && (
             <View style={{flex: 1, backgroundColor: '#FAFAFA'}}>
@@ -385,28 +417,58 @@ const CoursesScreen = ({navigation}) => {
                 <View className="mt-4 px-4">
                   <View style={styles.videoContainer}>
                     <View style={[styles.control]}>
-                      <Image
-                        source={{
-                          uri: selectedCourse?.image,
+                      {!hideThumbnail && selectedCourse?.image && (
+                        <Image
+                          source={{
+                            uri: selectedCourse?.image,
+                          }}
+                          resizeMode="cover"
+                          style={styles.video}
+                          className="absolute"
+                        />
+                      )}
+
+                      <Pressable
+                        style={{
+                          opacity: isPlaying ? 0 : 1,
                         }}
-                        resizeMode="cover"
-                        style={styles.video}
-                        className="absolute"
-                      />
-                      <Icon.PlayCircle fill="#744F87" />
+                        onPress={() => {
+                          playerRef.current?.setVolume(1);
+                          setHideThumbnail(true);
+                          if (isPlaying) {
+                            setIsPlaying(false);
+                            playerRef.current?.pause();
+                          } else {
+                            setIsPlaying(true);
+                            playerRef.current?.resume();
+                          }
+                        }}>
+                        <Icon.PlayCircle fill="#744F87" />
+                      </Pressable>
                     </View>
-                    <Video
-                      source={{
-                        uri: selectedCourse?.previewClass,
-                      }}
-                      paused={true}
-                      style={styles.video}
-                      controls={false}
-                      resizeMode="cover"
-                      muted={true}
-                      repeat={true}
-                      onReadyForDisplay={() => console.log('ready')}
-                    />
+                    {selectedCourse?.previewClass && (
+                      <Video
+                        source={{
+                          uri: selectedCourse?.previewClass,
+                        }}
+                        ref={playerRef}
+                        paused={true}
+                        style={styles.video}
+                        controls={false}
+                        resizeMode="cover"
+                        // muted={true}
+                        onReadyForDisplay={() => {
+                          setHideThumbnail(true);
+                          if (autoplayVideo) {
+                            playerRef.current?.setVolume(0);
+                            playerRef.current?.seek(0);
+                            playerRef.current?.resume();
+                            setIsPlaying(true);
+                          }
+                          console.log('ready');
+                        }}
+                      />
+                    )}
                   </View>
                 </View>
                 <View className="px-4 mt-6">
@@ -591,12 +653,19 @@ const CoursesScreen = ({navigation}) => {
                     <>
                       <PrimaryButton
                         title="Continue Learning"
-                        onPress={() => {}}
+                        onPress={() => {
+                          startLearning();
+                        }}
                       />
                     </>
                   ) : (
                     <>
-                      <PrimaryButton title="Enrol Now" onPress={() => {}} />
+                      <PrimaryButton
+                        title="Enrol Now"
+                        onPress={() => {
+                          enrollCourse();
+                        }}
+                      />
                     </>
                   )}
                 </View>

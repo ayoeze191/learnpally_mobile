@@ -164,10 +164,6 @@ const Signup = () => {
         });
 
         auth.login(token, user);
-        CustomToasterHelper.show({
-          title: 'Signin Successful',
-          text: 'You have successfully signed in',
-        });
       }
     });
 
