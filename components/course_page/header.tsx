@@ -23,9 +23,9 @@ const getEnrollmentCourse = async ({authAxios}) => {
 
 const getMessage = async ({authAxios}) => {
   try {
-    const req = await authAxios.post('/v1/config', {
-      key: ['homepage_banner_title', 'homepage_banner_description'],
-    });
+    const req = await authAxios.post(
+      '/v1/config?key=homepage_banner_title&key=homepage_banner_description',
+    );
     return req.data.data;
   } catch (error) {
     throw new Error(error);
