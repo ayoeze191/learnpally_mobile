@@ -13,6 +13,7 @@ import {Toast} from 'react-native-toast-notifications';
 import {useAuth} from '../../../content/AuthContext';
 
 import LinearGradient from 'react-native-linear-gradient';
+import calculateWeeksToCompleteCourse from '../../../utils/calculateWeeksToCompleteCourse';
 
 const width = Dimensions.get('window').width;
 
@@ -125,14 +126,6 @@ const PopularCourse = ({course, openCourse}) => {
 };
 
 export default PopularCourse;
-
-function calculateWeeksToCompleteCourse(totalCourseHours: number) {
-  const dailyPracticeTimeInHours = 18 / 60;
-  const totalPracticeDays = Number(totalCourseHours) / dailyPracticeTimeInHours;
-  const totalWeeks = totalPracticeDays / 7;
-
-  return Math.ceil(totalWeeks);
-}
 
 const style = StyleSheet.create({
   container: {

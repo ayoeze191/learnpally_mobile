@@ -7,7 +7,6 @@ import {
   ActivityIndicator,
   Dimensions,
   Pressable,
-  SafeAreaView,
   StatusBar,
   Text,
   TouchableOpacity,
