@@ -4,6 +4,7 @@ import {ChevronLeftIcon} from 'react-native-heroicons/outline';
 import {PrimaryButton} from '../../components/Button';
 import {useAxios} from '../../content/AxiosContext';
 import Toast from 'react-native-simple-toast';
+import {CustomToasterHelper} from '../../components/CustomToastComponent';
 
 const Certificate = ({navigation, route}) => {
   const {authAxios} = useAxios();
@@ -18,6 +19,10 @@ const Certificate = ({navigation, route}) => {
         enrollmentId: enrolledCourseId,
       });
       Toast.show('Certificate will be sent to your email', Toast.LONG);
+      CustomToasterHelper.show({
+        title: 'Certificate will be sent to your email',
+        text: 'Please check your email for the certificate',
+      });
       navigation.navigate('Courses');
       setLoading(false);
     } catch (error) {

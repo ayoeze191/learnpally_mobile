@@ -80,8 +80,8 @@ android {
         applicationId "com.learnpally.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 42
-        versionName "0.3.9"
+        versionCode 45
+        versionName "0.4.2"
     }
     signingConfigs {
         release {

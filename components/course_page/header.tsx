@@ -32,23 +32,17 @@ const getMessage = async ({authAxios}) => {
   }
 };
 
-export const CoursePageHeader = ({
-  goToLearning,
-  setSelectedCourse,
-  openCoursePreview,
-}) => {
+export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
   const navigation = useNavigation();
   const {authState} = useAuth();
   const {authAxios} = useAxios();
   const [enrollmentCourse, setEnrollmentCourse] = React.useState([]);
   const [config, setConfig] = React.useState({});
-  const [loading, setLoading] = React.useState(true);
   const globalLoader = useGlobalLoader();
   const [isBannerOpen, setIsBannerOpen] = React.useState(false);
 
   useEffect(() => {
     (async () => {
-      setLoading(true);
       globalLoader.set(true);
       try {
         const enrollmentC = await getEnrollmentCourse({
@@ -62,17 +56,31 @@ export const CoursePageHeader = ({
           setIsBannerOpen(true);
         }
         setEnrollmentCourse(enrollmentC);
-        setLoading(false);
+
         globalLoader.set(false);
       } catch (error) {
         console.log(error);
-        setLoading(false);
       }
     })();
   }, []);
 
+  const startLearning = courseId => {
+    const enrolledCourse = getEnrolledCourse(courseId);
+
+    if (enrolledCourse.isCourseCompleted) {
+      navigation.navigate('Certificate', {
+        enrolledCourseId: enrolledCourse?._id,
+      });
+      return;
+    }
+
+    navigation.navigate('Learn', {
+      enrolledCourse,
+    });
+  };
+
   return (
-    <View className="">
+    <View className="bg-[#FAFAFA]">
       <View className="py-2 px-4">
         <View className="flex-row items-center justify-between">
           <View className="flex-1">
@@ -163,9 +171,8 @@ export const CoursePageHeader = ({
           </Text>
           <CourseList
             enrolledCourse={enrollmentCourse}
-            goToLearning={goToLearning}
+            goToLearning={startLearning}
             openCoursePreview={openCoursePreview}
-            setSelectedCourse={setSelectedCourse}
           />
         </View>
       )}
@@ -176,12 +183,10 @@ export const CoursePageHeader = ({
 
 const CourseList = ({
   enrolledCourse,
-  // setSelectedCourse,
   goToLearning,
   openCoursePreview,
 }: {
   enrolledCourse: any;
-  setSelectedCourse: any;
   goToLearning: any;
   openCoursePreview: any;
 }) => {
@@ -273,8 +278,7 @@ const CourseList = ({
                   mixpanel.track('Continue Learning', {
                     course: enrolled.course.title,
                   });
-                  const isCompleted = enrolled.course.percentage === 100;
-                  goToLearning(enrolled.course._id, isCompleted);
+                  goToLearning(enrolled.course._id);
                 }}
               />
             </View>

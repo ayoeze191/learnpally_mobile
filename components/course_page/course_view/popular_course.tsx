@@ -72,7 +72,7 @@ const PopularCourse = ({course, openCourse}) => {
           className="absolute top-0 left-0 flex items-center justify-center bottom-0 right-0 z-[1]">
           <Icon.PlayCircle fill="#744F87" />
         </Pressable>
-        <View className="flex-shrink-0 ml-2 absolute bottom-0 right-0">
+        {/* <View className="flex-shrink-0 ml-2 absolute bottom-0 right-0">
           <Pressable
             className="py-[19] px-[17] bg-white items-center justify-center rounded-tl-lg"
             onPress={addCourseToFavorites}>
@@ -81,7 +81,7 @@ const PopularCourse = ({course, openCourse}) => {
               outlineFill={isCourseFavorite ? '#744F87' : '#000000'}
             />
           </Pressable>
-        </View>
+        </View> */}
         <View className="flex flex-row items-start justify-start gap-x-2 absolute bottom-[16] left-[16]">
           <View className="bg-[#F5F5F5] flex flex-row items-center py-[6] px-2 rounded-[4px] gap-x-1">
             <View>

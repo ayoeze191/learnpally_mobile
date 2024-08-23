@@ -22,9 +22,9 @@ const Tabs = ({initialActive = 0, items = []}: TabsProps) => {
   return (
     <View>
       <View>
-        <Animated.View style={styles.header}>
+        <View style={styles.header}>
           {items.map((item, index) => (
-            <Animated.View
+            <View
               style={[
                 styles.headerItem,
                 active === index && styles.headerItemActive,
@@ -38,9 +38,9 @@ const Tabs = ({initialActive = 0, items = []}: TabsProps) => {
                 ]}>
                 {item.title}
               </Text>
-            </Animated.View>
+            </View>
           ))}
-        </Animated.View>
+        </View>
       </View>
       <View>
         {items.map((item, index) => (

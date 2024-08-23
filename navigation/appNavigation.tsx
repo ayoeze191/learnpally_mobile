@@ -7,6 +7,7 @@ import ProfileScreen from '../screens/app/profile';
 import Learn from '../screens/app/learn';
 import Video from '../screens/app/take_video';
 import Certificate from '../screens/app/certificate';
+import CourseDetails from '../screens/app/course_details';
 
 const Stack = createStackNavigator();
 
@@ -21,6 +22,8 @@ const AppNavigation = () => {
       <Stack.Screen name="Profile" component={ProfileScreen} />
       <Stack.Screen name="Learn" component={Learn} />
       <Stack.Screen name="Video" component={Video} />
+      <Stack.Screen name="course_details" component={CourseDetails} />
+
       <Stack.Screen
         name="Certificate"
         component={Certificate}
