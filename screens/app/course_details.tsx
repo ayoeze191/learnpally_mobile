@@ -1,4 +1,4 @@
-import React, {useCallback, useMemo, useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {Image, Pressable, Text, View, StyleSheet, Linking} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
 import Icon from '../../assets/svgs';

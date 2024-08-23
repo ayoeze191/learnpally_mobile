@@ -1,19 +1,5 @@
-import React, {useCallback, useMemo, useState} from 'react';
-import BottomSheet, {
-  BottomSheetBackdrop,
-  BottomSheetScrollView,
-} from '@gorhom/bottom-sheet';
-import {
-  Dimensions,
-  FlatList,
-  Image,
-  Pressable,
-  Text,
-  BackHandler,
-  View,
-  StyleSheet,
-} from 'react-native';
-import Toast from 'react-native-simple-toast';
+import React, {useState} from 'react';
+import {Dimensions, FlatList, Image, Pressable, Text, View} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
 import {useAxios} from '../../content/AxiosContext';
 import useCourseStore from '../../state/courseStore';
@@ -22,14 +8,8 @@ import {useFocusEffect} from '@react-navigation/native';
 import {CoursePageHeader} from '../../components/course_page/header';
 import PopularCourse from '../../components/course_page/course_view/popular_course';
 import AppUpdate from '../../components/AppUpdate';
-import {Linking} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import OtherCourse from '../../components/course_page/course_view/other_course';
-import Icon from '../../assets/svgs';
-import Video from 'react-native-video';
-import Tabs from '../../components/Tab/Tabs';
-import calculateWeeksToCompleteCourse from '../../utils/calculateWeeksToCompleteCourse';
-import Animated from 'react-native-reanimated';
 import STORAGE from '../../storage';
 
 const {width} = Dimensions.get('window');
@@ -56,34 +36,9 @@ const CoursesScreen = ({navigation}) => {
   const [enrolledCourses, setEnrolledCourses] = useState([]);
   const {authAxios} = useAxios();
   const courseStore = useCourseStore(state => state);
-  const bottomSheetRef = React.useRef<BottomSheet>(null);
-  const [selectedCourse, setSelectedCourse] = useState({});
-  const [enrollingInCourse, setEnrollingInCourse] = useState(false);
-  const globalLoader = useGlobalLoader();
   const {top, bottom} = useSafeAreaInsets();
-  const [openedLesson, setOpenedLesson] = useState('');
-  const [autoplayVideo, setAutoplayVideo] = useState(false);
-  const playerRef = React.useRef(null);
-  const [hideThumbnail, setHideThumbnail] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   const openCourse = async (course, playVideo) => {
-    const inputCourseId = course._id;
-    const courses = courseStore.courses;
-    const inputCourseInCourses = courses.find(
-      course => course._id === inputCourseId,
-    );
-
-    if (playVideo) {
-      setAutoplayVideo(true);
-    }
-
-    if (inputCourseInCourses) {
-      setSelectedCourse(inputCourseInCourses);
-    } else {
-      setSelectedCourse(course);
-    }
-
     const courseData = await STORAGE.NON_SECURE.getObject(
       `course_${course._id}`,
     );
