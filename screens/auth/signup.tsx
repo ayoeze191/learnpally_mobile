@@ -234,11 +234,11 @@ const Signup = () => {
             </Text>
           </Pressable>
         </View>
-        <Text className="absolute bottom-8 text-center text-xs text-[#989898] max-w-sm font-dmsans">
-          Practicing for 18 minutes a day for more than a year makes you better
-          than 95% of everyone in the world in that discipline.
-        </Text>
       </ScrollView>
+      <Text className="absolute bottom-8 text-center text-xs text-[#989898] max-w-sm font-dmsans">
+        Practicing for 18 minutes a day for more than a year makes you better
+        than 95% of everyone in the world in that discipline.
+      </Text>
     </SafeAreaView>
   );
 };

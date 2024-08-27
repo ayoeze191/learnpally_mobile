@@ -9,7 +9,6 @@ import {
 } from 'react-native';
 import Icon from '../../../assets/svgs';
 import {useAxios} from '../../../content/AxiosContext';
-import {Toast} from 'react-native-toast-notifications';
 import {useAuth} from '../../../content/AuthContext';
 
 import LinearGradient from 'react-native-linear-gradient';
@@ -20,41 +19,41 @@ const OtherCourse = ({course, openCourse}) => {
   const {authAxios} = useAxios();
   const {authState, setUser} = useAuth();
 
-  const addCourseToFavorites = async () => {
-    try {
-      const isCourseFavorite = authState?.user?.favoriteCourses?.includes(
-        course._id,
-      );
+  // const addCourseToFavorites = async () => {
+  //   try {
+  //     const isCourseFavorite = authState?.user?.favoriteCourses?.includes(
+  //       course._id,
+  //     );
 
-      if (isCourseFavorite) {
-        setUser({
-          ...authState.user,
-          favoriteCourses: authState?.user.favoriteCourses.filter(
-            courseId => courseId !== course._id,
-          ),
-        });
-      } else {
-        setUser({
-          ...authState.user,
-          favoriteCourses: [...authState?.user.favoriteCourses, course._id],
-        });
-      }
+  //     if (isCourseFavorite) {
+  //       setUser({
+  //         ...authState.user,
+  //         favoriteCourses: authState?.user.favoriteCourses.filter(
+  //           courseId => courseId !== course._id,
+  //         ),
+  //       });
+  //     } else {
+  //       setUser({
+  //         ...authState.user,
+  //         favoriteCourses: [...authState?.user.favoriteCourses, course._id],
+  //       });
+  //     }
 
-      const req = await authAxios?.post('/v1/user/favorite', {
-        courseId: course._id,
-      });
-      setUser(req?.data.data.user);
-    } catch (error) {
-      console.log('Error adding course to favorites', error);
-      Toast.show('Error adding course to favorites', {
-        type: 'error',
-      });
-    }
-  };
+  //     const req = await authAxios?.post('/v1/user/favorite', {
+  //       courseId: course._id,
+  //     });
+  //     setUser(req?.data.data.user);
+  //   } catch (error) {
+  //     console.log('Error adding course to favorites', error);
+  //     Toast.show('Error adding course to favorites', {
+  //       type: 'error',
+  //     });
+  //   }
+  // };
 
-  const isCourseFavorite = useMemo(() => {
-    return authState?.user?.favoriteCourses?.includes(course._id);
-  }, [authState?.user?.favoriteCourses, course._id]);
+  // const isCourseFavorite = useMemo(() => {
+  //   return authState?.user?.favoriteCourses?.includes(course._id);
+  // }, [authState?.user?.favoriteCourses, course._id]);
 
   return (
     <Pressable style={style.container} onPress={() => openCourse(course)}>
@@ -98,7 +97,7 @@ const OtherCourse = ({course, openCourse}) => {
       <View style={style.infoSection}>
         <View className="mt-3">
           <View className="flex flex-row items-start justify-start gap-x-1">
-            <View className="bg-[#F5F5F5] flex flex-row items-center p-2 rounded-[4px] gap-x-1">
+            <View className="bg-[#F5F5F5] flex flex-row items-center px-2 py-[6] rounded-[4px] gap-x-1">
               <View>
                 <Icon.Beginner fill="#5C6068" />
               </View>
@@ -106,7 +105,7 @@ const OtherCourse = ({course, openCourse}) => {
                 Beginner
               </Text>
             </View>
-            <View className="bg-[#F5F5F5] flex flex-row items-center p-2 rounded-[4px] gap-x-1">
+            <View className="bg-[#F5F5F5] flex flex-row items-center px-2 py-[6] rounded-[4px] gap-x-1">
               <View>
                 <Icon.Clock fill="#5C6068" />
               </View>
@@ -114,7 +113,7 @@ const OtherCourse = ({course, openCourse}) => {
                 {calculateWeeksToCompleteCourse(course?.tags?.hours)} Weeks
               </Text>
             </View>
-            <View className="bg-[#F5F5F5] flex flex-row p-2 items-center rounded-[4px]">
+            <View className="bg-[#F5F5F5] flex flex-row px-2 py-[6] items-center rounded-[4px]">
               <Text className="text-[#5C6068] font-dmsans text-xs">+2</Text>
             </View>
           </View>
@@ -143,13 +142,16 @@ function calculateWeeksToCompleteCourse(totalCourseHours: number) {
 
 const style = StyleSheet.create({
   container: {
-    width: width * (212 / 428),
+    // width: width * (212 / 428),
+    width: 230,
     position: 'relative',
     overflow: 'hidden',
     marginRight: 16,
     paddingHorizontal: 8,
     paddingVertical: 8,
     paddingBottom: 12,
+    backgroundColor: 'white',
+    borderRadius: 8,
   },
   imageSection: {
     width: '100%',
@@ -188,7 +190,6 @@ const style = StyleSheet.create({
     fontWeight: '700',
   },
   infoSection: {
-    backgroundColor: 'white',
     flex: 1,
   },
   infoSectionTitleContainer: {

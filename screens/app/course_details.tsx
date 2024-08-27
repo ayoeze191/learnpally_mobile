@@ -13,6 +13,7 @@ import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import {PrimaryButton} from '../../components/Button';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Share from 'react-native-share';
+import {SpeakerXMarkIcon, SpeakerWaveIcon} from 'react-native-heroicons/solid';
 
 const CourseDetails = ({route}) => {
   const selectedCourse = route.params.course;
@@ -29,6 +30,8 @@ const CourseDetails = ({route}) => {
   const playerRef = React.useRef(null);
   const [hideThumbnail, setHideThumbnail] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [numberOfLines, setNumberOfLines] = useState(3);
+  const [volume, setVolume] = useState(0);
 
   const enrollCourse = async () => {
     setEnrollingInCourse(true);
@@ -85,12 +88,13 @@ const CourseDetails = ({route}) => {
   };
 
   function closeCourse() {
+    setVolume(0);
     setHideThumbnail(false);
     setIsPlaying(false);
     playerRef.current?.pause();
   }
 
-  useFocusEffect(useCallback(() => closeCourse, []));
+  // useFocusEffect(useCallback(() => closeCourse, []));
 
   return (
     <View style={{flex: 1, backgroundColor: '#FAFAFA', paddingTop: top}}>
@@ -124,12 +128,34 @@ const CourseDetails = ({route}) => {
                 />
               )}
 
+              {isPlaying && (
+                <Pressable
+                  hitSlop={20}
+                  style={styles.muteControl}
+                  onPress={() => {
+                    if (volume === 0) {
+                      playerRef.current?.setVolume(1);
+                      setVolume(1);
+                    } else {
+                      playerRef.current?.setVolume(0);
+                      setVolume(0);
+                    }
+                  }}>
+                  {volume === 0 ? (
+                    <SpeakerXMarkIcon fill="#fff" />
+                  ) : (
+                    <SpeakerWaveIcon fill="#fff" />
+                  )}
+                </Pressable>
+              )}
+
               <Pressable
-                hitSlop={30}
+                hitSlop={40}
                 style={{
                   opacity: isPlaying ? 0 : 1,
                 }}
                 onPress={() => {
+                  setVolume(1);
                   playerRef.current?.setVolume(1);
                   setHideThumbnail(true);
                   if (isPlaying) {
@@ -149,6 +175,7 @@ const CourseDetails = ({route}) => {
                   uri: selectedCourse?.previewClass,
                 }}
                 ref={playerRef}
+                ignoreSilentSwitch="ignore"
                 paused={true}
                 style={styles.video}
                 controls={false}
@@ -156,10 +183,11 @@ const CourseDetails = ({route}) => {
                 onReadyForDisplay={() => {
                   setHideThumbnail(true);
                   if (autoplayVideo) {
+                    setVolume(0);
+                    setIsPlaying(true);
                     playerRef.current?.setVolume(0);
                     playerRef.current?.seek(0);
                     playerRef.current?.resume();
-                    setIsPlaying(true);
                   }
                   console.log('ready');
                 }}
@@ -188,11 +216,24 @@ const CourseDetails = ({route}) => {
                 title: 'Course Details',
                 children: (
                   <View>
-                    <Text
-                      numberOfLines={3}
-                      className="text-base text-[#4E4E4E] font-dmsans font-normal">
-                      {selectedCourse?.description}
-                    </Text>
+                    <View>
+                      <Text
+                        numberOfLines={numberOfLines}
+                        className="text-base text-[#4E4E4E] font-dmsans font-normal">
+                        {selectedCourse?.description}
+                      </Text>
+                      <Pressable
+                        hitSlop={20}
+                        onPress={() => {
+                          numberOfLines === 3
+                            ? setNumberOfLines(100)
+                            : setNumberOfLines(3);
+                        }}>
+                        <Text>
+                          {numberOfLines === 3 ? 'read more' : 'read less'}
+                        </Text>
+                      </Pressable>
+                    </View>
                     <ScrollView
                       horizontal
                       className="mt-3"
@@ -371,6 +412,12 @@ const styles = StyleSheet.create({
     zIndex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  muteControl: {
+    position: 'absolute',
+    right: 10,
+    top: 10,
+    zIndex: 2,
   },
 });
 

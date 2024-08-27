@@ -176,7 +176,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
           />
         </View>
       )}
-      {/* <View className="mb-4" /> */}
+      <View className="mb-4" />
     </View>
   );
 };
