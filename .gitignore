@@ -64,3 +64,9 @@ yarn-error.log
 
 # testing
 /coverage
+
+
+# build
+/build
+*.apk
+*.aab
