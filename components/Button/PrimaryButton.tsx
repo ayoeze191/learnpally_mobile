@@ -3,6 +3,7 @@ import React from 'react';
 
 interface PrimaryButtonProps {
   title: string;
+  variant?: 'outline' | 'solid';
   loading?: boolean;
   disabled?: boolean;
   onPress: () => void;
@@ -12,17 +13,24 @@ export const PrimaryButton = ({
   title,
   loading = false,
   disabled = false,
+  variant = 'solid',
   ...props
 }: PrimaryButtonProps) => {
   return (
     <Pressable
-      style={[styles.container, disabled && styles.disabled]}
+      style={[
+        styles.container,
+        variant === 'outline' && styles.container_outline,
+        disabled && styles.disabled,
+      ]}
       disabled={disabled || loading}
       {...props}>
       {loading ? (
         <ActivityIndicator color="white" className="mr-2" />
       ) : (
-        <Text className="font-dmsans font-bold text-white text-base leading-[24]">
+        <Text
+          style={[{color: variant === 'outline' ? '#604170' : 'white'}]}
+          className="font-dmsans font-bold text-base leading-[24]">
           {title}
         </Text>
       )}
@@ -40,6 +48,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: 48,
     flexDirection: 'row',
+  },
+  container_outline: {
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: '#604170',
+  },
+  outline_text: {
+    color: '#604170',
   },
   disabled: {
     opacity: 0.7,

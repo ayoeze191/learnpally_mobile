@@ -21,7 +21,7 @@ const Tabs = ({initialActive = 0, items = []}: TabsProps) => {
 
   return (
     <View>
-      <View>
+      <View className="">
         <View style={styles.header}>
           {items.map((item, index) => (
             <View
@@ -65,7 +65,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    flex: 1,
   },
   headerItem: {
     paddingHorizontal: 28,

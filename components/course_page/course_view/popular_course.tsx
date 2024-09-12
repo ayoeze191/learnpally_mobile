@@ -12,7 +12,6 @@ import {useAxios} from '../../../content/AxiosContext';
 import {Toast} from 'react-native-toast-notifications';
 import {useAuth} from '../../../content/AuthContext';
 
-import LinearGradient from 'react-native-linear-gradient';
 import calculateWeeksToCompleteCourse from '../../../utils/calculateWeeksToCompleteCourse';
 
 const width = Dimensions.get('window').width;

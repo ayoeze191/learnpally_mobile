@@ -111,7 +111,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
             <Pressable
               className="p-2"
               onPress={() => {
-                navigation.navigate('Profile');
+                navigation.navigate('Profile_2');
               }}>
               <View className="relative flex items-center justify-center">
                 <Icon.ProfilePictureCircle />

@@ -17,10 +17,10 @@ export const UITextInput = ({
 }: UITextInputProps) => {
   return (
     <View className={`${props.wrapperClassNames}`}>
-      <Text className="mb-1 font-dmsans text-[#989898] text-sm">{label}</Text>
+      <Text className="mb-1 font-dmsans text-[#8D8F9F] text-sm">{label}</Text>
       <TextInput
-        className="border-[#989898] h-[48] border w-full px-4 py-2 text-base font-dmsans rounded-lg text-[#989898]"
-        placeholderTextColor={'#989898'}
+        className="border-[#8D8F9F] h-[48] border w-full px-4 text-base font-dmsans rounded-lg text-[#8D8F9F]"
+        placeholderTextColor={'#8D8F9F'}
         placeholder={placeholder}
         cursorColor={Colors.primary}
         {...props}

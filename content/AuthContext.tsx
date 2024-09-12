@@ -41,6 +41,9 @@ interface User {
   firstName: string;
   lastName: string;
   email: string;
+  phoneNumber: string;
+  nameOnCertificate: string;
+  gender: string;
   profileImage: string;
   favoriteCourses: string[];
 }
