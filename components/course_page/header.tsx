@@ -11,6 +11,7 @@ import useMixpanel from '../../hooks/useMixpanel';
 import Icon from '../../assets/svgs';
 import {LearnpallyGradientText} from '../../assets/svgs/learnpally_gradient_text';
 import {Megaphone} from '../../assets/svgs/megaphone_img';
+import useCourseStore from '../../state/courseStore';
 
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
@@ -40,6 +41,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
   const [config, setConfig] = React.useState({});
   const globalLoader = useGlobalLoader();
   const [isBannerOpen, setIsBannerOpen] = React.useState(false);
+  const courseStore = useCourseStore();
 
   useEffect(() => {
     (async () => {
@@ -56,7 +58,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
           setIsBannerOpen(true);
         }
         setEnrollmentCourse(enrollmentC);
-
+        courseStore.setCourseOverview(enrollmentC);
         globalLoader.set(false);
       } catch (error) {
         console.log(error);

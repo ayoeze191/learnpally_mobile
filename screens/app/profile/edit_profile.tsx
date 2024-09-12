@@ -9,6 +9,8 @@ import {useFormik} from 'formik';
 import * as yup from 'yup';
 import COUNTRIES from '../../../assets/data/counties.json';
 import {PrimaryButton} from '../../../components/Button';
+import {useAxios} from '../../../content/AxiosContext';
+import {CustomToasterHelper} from '../../../components/CustomToastComponent';
 
 const COUNTRIES_LIST = COUNTRIES.map(country => {
   return {
@@ -24,8 +26,9 @@ const GENDER_LIST = [
 
 export function EditProfile() {
   const {top} = useSafeAreaInsets();
-  const {authState} = useAuth();
+  const {authState, setUser} = useAuth();
   const navigation = useNavigation();
+  const {authAxios} = useAxios();
 
   const form = useFormik({
     initialValues: {
@@ -53,7 +56,20 @@ export function EditProfile() {
         .matches(/^[0-9]+$/, 'Phone number must be a number'),
       countryOfResidence: yup.string().required('Country is required'),
     }),
-    onSubmit(values) {},
+    async onSubmit(values) {
+      try {
+        const req = await authAxios?.patch('/v1/user/profile', values);
+        const user = req?.data?.data?.user;
+        setUser(user);
+        CustomToasterHelper.show({
+          title: 'Profile Updated',
+          text: 'Your profile has been updated successfully',
+        });
+        navigation.goBack();
+      } catch (error) {
+        console.log('error', error);
+      }
+    },
   });
 
   return (
@@ -149,7 +165,11 @@ export function EditProfile() {
           </View>
 
           <View className="mt-10">
-            <PrimaryButton title="Save Changes" onPress={form.handleSubmit} />
+            <PrimaryButton
+              title="Save Changes"
+              loading={form.isSubmitting}
+              onPress={form.handleSubmit}
+            />
             <View className="mt-3">
               <PrimaryButton
                 variant="outline"

@@ -60,13 +60,6 @@ const CourseDetails = ({route}) => {
   };
 
   const startLearning = () => {
-    if (enrolledCourse.isCourseCompleted) {
-      navigation.navigate('Certificate', {
-        enrolledCourseId: enrolledCourse?._id,
-      });
-      return;
-    }
-
     navigation.navigate('Learn', {
       enrolledCourse,
     });
@@ -248,9 +241,7 @@ const CourseDetails = ({route}) => {
                         icon={<Icon.BeginnerX16 fill="#5C6068" />}
                       />
                       <CourseItemChip
-                        title={`${calculateWeeksToCompleteCourse(
-                          selectedCourse?.tags?.hours,
-                        )} Weeks`}
+                        title={`${selectedCourse?.weeksToComplete} Weeks`}
                         icon={<Icon.BeginnerX16 fill="#5C6068" />}
                       />
                       <CourseItemChip
@@ -366,7 +357,7 @@ const CourseDetails = ({route}) => {
               <PrimaryButton
                 title={
                   enrolledCourse.isCourseCompleted
-                    ? 'Request Certificate'
+                    ? 'Take Again'
                     : 'Continue Learning'
                 }
                 onPress={() => {

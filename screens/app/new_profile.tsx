@@ -7,21 +7,28 @@ import {
   Linking,
   TextInput,
 } from 'react-native';
-import React, {useRef, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Icon from '../../assets/svgs';
 import {useAuth} from '../../content/AuthContext';
-import {useNavigation} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import BottomSheet, {BottomSheetMethods} from '@devvie/bottom-sheet';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {PrimaryButton} from '../../components/Button';
+import {useAxios} from '../../content/AxiosContext';
+import useProfileStore from '../../state/profileStore';
+import useMixpanel from '../../hooks/useMixpanel';
+import auth from '@react-native-firebase/auth';
 
 type Rating = 'angry' | 'sad' | 'neutral' | 'happy' | 'in-love' | null;
 
 const NewProfile = () => {
   const {top} = useSafeAreaInsets();
-  const {authState} = useAuth();
+  const {authState, logout} = useAuth();
+  const {authAxios} = useAxios();
   const navigation = useNavigation();
+  const profileStore = useProfileStore();
+  const mixpanel = useMixpanel();
 
   const sheetRef = useRef<BottomSheetMethods>(null);
 
@@ -32,6 +39,42 @@ const NewProfile = () => {
     rating: null,
     feedback: '',
   });
+
+  useFocusEffect(
+    useCallback(() => {
+      if (authAxios) {
+        profileStore.getProfile(authAxios);
+      }
+    }, []),
+  );
+
+  const giveFeedback = () => {
+    sheetRef.current?.close();
+    mixpanel.track('Profile: Give feedback button clicked', {
+      rating: feedbackForm.rating,
+      feedback: feedbackForm.feedback,
+    });
+  };
+
+  const handleLogout = async () => {
+    try {
+      mixpanel.track('Logout', {
+        userId: authState.user?._id,
+        email: authState.user?.email,
+      });
+      mixpanel.reset();
+      if (
+        (authState.user?.authMethod === 'google' ||
+          authState.user?.authMethod === 'apple') &&
+        auth().currentUser
+      ) {
+        await auth().signOut();
+      }
+      logout();
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <View className="bg-[#FAFAFA] flex-1">
@@ -79,11 +122,15 @@ const NewProfile = () => {
           <View className="mt-3 flex-row items-center justify-center gap-x-3">
             <View className="bg-[#ECE4EF] rounded-lg p-2 flex-row gap-x-1 items-center justify-center">
               <Icon.Enroll />
-              <Text className="font-dmsans text-sm">Enrolled in 2 Courses</Text>
+              <Text className="font-dmsans text-sm">
+                Enrolled in {profileStore.enrolledCoursesCount} Courses
+              </Text>
             </View>
             <View className="bg-[#FFF] rounded-lg p-2 border-[#DCD3E5] flex-row gap-x-1 items-center justify-center">
               <Icon.Coin />
-              <Text className="font-dmsans text-sm">500 points</Text>
+              <Text className="font-dmsans text-sm">
+                {profileStore.totalPoints} points
+              </Text>
             </View>
           </View>
         </View>
@@ -120,7 +167,7 @@ const NewProfile = () => {
                 <Icon.ChevronRight fill="#744f87" />
               </View>
             </Pressable>
-            <View className="bg-[#ECE4EF] my-3 h-[1px]" />
+            {/* <View className="bg-[#ECE4EF] my-3 h-[1px]" />
             <Pressable className="flex-row items-center justify-between">
               <View className="flex-row items-center">
                 <Icon.Achievements />
@@ -131,7 +178,7 @@ const NewProfile = () => {
               <View>
                 <Icon.ChevronRight fill="#744f87" />
               </View>
-            </Pressable>
+            </Pressable> */}
           </View>
         </View>
 
@@ -179,11 +226,27 @@ const NewProfile = () => {
                 <Icon.ChevronRight fill="#744f87" />
               </View>
             </Pressable>
+            <View className="bg-[#ECE4EF] my-3 h-[1px]" />
+            <Pressable
+              className="flex-row items-center justify-between"
+              onPress={() => sheetRef.current?.open()}>
+              <View className="flex-row items-center">
+                <Icon.Feedback />
+                <Text className="font-dmsans text-base text-[#0A121A] ml-4">
+                  Help Center
+                </Text>
+              </View>
+              <View>
+                <Icon.ChevronRight fill="#744f87" />
+              </View>
+            </Pressable>
           </View>
         </View>
         <View className="mt-1 px-4">
           <View className="mt-2 bg-white rounded-2xl p-5">
-            <Pressable className="flex-row items-center justify-between">
+            <Pressable
+              className="flex-row items-center justify-between"
+              onPress={handleLogout}>
               <View className="flex-row items-center">
                 <Icon.Logout />
                 <Text className="font-dmsans text-base text-[#0A121A] ml-4">
@@ -262,7 +325,13 @@ const NewProfile = () => {
             />
           </View>
           <View className="mt-6 mb-10">
-            <PrimaryButton title="Submit" onPress={() => {}} />
+            <PrimaryButton
+              disabled={!feedbackForm.rating || !feedbackForm.feedback}
+              title="Submit"
+              onPress={() => {
+                giveFeedback();
+              }}
+            />
           </View>
         </KeyboardAwareScrollView>
       </BottomSheet>

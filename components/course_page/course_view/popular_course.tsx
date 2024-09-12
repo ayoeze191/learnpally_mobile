@@ -93,7 +93,7 @@ const PopularCourse = ({course, openCourse}) => {
               <Icon.Clock fill="#5C6068" />
             </View>
             <Text className="text-[#5C6068] font-dmsans text-sm">
-              {calculateWeeksToCompleteCourse(course?.tags?.hours)} Weeks
+              {course?.weeksToComplete} Weeks
             </Text>
           </View>
           <View className="bg-[#F5F5F5] flex flex-row py-[6] px-2 items-center rounded-[4px]">

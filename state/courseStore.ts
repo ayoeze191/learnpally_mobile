@@ -9,8 +9,10 @@ interface CourseState {
   suggestedCourses: any[];
   otherCourses: any[];
   enrollmentCourses: any[];
+  enrollmentOverview: any[];
   setCourses: (courses: any[]) => void;
   setEnrolledCourses: (course: any[]) => void;
+  setCourseOverview: (course: any[]) => void;
   getCourses: (authAxios: AxiosInstance) => void;
   getEnrollmentInfo: (authAxios: AxiosInstance) => void;
 }
@@ -21,6 +23,7 @@ const useCourseStore = create(
       courses: [],
       popularCourses: [],
       suggestedCourses: [],
+      enrollmentOverview: [],
       otherCourses: [],
       enrollmentCourses: [],
       setCourses: (courses: any) => {
@@ -38,6 +41,11 @@ const useCourseStore = create(
       setEnrolledCourses: (course: any) => {
         set({
           enrollmentCourses: course,
+        });
+      },
+      setCourseOverview: (course: any) => {
+        set({
+          enrollmentOverview: course,
         });
       },
       getCourses: async authAxios => {

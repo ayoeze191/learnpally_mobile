@@ -6,6 +6,7 @@ import {
   View,
   ActivityIndicator,
   ScrollView,
+  Alert,
 } from 'react-native';
 import React, {useCallback, useEffect} from 'react';
 import {
@@ -27,6 +28,7 @@ import Toast from 'react-native-simple-toast';
 import {useAxios} from '../../content/AxiosContext';
 import {ArrowLeftIcon} from 'react-native-heroicons/solid';
 import {getTime} from './take_video';
+import useGlobalLoader from '../../state/globalLoader';
 
 const Learn = ({route, navigation}) => {
   const {authAxios} = useAxios();
@@ -43,6 +45,7 @@ const Learn = ({route, navigation}) => {
     progress: 0,
   });
   const [isError, setIsError] = React.useState(false);
+  const globalLoader = useGlobalLoader();
 
   const startWatching = async item => {
     const enrolledCourseId = route.params.enrolledCourse._id;
@@ -186,6 +189,39 @@ const Learn = ({route, navigation}) => {
     }, []),
   );
 
+  const handleCancelEnrollment = async () => {
+    console.log('enrolledCourse', enrolledCourse);
+
+    Alert.alert(
+      'Cancel Enrollment',
+      'Are you sure you want to cancel enrollment?',
+      [
+        {
+          text: 'No',
+          onPress: () => {},
+          style: 'cancel',
+        },
+        {
+          text: 'Yes',
+          onPress: async () => {
+            globalLoader.toggle();
+            try {
+              await authAxios?.post(
+                `/v1/enrollment/subscription/cancel/${enrolledCourse._id}`,
+              );
+              globalLoader.toggle();
+              navigation.goBack();
+            } catch (error) {
+              globalLoader.toggle();
+              console.log('error', error?.response?.data);
+            }
+          },
+        },
+      ],
+      {cancelable: false},
+    );
+  };
+
   if (loading) {
     return (
       <SafeAreaView className="flex-1">
@@ -221,7 +257,7 @@ const Learn = ({route, navigation}) => {
               className="flex-row items-center justify-start"
               hitSlop={10}
               onPress={() => {
-                navigation.navigate('Courses');
+                navigation.goBack();
               }}>
               <ArrowLeftIcon color={'#000'} size={24} />
               <Text className="font-dmsans text-xl text-black font-bold ml-2">
@@ -289,6 +325,16 @@ const Learn = ({route, navigation}) => {
             <Text className="text-sm font-dmsans text-gray-600 mb-10 ">
               You can download your certificate after completing the course
             </Text>
+
+            {enrolledCourse.status === 'ACTIVE' && (
+              <View className="mt-10 mb-6">
+                <Pressable onPress={handleCancelEnrollment}>
+                  <Text className="text-sm text-gray-500 text-center">
+                    Cancel Enrollment
+                  </Text>
+                </Pressable>
+              </View>
+            )}
           </ScrollView>
         </>
       )}
