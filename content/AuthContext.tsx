@@ -46,6 +46,7 @@ interface User {
   gender: string;
   profileImage: string;
   favoriteCourses: string[];
+  personality: string;
 }
 
 interface AuthState {

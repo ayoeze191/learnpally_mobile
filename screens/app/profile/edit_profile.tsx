@@ -11,6 +11,7 @@ import COUNTRIES from '../../../assets/data/counties.json';
 import {PrimaryButton} from '../../../components/Button';
 import {useAxios} from '../../../content/AxiosContext';
 import {CustomToasterHelper} from '../../../components/CustomToastComponent';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 
 const COUNTRIES_LIST = COUNTRIES.map(country => {
   return {
@@ -74,7 +75,7 @@ export function EditProfile() {
 
   return (
     <View className="bg-[#FAFAFA] flex-1">
-      <ScrollView
+      <KeyboardAwareScrollView
         contentContainerStyle={{
           paddingTop: top,
           flex: 1,
@@ -179,7 +180,7 @@ export function EditProfile() {
             </View>
           </View>
         </View>
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </View>
   );
 }

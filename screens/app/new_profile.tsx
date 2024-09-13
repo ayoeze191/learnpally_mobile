@@ -6,6 +6,7 @@ import {
   ScrollView,
   Linking,
   TextInput,
+  useWindowDimensions,
 } from 'react-native';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -19,19 +20,54 @@ import {useAxios} from '../../content/AxiosContext';
 import useProfileStore from '../../state/profileStore';
 import useMixpanel from '../../hooks/useMixpanel';
 import auth from '@react-native-firebase/auth';
+import Animated from 'react-native-reanimated';
+import lodash from 'lodash';
 
 type Rating = 'angry' | 'sad' | 'neutral' | 'happy' | 'in-love' | null;
 
+const PERSONALITIES = [
+  {
+    image: 'early',
+    title: 'Early Riser',
+    text: 'Early risers often achieve their goals and enjoy a head start to the day. Keep up the great habit and watch your productivity soar! 🚀',
+  },
+  {
+    image: 'early',
+    title: 'Morning person',
+    text: 'Morning people are proactive and optimistic. Embrace the morning light and set a positive tone for your day! 🌞',
+  },
+  {
+    image: 'nooner',
+    title: 'Nooner',
+    text: 'Mid-day learners catch the best of both world, morning freshness and afternoon energy. Keep your afternoons productive! 🌟',
+  },
+  {
+    image: 'nooner',
+    title: 'Evening Enthusiast ',
+    text: 'You often find their creativity peaks after sunset. Use your evening energy to turn twilight hours into golden opportunities! 🌆',
+  },
+  {
+    image: 'nooner',
+    title: 'Night Owl',
+    text: 'Night owls find their most productive hours after dark. Embrace the quiet of the night to spark creativity and focus! 🌌',
+  },
+];
+
 const NewProfile = () => {
-  const {top} = useSafeAreaInsets();
-  const {authState, logout} = useAuth();
+  const {top, bottom} = useSafeAreaInsets();
+  const {authState, setUser, logout} = useAuth();
   const {authAxios} = useAxios();
   const navigation = useNavigation();
   const profileStore = useProfileStore();
   const mixpanel = useMixpanel();
+  const {width} = useWindowDimensions();
 
   const sheetRef = useRef<BottomSheetMethods>(null);
 
+  const [personality, setPersonality] = useState(
+    authState.user?.personality || '',
+  );
+  const [personalityListIsOpen, setPersonalityListIsOpen] = useState(false);
   const [feedbackForm, setFeedbackForm] = useState<{
     rating: Rating;
     feedback: string;
@@ -76,12 +112,26 @@ const NewProfile = () => {
     }
   };
 
+  const savePersonality = async (p: string) => {
+    try {
+      const req = await authAxios?.patch('/v1/user/profile', {
+        personality: p,
+      });
+      const user = req?.data?.data?.user;
+      setUser(user);
+    } catch (error) {
+      console.log('error', error);
+    }
+  };
+
+  const debounceSavePersonality = lodash.debounce(savePersonality, 3000);
+
   return (
     <View className="bg-[#FAFAFA] flex-1">
       <ScrollView
         contentContainerStyle={{
           paddingTop: top,
-          flex: 1,
+          paddingBottom: 32 + bottom,
         }}>
         <Pressable
           className="items-center justify-between mt-5 flex-row px-4"
@@ -97,6 +147,72 @@ const NewProfile = () => {
 
         <View className="mt-8 items-center flex-col justify-center">
           <View>
+            <Pressable
+              className="bg-[#8A5FA2] h-[48px] px-3 flex-row items-center justify-center gap-x-2 rounded-lg"
+              onPress={() => setPersonalityListIsOpen(!personalityListIsOpen)}>
+              <View>
+                {personality === '' ? (
+                  <Icon.Smile />
+                ) : PERSONALITIES.find(p => p.title === personality)?.image ===
+                  'early' ? (
+                  <Icon.EarlyRiser />
+                ) : (
+                  <Icon.Nooner />
+                )}
+              </View>
+              <Text className="text-white font-bold font-dmsans text-sm">
+                {personality === '' ? 'Select Personality' : personality}
+              </Text>
+              <View>
+                <Icon.ChevronDown />
+              </View>
+            </Pressable>
+          </View>
+          {personalityListIsOpen && (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{
+                padding: 16,
+                marginTop: 16,
+              }}>
+              {PERSONALITIES.map(p => (
+                <Pressable
+                  className={`p-2 mr-3 shadow rounded-tl-lg rounded-br-[32px] border  ${
+                    personality === p.title
+                      ? 'bg-[#DCD3E5] border-white'
+                      : 'bg-[#FFF] border-transparent'
+                  }`}
+                  key={p.title}
+                  onTouchEnd={() => {
+                    mixpanel.track('Profile: Personality selected', {
+                      personality: p.title,
+                    });
+                    setPersonality(p.title);
+                    debounceSavePersonality(p.title);
+                  }}
+                  style={{
+                    width: width * (124 / 428) + 55,
+                  }}>
+                  <View className="flex-row items-center justify-start">
+                    <Text className="font-dmsans text-[#343839] font-medium text-base mr-2">
+                      {p.title}
+                    </Text>
+                    {p.image === 'early' ? (
+                      <Icon.EarlyRiser />
+                    ) : (
+                      <Icon.Nooner />
+                    )}
+                  </View>
+                  <Text className="font-dmsans text-[#51565D] text-xs mt-2 font-normal leading-[18px]">
+                    {p.text}
+                  </Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          )}
+
+          <View className="mt-4">
             <View className="border-2 border-[#744F87] rounded-full">
               {authState.user?.profileImage ? (
                 <Image
@@ -105,7 +221,6 @@ const NewProfile = () => {
                   className="w-[60] h-[60] p-[5] rounded-full "
                 />
               ) : (
-                // TODO: Change the text to the user's initials and style it
                 <View>
                   {authState.user?.firstName && (
                     <Text className="text-white text-xs font-bold">
@@ -120,12 +235,12 @@ const NewProfile = () => {
             {authState.user?.lastName} {authState.user?.firstName}
           </Text>
           <View className="mt-3 flex-row items-center justify-center gap-x-3">
-            <View className="bg-[#ECE4EF] rounded-lg p-2 flex-row gap-x-1 items-center justify-center">
+            {/* <View className="bg-[#ECE4EF] rounded-lg p-2 flex-row gap-x-1 items-center justify-center">
               <Icon.Enroll />
               <Text className="font-dmsans text-sm">
                 Enrolled in {profileStore.enrolledCoursesCount} Courses
               </Text>
-            </View>
+            </View> */}
             <View className="bg-[#FFF] rounded-lg p-2 border-[#DCD3E5] flex-row gap-x-1 items-center justify-center">
               <Icon.Coin />
               <Text className="font-dmsans text-sm">
@@ -187,7 +302,11 @@ const NewProfile = () => {
             Support
           </Text>
           <View className="mt-2 bg-white rounded-2xl p-5">
-            <Pressable className="flex-row items-center justify-between">
+            <Pressable
+              className="flex-row items-center justify-between"
+              onPress={() =>
+                Linking.openURL('https://www.learnpally.com/about')
+              }>
               <View className="flex-row items-center">
                 <Icon.InfoCircle />
                 <Text className="font-dmsans text-base text-[#0A121A] ml-4">
@@ -226,22 +345,9 @@ const NewProfile = () => {
                 <Icon.ChevronRight fill="#744f87" />
               </View>
             </Pressable>
-            <View className="bg-[#ECE4EF] my-3 h-[1px]" />
-            <Pressable
-              className="flex-row items-center justify-between"
-              onPress={() => sheetRef.current?.open()}>
-              <View className="flex-row items-center">
-                <Icon.Feedback />
-                <Text className="font-dmsans text-base text-[#0A121A] ml-4">
-                  Help Center
-                </Text>
-              </View>
-              <View>
-                <Icon.ChevronRight fill="#744f87" />
-              </View>
-            </Pressable>
           </View>
         </View>
+
         <View className="mt-1 px-4">
           <View className="mt-2 bg-white rounded-2xl p-5">
             <Pressable
@@ -275,7 +381,7 @@ const NewProfile = () => {
           <Text className="font-dmsans text-center text-xl">
             How was your experience?
           </Text>
-          <View className="mt-6 flex-row items-center justify-center gap-x-4">
+          <View className="mt-6 flex-row items-center justify-evenly px-1">
             {['angry', 'sad', 'neutral', 'happy', 'in-love'].map(rating => (
               <FeedbackOption
                 key={rating}
@@ -345,10 +451,10 @@ const FeedbackOption = ({icon, isActive, onPress}) => {
   return (
     <Pressable
       onPress={onPress}
-      className={`items-center justify-center rounded-lg mr-2
+      className={`items-center justify-center rounded-lg mr-1
           ${isActive ? 'bg-[#ECE4EF] border-[#8A5FA2]' : 'border-[#E1E2E9]'}
         `}
-      style={{height: 64, width: 64, borderWidth: 0.6}}>
+      style={{height: 60, width: 60, borderWidth: 0.6}}>
       {icon}
     </Pressable>
   );

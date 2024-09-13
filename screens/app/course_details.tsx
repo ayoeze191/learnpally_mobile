@@ -14,6 +14,7 @@ import {PrimaryButton} from '../../components/Button';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Share from 'react-native-share';
 import {SpeakerXMarkIcon, SpeakerWaveIcon} from 'react-native-heroicons/solid';
+import useMixpanel from '../../hooks/useMixpanel';
 
 const CourseDetails = ({route}) => {
   const selectedCourse = route.params.course;
@@ -32,8 +33,12 @@ const CourseDetails = ({route}) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [numberOfLines, setNumberOfLines] = useState(3);
   const [volume, setVolume] = useState(0);
+  const mixpanel = useMixpanel();
 
   const enrollCourse = async () => {
+    mixpanel.track('Init Course Enroll', {
+      course: selectedCourse.title,
+    });
     setEnrollingInCourse(true);
     globalLoader.set(true);
     try {
@@ -60,12 +65,18 @@ const CourseDetails = ({route}) => {
   };
 
   const startLearning = () => {
+    mixpanel.track('Started Learning', {
+      course: selectedCourse.title,
+    });
     navigation.navigate('Learn', {
       enrolledCourse,
     });
   };
 
   const shareCourse = () => {
+    mixpanel.track('Shared Course', {
+      course: selectedCourse.title,
+    });
     const shareOptions = {
       title: 'Learning on Learnpally',
       message: `I'm learning ${selectedCourse.title} on Learnpally, join me`,
@@ -126,6 +137,9 @@ const CourseDetails = ({route}) => {
                   hitSlop={20}
                   style={styles.muteControl}
                   onPress={() => {
+                    mixpanel.track('Toggle Muted Video', {
+                      course: selectedCourse.title,
+                    });
                     if (volume === 0) {
                       playerRef.current?.setVolume(1);
                       setVolume(1);
@@ -148,6 +162,9 @@ const CourseDetails = ({route}) => {
                   opacity: isPlaying ? 0 : 1,
                 }}
                 onPress={() => {
+                  mixpanel.track('Play Video', {
+                    course: selectedCourse.title,
+                  });
                   setVolume(1);
                   playerRef.current?.setVolume(1);
                   setHideThumbnail(true);
@@ -218,6 +235,9 @@ const CourseDetails = ({route}) => {
                       <Pressable
                         hitSlop={20}
                         onPress={() => {
+                          mixpanel.track('Toggle Read More', {
+                            course: selectedCourse.title,
+                          });
                           numberOfLines === 3
                             ? setNumberOfLines(100)
                             : setNumberOfLines(3);
@@ -287,6 +307,10 @@ const CourseDetails = ({route}) => {
                         key={module._id}
                         className="bg-white rounded-xl mb-4"
                         onPress={() => {
+                          mixpanel.track('Opened Module', {
+                            module: module.title,
+                            course: selectedCourse.title,
+                          });
                           if (openedLesson === module._id) {
                             setOpenedLesson('');
                           } else {

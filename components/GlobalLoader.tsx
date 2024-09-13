@@ -1,7 +1,6 @@
 import {View, Image, ActivityIndicator} from 'react-native';
 import React from 'react';
 import {Colors} from '../theme/shared';
-// import Animated, {useSharedValue} from 'react-native-reanimated';
 import useGlobalLoader from '../state/globalLoader';
 
 const GlobalLoader = () => {
