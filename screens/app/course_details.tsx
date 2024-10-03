@@ -4,7 +4,6 @@ import {ScrollView} from 'react-native-gesture-handler';
 import Icon from '../../assets/svgs';
 import Video from 'react-native-video';
 import Tabs from '../../components/Tab/Tabs';
-import calculateWeeksToCompleteCourse from '../../utils/calculateWeeksToCompleteCourse';
 import Animated from 'react-native-reanimated';
 import useGlobalLoader from '../../state/globalLoader';
 import {useAxios} from '../../content/AxiosContext';
@@ -15,6 +14,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Share from 'react-native-share';
 import {SpeakerXMarkIcon, SpeakerWaveIcon} from 'react-native-heroicons/solid';
 import useMixpanel from '../../hooks/useMixpanel';
+import {numberWithCommas} from '../../utils/helpers';
 
 const CourseDetails = ({route}) => {
   const selectedCourse = route.params.course;
@@ -369,7 +369,10 @@ const CourseDetails = ({route}) => {
                   Price
                 </Text>
                 <Text className="font-dmsans text-base text-[#744F87] font-bold">
-                  N{selectedCourse?.price}/month
+                  N{numberWithCommas(selectedCourse?.price)}/
+                  {selectedCourse?.paymentMethod === 'ONE_TIME'
+                    ? 'One Time'
+                    : 'month'}
                 </Text>
               </>
             )}
