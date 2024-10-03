@@ -8,7 +8,7 @@ import Animated from 'react-native-reanimated';
 import useGlobalLoader from '../../state/globalLoader';
 import {useAxios} from '../../content/AxiosContext';
 import {CustomToasterHelper} from '../../components/CustomToastComponent';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import {PrimaryButton} from '../../components/Button';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Share from 'react-native-share';

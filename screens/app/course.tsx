@@ -42,8 +42,21 @@ const CoursesScreen = ({navigation}) => {
     const courseData = await STORAGE.NON_SECURE.getObject(
       `course_${course._id}`,
     );
+    const courseDataExpiry = await STORAGE.NON_SECURE.getObject(
+      `course_${course._id}_expiry`,
+    );
 
-    if (courseData && courseData._id) {
+    const currentTime = new Date().getTime();
+    const expiryTime = courseDataExpiry?.expiryTime;
+
+    const isExpired = expiryTime && currentTime > expiryTime;
+
+    if (isExpired) {
+      STORAGE.NON_SECURE.remove(`course_${course._id}`);
+      STORAGE.NON_SECURE.remove(`course_${course._id}_expiry`);
+    }
+
+    if (courseData && courseData._id && !isExpired) {
       navigation.navigate('course_details', {
         course: {
           ...courseData,
@@ -59,6 +72,9 @@ const CoursesScreen = ({navigation}) => {
 
     if (req) {
       STORAGE.NON_SECURE.storeObject(`course_${course._id}`, req?.data.data);
+      STORAGE.NON_SECURE.storeObject(`course_${course._id}_expiry`, {
+        expiryTime: new Date().getTime() + 1000 * 60 * 60 * 24,
+      });
       navigation.navigate('course_details', {
         course: {
           ...req.data.data,
