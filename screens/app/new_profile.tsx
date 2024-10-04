@@ -294,6 +294,20 @@ const NewProfile = () => {
                 <Icon.ChevronRight fill="#744f87" />
               </View>
             </Pressable> */}
+            {/* <View className="bg-[#ECE4EF] my-3 h-[1px]" />
+            <Pressable
+              className="flex-row items-center justify-between"
+              onPress={() => navigation.navigate('manage_subscription')}>
+              <View className="flex-row items-center">
+                <Icon.ManageSubscription />
+                <Text className="font-dmsans text-base text-[#0A121A] ml-4">
+                  Manage Subscription
+                </Text>
+              </View>
+              <View>
+                <Icon.ChevronRight fill="#744f87" />
+              </View>
+            </Pressable> */}
           </View>
         </View>
 

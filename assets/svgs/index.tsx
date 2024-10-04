@@ -178,6 +178,17 @@ const Bookmark = ({fill = '#fff', ...props}: IconProps) => (
   </Svg>
 );
 
+const ManageSubscription = ({fill = '#744F87', ...props}: IconProps) => (
+  <Svg width={21} height={21} viewBox="0 0 21 21" fill="none" {...props}>
+    <Path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M7.756 4.676a.833.833 0 010 1.178l-4.411 4.411 4.41 4.41a.833.833 0 01-1.178 1.18l-5-5a.833.833 0 010-1.18l5-5a.833.833 0 011.179 0zm5.488 0a.833.833 0 011.178 0l5 5a.833.833 0 010 1.178l-5 5a.833.833 0 11-1.178-1.178l4.41-4.411-4.41-4.41a.833.833 0 010-1.18z"
+      fill={fill}
+    />
+  </Svg>
+);
+
 const Video = ({fill = '#4E4E4E', ...props}: IconProps) => (
   <Svg width={16} height={16} viewBox="0 0 16 16" fill="none" {...props}>
     <Path
@@ -673,6 +684,7 @@ const Icon = {} as {
   Smile: React.FC<IconProps>;
   EarlyRiser: React.FC<IconProps>;
   Nooner: React.FC<IconProps>;
+  ManageSubscription: React.FC<IconProps>;
 };
 
 Icon.HeartRounded = HeartRounded;
@@ -715,5 +727,6 @@ Icon.InLove = InLove;
 Icon.Smile = SmilingFace;
 Icon.EarlyRiser = EarlyRiser;
 Icon.Nooner = Nooner;
+Icon.ManageSubscription = ManageSubscription;
 
 export default Icon;
