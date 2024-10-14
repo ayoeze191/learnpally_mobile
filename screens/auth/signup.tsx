@@ -24,7 +24,7 @@ import {useAuth} from '../../content/AuthContext';
 const Signup = () => {
   const navigate = useNavigation();
   const mixpanel = useMixpanel();
-  const {nonAuthAxios, authAxios} = useAxios();
+  const {nonAuthAxios} = useAxios();
   const globalLoader = useGlobalLoader();
 
   const auth = useAuth();
@@ -234,7 +234,7 @@ const Signup = () => {
             </Text>
           </Pressable>
         </View>
-        <Text className="absolute bottom-8 text-center text-xs text-[#989898] max-w-sm font-dmsans">
+        <Text className="text-center text-xs text-[#989898] max-w-sm font-dmsans mt-10">
           Practicing for 18 minutes a day for more than a year makes you better
           than 95% of everyone in the world in that discipline.
         </Text>

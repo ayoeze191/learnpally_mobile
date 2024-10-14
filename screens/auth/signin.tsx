@@ -23,6 +23,7 @@ import {GoogleSignin} from '@react-native-google-signin/google-signin';
 import gAuth from '@react-native-firebase/auth';
 import {appleAuth} from '@invertase/react-native-apple-authentication';
 import useGlobalLoader from '../../state/globalLoader';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 GoogleSignin.configure({
   webClientId:
@@ -31,6 +32,7 @@ GoogleSignin.configure({
 
 const Signin = () => {
   const {authAxios, nonAuthAxios} = useAxios();
+  const {top, bottom} = useSafeAreaInsets();
 
   const globalLoader = useGlobalLoader();
   const [loading, setLoading] = useState(false);
@@ -193,9 +195,13 @@ const Signin = () => {
   }, []);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View
+      style={{
+        ...styles.container,
+        marginTop: top,
+      }}>
       <ScrollView
-        style={styles.scrollView}
+        style={{...styles.scrollView}}
         contentContainerStyle={{
           flex: 1,
         }}>
@@ -273,7 +279,7 @@ const Signin = () => {
           </Pressable>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 
