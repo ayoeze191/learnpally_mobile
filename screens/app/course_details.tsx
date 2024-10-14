@@ -366,13 +366,10 @@ const CourseDetails = ({route}) => {
             ) : (
               <>
                 <Text className="font-dmsans text-base font-normal text-black">
-                  Price
+                  Price (Instalment available)
                 </Text>
                 <Text className="font-dmsans text-base text-[#744F87] font-bold">
-                  N{numberWithCommas(selectedCourse?.price)}/
-                  {selectedCourse?.paymentMethod === 'ONE_TIME'
-                    ? 'One Time'
-                    : 'month'}
+                  N{numberWithCommas(selectedCourse?.price)}
                 </Text>
               </>
             )}
