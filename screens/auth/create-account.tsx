@@ -29,6 +29,7 @@ interface FromData {
   gender: string;
   phoneNumber: string;
   countryOfResidence: string;
+  referralCode: string;
 }
 
 const CreateAccount = ({route}) => {
@@ -46,6 +47,7 @@ const CreateAccount = ({route}) => {
       gender: user?.gender || '',
       phoneNumber: user?.phoneNumber || '',
       countryOfResidence: 'Nigeria',
+      referralCode: '',
     },
     validationSchema: yup.object().shape({
       email: yup.string(),
@@ -154,6 +156,15 @@ const CreateAccount = ({route}) => {
               value={form.values.phoneNumber}
               onChangeText={text => form.setFieldValue('phoneNumber', text)}
               error={form.touched.phoneNumber && form.errors.phoneNumber}
+            />
+          </View>
+
+          <View className="mt-4">
+            <UITextInput
+              label="Referral Code"
+              placeholder="e.g FAAxxLPyy"
+              value={form.values.referralCode}
+              onChangeText={text => form.setFieldValue('referralCode', text)}
             />
           </View>
 

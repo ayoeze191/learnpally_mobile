@@ -22,6 +22,7 @@ import useMixpanel from '../../hooks/useMixpanel';
 import auth from '@react-native-firebase/auth';
 import Animated from 'react-native-reanimated';
 import lodash from 'lodash';
+import { UserUp20 } from '../../assets/svgs/design/user-up';
 
 type Rating = 'angry' | 'sad' | 'neutral' | 'happy' | 'in-love' | null;
 
@@ -114,6 +115,9 @@ const NewProfile = () => {
 
   const savePersonality = async (p: string) => {
     try {
+      mixpanel.track('Profile: Personality selected', {
+        personality: p,
+      });
       const req = await authAxios?.patch('/v1/user/profile', {
         personality: p,
       });
@@ -185,9 +189,6 @@ const NewProfile = () => {
                   }`}
                   key={p.title}
                   onTouchEnd={() => {
-                    mixpanel.track('Profile: Personality selected', {
-                      personality: p.title,
-                    });
                     setPersonality(p.title);
                     debounceSavePersonality(p.title);
                   }}
@@ -308,6 +309,20 @@ const NewProfile = () => {
                 <Icon.ChevronRight fill="#744f87" />
               </View>
             </Pressable> */}
+            <View className="bg-[#ECE4EF] my-3 h-[1px]" />
+            <Pressable
+              className="flex-row items-center justify-between"
+              onPress={() => navigation.navigate('invite_users')}>
+              <View className="flex-row items-center">
+                <UserUp20 />
+                <Text className="font-dmsans text-base text-[#0A121A] ml-4">
+                  Invite Users
+                </Text>
+              </View>
+              <View>
+                <Icon.ChevronRight fill="#744f87" />
+              </View>
+            </Pressable>
           </View>
         </View>
 

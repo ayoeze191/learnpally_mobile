@@ -43,7 +43,7 @@ const ForgetPassword = () => {
     } catch (err: any) {
       const messageError = err?.response?.data?.data?.message;
       CustomToasterHelper.show({
-        text: messageError || 'Something went wrong',
+        text: messageError || 'Something went wrong, please try again',
         title: 'Error',
       });
       setLoading(false);
