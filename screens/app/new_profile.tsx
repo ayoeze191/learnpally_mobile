@@ -139,6 +139,9 @@ const NewProfile = () => {
   const saveImage = async () => {
     setSavingImage(true);
     try {
+      mixpanel.track('Profile: Confirm profile image clicked', {
+        image: selectedImage,
+      });
       const req = await authAxios?.patch('/v1/user/profile', {
         profileImage: selectedImage,
       });
@@ -256,7 +259,10 @@ const NewProfile = () => {
               ) : (
                 <Pressable
                   className="w-[60] h-[60] p-[5] rounded-full bg-[#744F87] flex items-center justify-center"
-                  onPress={() => profileImageSheetRef.current?.open()}>
+                  onPress={() => {
+                    mixpanel.track('Profile: Edit profile image clicked');
+                    profileImageSheetRef.current?.open();
+                  }}>
                   {authState.user?.firstName && (
                     <Text className="text-white text-lg font-bold">
                       {authState.user?.firstName.charAt(0)}
@@ -569,7 +575,10 @@ const NewProfile = () => {
             />
             <Pressable
               className="mt-4"
-              onPress={() => profileImageSheetRef.current?.close()}>
+              onPress={() => {
+                mixpanel.track('Profile: Profile Image Back button clicked');
+                profileImageSheetRef.current?.close();
+              }}>
               <Text className="text-center font-dmsans font-bold py-2 px-4">
                 Back
               </Text>
