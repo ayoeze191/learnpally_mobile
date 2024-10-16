@@ -961,6 +961,8 @@ PODS:
     - React-Core
   - react-native-clarity (2.3.0):
     - React-Core
+  - react-native-color-matrix-image-filters (7.0.1):
+    - React-Core
   - react-native-create-thumbnail (2.0.0):
     - React-Core
   - react-native-encrypted-storage (4.0.3):
@@ -1255,6 +1257,7 @@ DEPENDENCIES:
   - React-Mapbuffer (from `../node_modules/react-native/ReactCommon`)
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
   - react-native-clarity (from `../node_modules/react-native-clarity`)
+  - react-native-color-matrix-image-filters (from `../node_modules/react-native-color-matrix-image-filters`)
   - react-native-create-thumbnail (from `../node_modules/react-native-create-thumbnail`)
   - react-native-encrypted-storage (from `../node_modules/react-native-encrypted-storage`)
   - "react-native-keep-awake (from `../node_modules/@sayem314/react-native-keep-awake`)"
@@ -1388,6 +1391,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-community/blur"
   react-native-clarity:
     :path: "../node_modules/react-native-clarity"
+  react-native-color-matrix-image-filters:
+    :path: "../node_modules/react-native-color-matrix-image-filters"
   react-native-create-thumbnail:
     :path: "../node_modules/react-native-create-thumbnail"
   react-native-encrypted-storage:
@@ -1528,6 +1533,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 114be72666d7e3e317c1a36fb566cd3ad712fcc8
   react-native-blur: 47e58827b91dcfa4ab6567c5745d0c0ab46fe203
   react-native-clarity: 50b64d982dab3a514d962599991031f1037d4482
+  react-native-color-matrix-image-filters: 3947fbb896d337f5c461ac540b8d2f47f66b474a
   react-native-create-thumbnail: ab55d24aea01723cf386f18b0b542aabb1982f27
   react-native-encrypted-storage: db300a3f2f0aba1e818417c1c0a6be549038deb7
   react-native-keep-awake: a15b33cd9b94a2da9b0a1c50ac64ac2391d3e330

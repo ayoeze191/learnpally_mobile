@@ -42,6 +42,7 @@
     "react-native-circular-progress-indicator": "^4.4.2",
     "react-native-clarity": "^2.2.1",
     "react-native-collapsible": "^1.6.1",
+    "react-native-color-matrix-image-filters": "^7.0.1",
     "react-native-create-thumbnail": "^2.0.0",
     "react-native-customizable-toast": "^0.2.1",
     "react-native-device-info": "^11.1.0",

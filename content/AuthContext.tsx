@@ -44,7 +44,7 @@ interface User {
   phoneNumber: string;
   nameOnCertificate: string;
   gender: string;
-  profileImage: string;
+  profileImage?: string;
   favoriteCourses: string[];
   personality: string;
 }

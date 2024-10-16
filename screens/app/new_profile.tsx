@@ -22,7 +22,10 @@ import useMixpanel from '../../hooks/useMixpanel';
 import auth from '@react-native-firebase/auth';
 import Animated from 'react-native-reanimated';
 import lodash from 'lodash';
-import { UserUp20 } from '../../assets/svgs/design/user-up';
+import {UserUp20} from '../../assets/svgs/design/user-up';
+import PROFILE_IMAGES from '../../utils/profile_image';
+import {Grayscale} from 'react-native-color-matrix-image-filters';
+import {ProfileEdit} from '../../assets/svgs/design/profile_edit';
 
 type Rating = 'angry' | 'sad' | 'neutral' | 'happy' | 'in-love' | null;
 
@@ -62,8 +65,11 @@ const NewProfile = () => {
   const profileStore = useProfileStore();
   const mixpanel = useMixpanel();
   const {width} = useWindowDimensions();
+  const [savingImage, setSavingImage] = useState(false);
+  const [selectedImage, setSelectedImage] = useState('');
 
   const sheetRef = useRef<BottomSheetMethods>(null);
+  const profileImageSheetRef = useRef<BottomSheetMethods>(null);
 
   const [personality, setPersonality] = useState(
     authState.user?.personality || '',
@@ -128,7 +134,23 @@ const NewProfile = () => {
     }
   };
 
-  const debounceSavePersonality = lodash.debounce(savePersonality, 3000);
+  // const debounceSavePersonality = lodash.debounce(savePersonality, 3000);
+
+  const saveImage = async () => {
+    setSavingImage(true);
+    try {
+      const req = await authAxios?.patch('/v1/user/profile', {
+        profileImage: selectedImage,
+      });
+      const user = req?.data?.data?.user;
+      setUser(user);
+      setSavingImage(false);
+      profileImageSheetRef.current?.close();
+    } catch (error) {
+      setSavingImage(false);
+      console.log('error', error);
+    }
+  };
 
   return (
     <View className="bg-[#FAFAFA] flex-1">
@@ -138,6 +160,11 @@ const NewProfile = () => {
           paddingBottom: 32 + bottom,
         }}>
         <Pressable
+          style={{
+            borderBottomColor: '#51545C',
+            paddingBottom: 16,
+            borderBottomWidth: 0.2,
+          }}
           className="items-center justify-between mt-5 flex-row px-4"
           onPress={() => navigation.goBack()}>
           <View>
@@ -150,7 +177,7 @@ const NewProfile = () => {
         </Pressable>
 
         <View className="mt-8 items-center flex-col justify-center">
-          <View>
+          {/* <View>
             <Pressable
               className="bg-[#8A5FA2] h-[48px] px-3 flex-row items-center justify-center gap-x-2 rounded-lg"
               onPress={() => setPersonalityListIsOpen(!personalityListIsOpen)}>
@@ -211,24 +238,32 @@ const NewProfile = () => {
                 </Pressable>
               ))}
             </ScrollView>
-          )}
+          )} */}
 
-          <View className="mt-4">
-            <View className="border-2 border-[#744F87] rounded-full">
+          <View className="mt-4 relative">
+            <View className="rounded-full">
               {authState.user?.profileImage ? (
-                <Image
-                  source={{uri: authState.user?.profileImage}}
-                  resizeMode="cover"
-                  className="w-[60] h-[60] p-[5] rounded-full "
-                />
+                <Pressable onPress={() => profileImageSheetRef.current?.open()}>
+                  <View className="absolute z-10 right-[-5] bottom-[-5]">
+                    <ProfileEdit />
+                  </View>
+                  <Image
+                    source={{uri: authState.user?.profileImage}}
+                    resizeMode="cover"
+                    className="w-[60] h-[60] p-[5] rounded-full"
+                  />
+                </Pressable>
               ) : (
-                <View>
+                <Pressable
+                  className="w-[60] h-[60] p-[5] rounded-full bg-[#744F87] flex items-center justify-center"
+                  onPress={() => profileImageSheetRef.current?.open()}>
                   {authState.user?.firstName && (
-                    <Text className="text-white text-xs font-bold">
+                    <Text className="text-white text-lg font-bold">
                       {authState.user?.firstName.charAt(0)}
+                      {authState.user?.lastName.charAt(0)}
                     </Text>
                   )}
-                </View>
+                </Pressable>
               )}
             </View>
           </View>
@@ -469,6 +504,78 @@ const NewProfile = () => {
             />
           </View>
         </KeyboardAwareScrollView>
+      </BottomSheet>
+
+      <BottomSheet
+        ref={profileImageSheetRef}
+        height={'95%'}
+        style={{
+          backgroundColor: '#FAFAFA',
+          padding: 20,
+          borderRadius: 16,
+        }}>
+        <ScrollView>
+          <Text className="font-dmsans text-xs text-[#3D3D3D]">
+            Pick out your preferred look
+          </Text>
+          <Text className="font-dmsans text-[#744F87] text-xl font-bold">
+            Select an Avatar
+          </Text>
+          <View
+            className="flex-row items-center flex-wrap mt-12"
+            style={{
+              rowGap: 58,
+            }}>
+            {PROFILE_IMAGES.map((image, index) => (
+              <Pressable
+                key={index}
+                style={{
+                  flexBasis: '33.333%',
+                }}
+                onPress={() => {
+                  setSelectedImage(image);
+                }}>
+                <Grayscale
+                  amount={selectedImage === image ? 0 : 1}
+                  style={{
+                    borderRadius: 10000,
+                    borderWidth: 3,
+                    width: 110,
+                    height: 110,
+                    borderColor:
+                      selectedImage === image ? '#744F87' : '#fafafa',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}>
+                  <Image
+                    source={{uri: image}}
+                    resizeMode="cover"
+                    style={{
+                      width: 95,
+                      height: 95,
+                      borderRadius: 1000,
+                      flexShrink: 0,
+                    }}
+                  />
+                </Grayscale>
+              </Pressable>
+            ))}
+          </View>
+          <View className="mt-14 mb-10">
+            <PrimaryButton
+              title="Confirm"
+              onPress={saveImage}
+              loading={savingImage}
+            />
+            <Pressable
+              className="mt-4"
+              onPress={() => profileImageSheetRef.current?.close()}>
+              <Text className="text-center font-dmsans font-bold py-2 px-4">
+                Back
+              </Text>
+            </Pressable>
+          </View>
+        </ScrollView>
       </BottomSheet>
     </View>
   );
