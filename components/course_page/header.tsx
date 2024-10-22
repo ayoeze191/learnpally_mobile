@@ -54,9 +54,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
           authAxios: authAxios,
         });
         setConfig(configReq);
-        if (configReq?.homepage_banner_title && enrollmentC.length === 0) {
-          setIsBannerOpen(true);
-        }
+        setIsBannerOpen(true);
         setEnrollmentCourse(enrollmentC);
         courseStore.setCourseOverview(enrollmentC);
         globalLoader.set(false);
@@ -122,15 +120,15 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
                     <Image
                       source={{uri: authState.user?.profileImage}}
                       resizeMode="cover"
-                      className="w-[50] h-[50] p-[5] rounded-full "
+                      className="w-[50] h-[50] p-[5] rounded-full"
                     />
                   </View>
                 ) : (
-                  // TODO: Change the text to the user's initials and style it
-                  <View>
+                  <View className="absolute w-[50] h-[50] p-[5] rounded-full bg-[#744F87] flex items-center justify-center">
                     {authState.user?.firstName && (
-                      <Text className="text-white text-xs font-bold">
+                      <Text className="text-white text-lg font-bold">
                         {authState.user?.firstName.charAt(0)}
+                        {authState.user?.lastName.charAt(0)}
                       </Text>
                     )}
                   </View>

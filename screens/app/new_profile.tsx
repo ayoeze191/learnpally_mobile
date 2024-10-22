@@ -8,7 +8,7 @@ import {
   TextInput,
   useWindowDimensions,
 } from 'react-native';
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import React, {useCallback, useRef, useState} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Icon from '../../assets/svgs';
 import {useAuth} from '../../content/AuthContext';
@@ -20,12 +20,13 @@ import {useAxios} from '../../content/AxiosContext';
 import useProfileStore from '../../state/profileStore';
 import useMixpanel from '../../hooks/useMixpanel';
 import auth from '@react-native-firebase/auth';
-import Animated from 'react-native-reanimated';
-import lodash from 'lodash';
 import {UserUp20} from '../../assets/svgs/design/user-up';
 import PROFILE_IMAGES from '../../utils/profile_image';
 import {Grayscale} from 'react-native-color-matrix-image-filters';
 import {ProfileEdit} from '../../assets/svgs/design/profile_edit';
+import {TouchableOpacity} from 'react-native-gesture-handler';
+import {Copy16, Copy24} from '../../assets/svgs/design/copy';
+import Clipboard from '@react-native-clipboard/clipboard';
 
 type Rating = 'angry' | 'sad' | 'neutral' | 'happy' | 'in-love' | null;
 
@@ -90,6 +91,11 @@ const NewProfile = () => {
       }
     }, []),
   );
+
+  const copyToClipboard = () => {
+    mixpanel.track('Profile: Copied Referral Code');
+    Clipboard.setString(profileStore.referralCode);
+  };
 
   const giveFeedback = () => {
     sheetRef.current?.close();
@@ -179,7 +185,7 @@ const NewProfile = () => {
           <View />
         </Pressable>
 
-        <View className="mt-8 items-center flex-col justify-center">
+        <View className="items-center flex-col justify-center">
           {/* <View>
             <Pressable
               className="bg-[#8A5FA2] h-[48px] px-3 flex-row items-center justify-center gap-x-2 rounded-lg"
@@ -244,12 +250,12 @@ const NewProfile = () => {
           )} */}
 
           <View className="mt-4 relative">
-            <View className="rounded-full">
+            <View className="rounded-full relative">
+              <View className="absolute z-10 right-[-5] bottom-[-5]">
+                <ProfileEdit />
+              </View>
               {authState.user?.profileImage ? (
                 <Pressable onPress={() => profileImageSheetRef.current?.open()}>
-                  <View className="absolute z-10 right-[-5] bottom-[-5]">
-                    <ProfileEdit />
-                  </View>
                   <Image
                     source={{uri: authState.user?.profileImage}}
                     resizeMode="cover"
@@ -276,7 +282,27 @@ const NewProfile = () => {
           <Text className="mt-3 text-[#744F87] font-dmsans font-bold text-xl">
             {authState.user?.lastName} {authState.user?.firstName}
           </Text>
-          <View className="mt-3 flex-row items-center justify-center gap-x-3">
+          <View className="mt-4">
+            <View className="flex-row items-center justify-between border border-[#EDEEF4] rounded-lg overflow-hidden">
+              <View className="px-3 pt-2 pb-1 w-[150px] mr-1">
+                <Text className="font-dmsans text-[10] text-[#51545C]">
+                  Referral code
+                </Text>
+                <Text className="font-dmsans text-base text-[#744F87] font-bold">
+                  {profileStore.referralCode}
+                </Text>
+              </View>
+              <TouchableOpacity
+                onPress={copyToClipboard}
+                className="flex-shrink-0 bg-[#744F87] flex-row py-3 px-2 flex-1 justify-center items-center rounded-tr-lg rounded-br-lg">
+                <Text className="font-dmsans text-xs font-bold text-[#D0D1DA] mr-2">
+                  Copy
+                </Text>
+                <Copy16 fill="#D0D1DA" />
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View className="mt-4 flex-row items-center justify-center gap-x-3">
             {/* <View className="bg-[#ECE4EF] rounded-lg p-2 flex-row gap-x-1 items-center justify-center">
               <Icon.Enroll />
               <Text className="font-dmsans text-sm">
@@ -336,7 +362,7 @@ const NewProfile = () => {
                 <Icon.ChevronRight fill="#744f87" />
               </View>
             </Pressable> */}
-            {/* <View className="bg-[#ECE4EF] my-3 h-[1px]" />
+            <View className="bg-[#ECE4EF] my-3 h-[1px]" />
             <Pressable
               className="flex-row items-center justify-between"
               onPress={() => navigation.navigate('manage_subscription')}>
@@ -349,7 +375,7 @@ const NewProfile = () => {
               <View>
                 <Icon.ChevronRight fill="#744f87" />
               </View>
-            </Pressable> */}
+            </Pressable>
             <View className="bg-[#ECE4EF] my-3 h-[1px]" />
             <Pressable
               className="flex-row items-center justify-between"
