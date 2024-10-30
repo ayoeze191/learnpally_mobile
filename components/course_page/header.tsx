@@ -16,7 +16,8 @@ import useCourseStore from '../../state/courseStore';
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
     const req = await authAxios.get('/v1/enrollment/overview');
-    return req.data.data;
+    console.log(req.data.data);
+    return req.data.data.filter(c => c.certificateDownloaded === false);
   } catch (error) {
     throw new Error(error);
   }
@@ -167,7 +168,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
       {enrollmentCourse.length > 0 && (
         <View className="mt-4">
           <Text className="text-[#2F2037] font-normal mb-2 text-lg font-dmsans px-4">
-            Ongoing Lessons
+            In Progress
           </Text>
           <CourseList
             enrolledCourse={enrollmentCourse}

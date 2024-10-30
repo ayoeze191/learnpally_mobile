@@ -363,7 +363,7 @@ const NewProfile = () => {
               </View>
             </Pressable> */}
             <View className="bg-[#ECE4EF] my-3 h-[1px]" />
-            <Pressable
+            {/* <Pressable
               className="flex-row items-center justify-between"
               onPress={() => navigation.navigate('manage_subscription')}>
               <View className="flex-row items-center">
@@ -375,8 +375,8 @@ const NewProfile = () => {
               <View>
                 <Icon.ChevronRight fill="#744f87" />
               </View>
-            </Pressable>
-            <View className="bg-[#ECE4EF] my-3 h-[1px]" />
+            </Pressable> */}
+            {/* <View className="bg-[#ECE4EF] my-3 h-[1px]" /> */}
             <Pressable
               className="flex-row items-center justify-between"
               onPress={() => navigation.navigate('invite_users')}>

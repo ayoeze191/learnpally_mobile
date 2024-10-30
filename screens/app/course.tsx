@@ -11,6 +11,7 @@ import AppUpdate from '../../components/AppUpdate';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import OtherCourse from '../../components/course_page/course_view/other_course';
 import STORAGE from '../../storage';
+import useProfileStore from '../../state/profileStore';
 
 const {width} = Dimensions.get('window');
 
@@ -38,6 +39,7 @@ const CoursesScreen = ({navigation}) => {
   const courseStore = useCourseStore(state => state);
   const {top, bottom} = useSafeAreaInsets();
 
+  const profileStore = useProfileStore();
   const openCourse = async (course, playVideo) => {
     const courseData = await STORAGE.NON_SECURE.getObject(
       `course_${course._id}`,
@@ -113,6 +115,7 @@ const CoursesScreen = ({navigation}) => {
           console.log(error.response);
         }
       };
+      profileStore.getProfile(authAxios!);
       fetchCourses();
       getEnrollmentInfos();
     }, []),
@@ -137,7 +140,7 @@ const CoursesScreen = ({navigation}) => {
           />
           <View className="">
             <Text className="text-[#2F2037] font-normal text-lg font-dmsans px-4">
-              Popular Classes
+              Popular Courses
             </Text>
             <FlatList
               horizontal
@@ -212,7 +215,7 @@ const CoursesScreen = ({navigation}) => {
           </View>
           <View className="mt-8">
             <Text className="text-[#4E4E4E] font-medium text-[20px] font-dmsans px-4">
-              Others courses
+              More Courses
             </Text>
             <View className="">
               <FlatList

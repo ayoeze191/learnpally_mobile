@@ -15,11 +15,13 @@ import Share from 'react-native-share';
 import {SpeakerXMarkIcon, SpeakerWaveIcon} from 'react-native-heroicons/solid';
 import useMixpanel from '../../hooks/useMixpanel';
 import {numberWithCommas} from '../../utils/helpers';
+import useProfileStore from '../../state/profileStore';
 
 const CourseDetails = ({route}) => {
   const selectedCourse = route.params.course;
   const enrolledCourse = route.params.enrolled;
   const autoplayVideo = route.params.autoplayVideo || false;
+  const profileStore = useProfileStore();
 
   const {authAxios} = useAxios();
   const navigation = useNavigation();
@@ -77,10 +79,11 @@ const CourseDetails = ({route}) => {
     mixpanel.track('Shared Course', {
       course: selectedCourse.title,
     });
+
     const shareOptions = {
       title: 'Learning on Learnpally',
-      message: `I'm learning ${selectedCourse.title} on Learnpally, join me`,
-      url: 'https://learnpally.com/',
+      message: `I'm starting my tech career journey on Learnpally. Want to join me? (https://www.learnpally.com). Use my referral code: ${profileStore.referralCode} Let's learn together!`,
+      url: 'https://www.learnpally.com/',
     };
     Share.open(shareOptions)
       .then(res => {
@@ -365,7 +368,7 @@ const CourseDetails = ({route}) => {
               <></>
             ) : (
               <>
-                <Text className="font-dmsans text-base font-normal text-black">
+                <Text className="font-dmsans text-xs font-normal text-black">
                   Price (Instalment available)
                 </Text>
                 <Text className="font-dmsans text-base text-[#744F87] font-bold">
