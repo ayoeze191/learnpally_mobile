@@ -215,7 +215,7 @@ const CoursesScreen = ({navigation}) => {
           </View>
           <View className="mt-8">
             <Text className="text-[#4E4E4E] font-medium text-[20px] font-dmsans px-4">
-              More Courses
+              Topics for you
             </Text>
             <View className="">
               <FlatList

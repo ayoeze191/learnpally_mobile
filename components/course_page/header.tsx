@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
+import {Image, Linking, Pressable, StyleSheet, Text, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {useAuth} from '../../content/AuthContext';
 import {useAxios} from '../../content/AxiosContext';
@@ -16,8 +16,7 @@ import useCourseStore from '../../state/courseStore';
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
     const req = await authAxios.get('/v1/enrollment/overview');
-    console.log(req.data.data);
-    return req.data.data.filter(c => c.certificateDownloaded === false);
+    return req.data.data;
   } catch (error) {
     throw new Error(error);
   }
@@ -26,7 +25,7 @@ const getEnrollmentCourse = async ({authAxios}) => {
 const getMessage = async ({authAxios}) => {
   try {
     const req = await authAxios.post(
-      '/v1/config?key=homepage_banner_title&key=homepage_banner_description',
+      '/v1/config?key=homepage_banner_title&key=homepage_banner_description&key=homepage_banner_link',
     );
     return req.data.data;
   } catch (error) {
@@ -43,6 +42,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
   const globalLoader = useGlobalLoader();
   const [isBannerOpen, setIsBannerOpen] = React.useState(false);
   const courseStore = useCourseStore();
+  const mixpanel = useMixpanel();
 
   useEffect(() => {
     (async () => {
@@ -142,7 +142,21 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
       {config?.homepage_banner_title && isBannerOpen && (
         <>
           <View className="bg-[#FFF] h-[2] w-full" />
-          <View className="px-4 py-4">
+          <Pressable
+            className="px-4 py-4"
+            onPress={() => {
+              if (
+                config?.homepage_banner_link &&
+                config?.homepage_banner_link !== ''
+              ) {
+                mixpanel.track('Homepage Banner With Link Clicked', {
+                  link: config?.homepage_banner_link,
+                });
+                Linking.openURL(config?.homepage_banner_link);
+              } else {
+                return;
+              }
+            }}>
             <View className="bg-[#ECE4EF] pt-5 pl-5 pb-5 pr-[100] border-4 border-white rounded-lg relative">
               <Text className="text-[#4E4E4E] font-bold text-sm font-dmsans">
                 {config?.homepage_banner_title}
@@ -161,7 +175,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
                 <Megaphone />
               </View>
             </View>
-          </View>
+          </Pressable>
         </>
       )}
       <View className="bg-[#FFF] h-[2] w-full" />
@@ -171,7 +185,9 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
             In Progress
           </Text>
           <CourseList
-            enrolledCourse={enrollmentCourse}
+            enrolledCourse={enrollmentCourse.filter(
+              c => c?.course.percentage !== 100,
+            )}
             goToLearning={startLearning}
             openCoursePreview={openCoursePreview}
           />
