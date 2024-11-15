@@ -371,7 +371,7 @@ const CourseDetails = ({route}) => {
                 <Text className="font-dmsans text-xs font-normal text-black">
                   Price{' '}
                   {selectedCourse?.paymentMethod === 'ONE_TIME'
-                    ? '(Buy Course)'
+                    ? ''
                     : '(Instalment available)'}
                 </Text>
                 <Text className="font-dmsans text-base text-[#744F87] font-bold">
