@@ -1,19 +1,19 @@
-import React, {useEffect} from 'react';
-import {Image, Linking, Pressable, StyleSheet, Text, View} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import {useAuth} from '../../content/AuthContext';
-import {useAxios} from '../../content/AxiosContext';
+import React, { useEffect } from 'react';
+import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { useAuth } from '../../content/AuthContext';
+import { useAxios } from '../../content/AxiosContext';
 import Swiper from 'react-native-swiper';
 import CircularProgress from 'react-native-circular-progress-indicator';
-import {PrimaryButton} from '../Button';
+import { PrimaryButton } from '../Button';
 import useGlobalLoader from '../../state/globalLoader';
 import useMixpanel from '../../hooks/useMixpanel';
 import Icon from '../../assets/svgs';
-import {LearnpallyGradientText} from '../../assets/svgs/learnpally_gradient_text';
-import {Megaphone} from '../../assets/svgs/megaphone_img';
+import { LearnpallyGradientText } from '../../assets/svgs/learnpally_gradient_text';
+import { Megaphone } from '../../assets/svgs/megaphone_img';
 import useCourseStore from '../../state/courseStore';
 
-const getEnrollmentCourse = async ({authAxios}) => {
+const getEnrollmentCourse = async ({ authAxios }) => {
   try {
     const req = await authAxios.get('/v1/enrollment/overview');
     return req.data.data;
@@ -22,7 +22,7 @@ const getEnrollmentCourse = async ({authAxios}) => {
   }
 };
 
-const getMessage = async ({authAxios}) => {
+const getMessage = async ({ authAxios }) => {
   try {
     const req = await authAxios.post(
       '/v1/config?key=homepage_banner_title&key=homepage_banner_description&key=homepage_banner_link',
@@ -33,10 +33,10 @@ const getMessage = async ({authAxios}) => {
   }
 };
 
-export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
+export const CoursePageHeader = ({ getEnrolledCourse, openCoursePreview }) => {
   const navigation = useNavigation();
-  const {authState} = useAuth();
-  const {authAxios} = useAxios();
+  const { authState } = useAuth();
+  const { authAxios } = useAxios();
   const [enrollmentCourse, setEnrollmentCourse] = React.useState([]);
   const [config, setConfig] = React.useState({});
   const globalLoader = useGlobalLoader();
@@ -119,7 +119,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
                 {authState.user?.profileImage ? (
                   <View className="absolute">
                     <Image
-                      source={{uri: authState.user?.profileImage}}
+                      source={{ uri: authState.user?.profileImage }}
                       resizeMode="cover"
                       className="w-[50] h-[50] p-[5] rounded-full"
                     />
@@ -288,8 +288,8 @@ const CourseList = ({
                   enrolled.course.percentage === 0
                     ? 'Start Learning'
                     : enrolled.course.percentage === 100
-                    ? 'Request Certificate'
-                    : 'Continue Learning'
+                      ? 'Request Certificate'
+                      : 'Continue Learning'
                 }
                 onPress={() => {
                   mixpanel.track('Continue Learning', {

@@ -3,8 +3,7 @@ import React from 'react';
 import {ChevronLeftIcon} from 'react-native-heroicons/outline';
 import {PrimaryButton} from '../../components/Button';
 import {useAxios} from '../../content/AxiosContext';
-import Toast from 'react-native-simple-toast';
-import {CustomToasterHelper} from '../../components/CustomToastComponent';
+import Toast from 'react-native-toast-message';
 
 const Certificate = ({navigation, route}) => {
   const {authAxios} = useAxios();
@@ -18,10 +17,10 @@ const Certificate = ({navigation, route}) => {
       await authAxios?.post('/v1/course/request-certificate', {
         enrollmentId: enrolledCourseId,
       });
-      Toast.show('Certificate will be sent to your email', Toast.LONG);
-      CustomToasterHelper.show({
-        title: 'Certificate will be sent to your email',
-        text: 'Please check your email for the certificate',
+      Toast.show({
+        type: 'success',
+        text1: 'Certificate will be sent to your email',
+        visibilityTime: 3000,
       });
       navigation.navigate('Courses');
       setLoading(false);

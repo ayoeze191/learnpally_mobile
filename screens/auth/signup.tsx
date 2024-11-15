@@ -13,13 +13,15 @@ import {PrimaryButton} from '../../components/Button';
 import {OAuthButton} from '../../components/Button/OAuthButton';
 import {useNavigation} from '@react-navigation/native';
 import {useAxios} from '../../content/AxiosContext';
-import {CustomToasterHelper} from '../../components/CustomToastComponent';
 import useMixpanel from '../../hooks/useMixpanel';
 import {GoogleSignin} from '@react-native-google-signin/google-signin';
 import gAuth from '@react-native-firebase/auth';
 import {appleAuth} from '@invertase/react-native-apple-authentication';
 import useGlobalLoader from '../../state/globalLoader';
 import {useAuth} from '../../content/AuthContext';
+import {useFormik} from 'formik';
+import * as yup from 'yup';
+import Toast from 'react-native-toast-message';
 
 const Signup = () => {
   const navigate = useNavigation();
@@ -33,40 +35,50 @@ const Signup = () => {
   const [loadingApple, setLoadingApple] = useState(false);
 
   const email = useRef('');
+  const form = useFormik({
+    initialValues: {
+      email: '',
+    },
+    validationSchema: yup.object().shape({
+      email: yup.string().email().required(),
+    }),
+    onSubmit: async values => {
+      setLoading(true);
+      try {
+        await nonAuthAxios?.post('/v1/auth/onboarding/check-email', {
+          email: values.email.toLowerCase().trim(),
+        });
+        setLoading(false);
+        navigate.navigate('verify-email', {
+          email: email.current,
+        });
+      } catch (e: any) {
+        const message = e.response?.data?.data?.message;
+        if (message === 'Account already exists, finish onboarding') {
+          Toast.show({
+            type: 'error',
+            text1: 'Email already exists',
+            text2:
+              'This email is already registered. Kindly complete onboarding.',
+          });
+          navigate.navigate('email-confirmed', {
+            email: email.current,
+          });
+          return;
+        }
+        Toast.show({
+          type: 'error',
+          text1: 'Email already exists',
+          text2: e?.response?.data?.data?.message,
+        });
+        setLoading(false);
+      }
+    },
+  });
 
   const disabledOtherAuth = useMemo(() => {
     return loading || loadingGoogle || loadingApple;
   }, [loadingGoogle, loadingApple, loading]);
-
-  const handleSignup = async () => {
-    setLoading(true);
-    try {
-      await nonAuthAxios?.post('/v1/auth/onboarding/check-email', {
-        email: email.current.toLowerCase(),
-      });
-      setLoading(false);
-      navigate.navigate('verify-email', {
-        email: email.current,
-      });
-    } catch (e: any) {
-      const message = e.response?.data?.data?.message;
-      if (message === 'Account already exists, finish onboarding') {
-        CustomToasterHelper.show({
-          title: 'Account created',
-          text: 'This email is already registered. Kindly complete onboarding.',
-        });
-        navigate.navigate('email-confirmed', {
-          email: email.current,
-        });
-        return;
-      }
-      CustomToasterHelper.show({
-        title: 'Email already exists',
-        text: 'This email is already registered. Please sign in instead.',
-      });
-      setLoading(false);
-    }
-  };
 
   const toLogin = () => {
     navigate.navigate('signin');
@@ -83,16 +95,17 @@ const Signup = () => {
     } catch (error: any) {
       setLoadingGoogle(false);
       if (error.message === 'Sign in action cancelled') {
-        CustomToasterHelper.show({
-          title: 'Sign up Cancelled',
-          text: 'Sign up action cancelled',
+        Toast.show({
+          type: 'error',
+          text1: 'Error',
+          text2: 'Sign up action cancelled',
         });
         return;
       }
-
-      CustomToasterHelper.show({
-        title: 'Sign up Failed',
-        text: 'Unable to sign in',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'Unable to sign in',
       });
     }
   }
@@ -119,9 +132,10 @@ const Signup = () => {
       setLoadingApple(false);
     } catch (error) {
       setLoadingApple(false);
-      CustomToasterHelper.show({
-        title: 'Sign up Failed',
-        text: 'Unable to sign up',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'Unable to sign in',
       });
     }
   }
@@ -152,6 +166,7 @@ const Signup = () => {
           token,
           signInMethod,
         });
+        return;
       } else {
         globalLoader.toggle();
         mixpanel.identify(user._id);
@@ -187,16 +202,20 @@ const Signup = () => {
         </Text>
         <View className="mt-[30] flex-col">
           <UITextInput
-            onChangeText={text => (email.current = text)}
+            onChangeText={form.handleChange('email')}
             label="Email"
             placeholder="Enter your email"
+            error={form.touched.email && form.errors.email}
+            value={form.values.email}
+            onBlur={form.handleBlur('email')}
+            keyboardType="email-address"
           />
           <View className="mt-8">
             <PrimaryButton
               loading={loading}
               disabled={loading}
               title="Sign up with email"
-              onPress={handleSignup}
+              onPress={form.handleSubmit}
             />
           </View>
         </View>

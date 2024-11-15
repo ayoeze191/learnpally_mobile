@@ -8,24 +8,24 @@ import {
   TextInput,
   useWindowDimensions,
 } from 'react-native';
-import React, {useCallback, useRef, useState} from 'react';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import React, { useCallback, useRef, useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Icon from '../../assets/svgs';
-import {useAuth} from '../../content/AuthContext';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
-import BottomSheet, {BottomSheetMethods} from '@devvie/bottom-sheet';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
-import {PrimaryButton} from '../../components/Button';
-import {useAxios} from '../../content/AxiosContext';
+import { useAuth } from '../../content/AuthContext';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import BottomSheet, { BottomSheetMethods } from '@devvie/bottom-sheet';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { PrimaryButton } from '../../components/Button';
+import { useAxios } from '../../content/AxiosContext';
 import useProfileStore from '../../state/profileStore';
 import useMixpanel from '../../hooks/useMixpanel';
 import auth from '@react-native-firebase/auth';
-import {UserUp20} from '../../assets/svgs/design/user-up';
+import { UserUp20 } from '../../assets/svgs/design/user-up';
 import PROFILE_IMAGES from '../../utils/profile_image';
-import {Grayscale} from 'react-native-color-matrix-image-filters';
-import {ProfileEdit} from '../../assets/svgs/design/profile_edit';
-import {TouchableOpacity} from 'react-native-gesture-handler';
-import {Copy16, Copy24} from '../../assets/svgs/design/copy';
+import { Grayscale } from 'react-native-color-matrix-image-filters';
+import { ProfileEdit } from '../../assets/svgs/design/profile_edit';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Copy16, Copy24 } from '../../assets/svgs/design/copy';
 import Clipboard from '@react-native-clipboard/clipboard';
 
 type Rating = 'angry' | 'sad' | 'neutral' | 'happy' | 'in-love' | null;
@@ -59,13 +59,13 @@ const PERSONALITIES = [
 ];
 
 const NewProfile = () => {
-  const {top, bottom} = useSafeAreaInsets();
-  const {authState, setUser, logout} = useAuth();
-  const {authAxios} = useAxios();
+  const { top, bottom } = useSafeAreaInsets();
+  const { authState, setUser, logout } = useAuth();
+  const { authAxios } = useAxios();
   const navigation = useNavigation();
   const profileStore = useProfileStore();
   const mixpanel = useMixpanel();
-  const {width} = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const [savingImage, setSavingImage] = useState(false);
   const [selectedImage, setSelectedImage] = useState('');
 
@@ -257,7 +257,7 @@ const NewProfile = () => {
               {authState.user?.profileImage ? (
                 <Pressable onPress={() => profileImageSheetRef.current?.open()}>
                   <Image
-                    source={{uri: authState.user?.profileImage}}
+                    source={{ uri: authState.user?.profileImage }}
                     resizeMode="cover"
                     className="w-[60] h-[60] p-[5] rounded-full"
                   />
@@ -285,7 +285,7 @@ const NewProfile = () => {
           <View className="mt-4">
             <View className="flex-row items-center justify-between border border-[#EDEEF4] rounded-lg overflow-hidden">
               <View className="px-3 pt-2 pb-1 w-[150px] mr-1">
-                <Text className="font-dmsans text-[10] text-[#51545C]">
+                <Text className="font-dmsans text-[10px] text-[#51545C]">
                   Referral code
                 </Text>
                 <Text className="font-dmsans text-base text-[#744F87] font-bold">
@@ -311,7 +311,7 @@ const NewProfile = () => {
             </View> */}
             <View className="bg-[#FFF] rounded-lg p-2 border-[#DCD3E5] flex-row gap-x-1 items-center justify-center">
               <Icon.Coin />
-              <Text className="font-dmsans text-sm">
+              <Text className="font-dmsans text-sm text-black">
                 {profileStore.totalPoints} points
               </Text>
             </View>
@@ -580,7 +580,7 @@ const NewProfile = () => {
                     alignItems: 'center',
                   }}>
                   <Image
-                    source={{uri: image}}
+                    source={{ uri: image }}
                     resizeMode="cover"
                     style={{
                       width: 95,
@@ -618,14 +618,14 @@ const NewProfile = () => {
 
 export default NewProfile;
 
-const FeedbackOption = ({icon, isActive, onPress}) => {
+const FeedbackOption = ({ icon, isActive, onPress }) => {
   return (
     <Pressable
       onPress={onPress}
       className={`items-center justify-center rounded-lg mr-1
           ${isActive ? 'bg-[#ECE4EF] border-[#8A5FA2]' : 'border-[#E1E2E9]'}
         `}
-      style={{height: 60, width: 60, borderWidth: 0.6}}>
+      style={{ height: 60, width: 60, borderWidth: 0.6 }}>
       {icon}
     </Pressable>
   );

@@ -12,7 +12,6 @@ import {useAuth} from '../../../content/AuthContext';
 import Icon from '../../../assets/svgs';
 import {useNavigation} from '@react-navigation/native';
 import {useAxios} from '../../../content/AxiosContext';
-import {CustomToasterHelper} from '../../../components/CustomToastComponent';
 import useMixpanel from '../../../hooks/useMixpanel';
 import InviteFriendImage from '../../../assets/images/profile/invite_friends.png';
 import {Copy24} from '../../../assets/svgs/design/copy';

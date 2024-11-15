@@ -17,7 +17,7 @@ import useMixpanel from '../../hooks/useMixpanel';
 import {useNavigation} from '@react-navigation/native';
 
 import OTPInputView from '@twotalltotems/react-native-otp-input';
-import {CustomToasterHelper} from '../../components/CustomToastComponent';
+import Toast from 'react-native-toast-message';
 
 const VerifyEmail = ({navigation, route}) => {
   const email = route.params.email;
@@ -67,9 +67,10 @@ const VerifyEmail = ({navigation, route}) => {
       // auth.login(loginData.token, user);
     } catch (error: any) {
       console.log(error.response?.data?.data?.message);
-      CustomToasterHelper.show({
-        title: 'Error',
-        text: error.response?.data?.data?.message || 'An error occurred',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: error.response?.data?.data?.message || 'An error occurred',
       });
       setLoading(false);
     }
@@ -81,9 +82,10 @@ const VerifyEmail = ({navigation, route}) => {
         email,
       });
 
-      CustomToasterHelper.show({
-        title: 'Token sent',
-        text: 'We have sent a new token to your email',
+      Toast.show({
+        type: 'success',
+        text1: 'Success',
+        text2: 'Token sent successfully',
       });
 
       setTimer(50);
@@ -94,9 +96,10 @@ const VerifyEmail = ({navigation, route}) => {
           email,
         });
       } else {
-        CustomToasterHelper.show({
-          title: 'Error',
-          text: 'An error occurred while sending token, please try again',
+        Toast.show({
+          type: 'error',
+          text1: 'Error',
+          text2: error.response?.data?.data?.message || 'An error occurred',
         });
       }
     }

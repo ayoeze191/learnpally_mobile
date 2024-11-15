@@ -7,7 +7,7 @@ import Tabs from '../../components/Tab/Tabs';
 import Animated from 'react-native-reanimated';
 import useGlobalLoader from '../../state/globalLoader';
 import {useAxios} from '../../content/AxiosContext';
-import {CustomToasterHelper} from '../../components/CustomToastComponent';
+import Toast from 'react-native-toast-message';
 import {useNavigation} from '@react-navigation/native';
 import {PrimaryButton} from '../../components/Button';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -55,11 +55,11 @@ const CourseDetails = ({route}) => {
       setEnrollingInCourse(false);
       globalLoader.set(false);
     } catch (error) {
-      CustomToasterHelper.show({
-        title: 'Error',
-        text: error?.response.data.data.message || 'An error occurred',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: error?.response.data.data.message || 'An error occurred',
       });
-
       setEnrollingInCourse(false);
       globalLoader.set(false);
     }
@@ -369,7 +369,10 @@ const CourseDetails = ({route}) => {
             ) : (
               <>
                 <Text className="font-dmsans text-xs font-normal text-black">
-                  Price (Instalment available)
+                  Price{' '}
+                  {selectedCourse?.paymentMethod === 'ONE_TIME'
+                    ? '(Buy Course)'
+                    : '(Instalment available)'}
                 </Text>
                 <Text className="font-dmsans text-base text-[#744F87] font-bold">
                   N{numberWithCommas(selectedCourse?.price)}

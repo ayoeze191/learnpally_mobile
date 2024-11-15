@@ -7,7 +7,7 @@ import {useNavigation} from '@react-navigation/native';
 import {ChevronLeftIcon} from 'react-native-heroicons/outline';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {useAxios} from '../../content/AxiosContext';
-import {CustomToasterHelper} from '../../components/CustomToastComponent';
+import Toast from 'react-native-toast-message';
 
 const SetPassword = ({route}) => {
   const navigate = useNavigation();
@@ -40,14 +40,16 @@ const SetPassword = ({route}) => {
       const {user, token} = loginData;
 
       setLoading(false);
-      navigate.navigate('account-created', {
-        user,
-        token: token,
+      Toast.show({
+        type: 'success',
+        text1: 'Success',
+        text2: 'Account created successfully',
       });
     } catch (error) {
-      CustomToasterHelper.show({
-        title: 'Error',
-        text: 'An error occurred, please try again',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'An error occurred, please try again',
       });
       setLoading(false);
     }

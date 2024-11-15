@@ -1,19 +1,19 @@
-import React, {useState} from 'react';
-import {Dimensions, FlatList, Image, Pressable, Text, View} from 'react-native';
-import {ScrollView} from 'react-native-gesture-handler';
-import {useAxios} from '../../content/AxiosContext';
+import React, { useState } from 'react';
+import { Dimensions, FlatList, Image, Pressable, Text, View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
+import { useAxios } from '../../content/AxiosContext';
 import useCourseStore from '../../state/courseStore';
 import useGlobalLoader from '../../state/globalLoader';
-import {useFocusEffect} from '@react-navigation/native';
-import {CoursePageHeader} from '../../components/course_page/header';
+import { useFocusEffect } from '@react-navigation/native';
+import { CoursePageHeader } from '../../components/course_page/header';
 import PopularCourse from '../../components/course_page/course_view/popular_course';
 import AppUpdate from '../../components/AppUpdate';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import OtherCourse from '../../components/course_page/course_view/other_course';
 import STORAGE from '../../storage';
 import useProfileStore from '../../state/profileStore';
 
-const {width} = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
 const getCourse = async authAxios => {
   try {
@@ -33,11 +33,11 @@ const getEnrollmentInfo = async authAxios => {
   }
 };
 
-const CoursesScreen = ({navigation}) => {
+const CoursesScreen = ({ navigation }) => {
   const [enrolledCourses, setEnrolledCourses] = useState([]);
-  const {authAxios} = useAxios();
+  const { authAxios } = useAxios();
   const courseStore = useCourseStore(state => state);
-  const {top, bottom} = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
 
   const profileStore = useProfileStore();
   const openCourse = async (course, playVideo) => {
@@ -140,6 +140,34 @@ const CoursesScreen = ({navigation}) => {
           />
           <View className="">
             <Text className="text-[#2F2037] font-normal text-lg font-dmsans px-4">
+              Hot Courses 🔥
+            </Text>
+            <FlatList
+              horizontal
+              className=""
+              keyExtractor={item => item._id}
+              data={courseStore.hotCourses}
+              contentContainerStyle={{
+                paddingHorizontal: 16,
+                paddingVertical: 10,
+                marginTop: 2,
+              }}
+              snapToAlignment="start"
+              decelerationRate={'fast'}
+              snapToInterval={width - 38}
+              showsHorizontalScrollIndicator={false}
+              renderItem={({ item }) => (
+                <PopularCourse
+                  course={item}
+                  key={item._id}
+                  openCourse={openCourse}
+                  isHotCourse={true}
+                />
+              )}
+            />
+          </View>
+          <View className="">
+            <Text className="text-[#2F2037] font-normal text-lg font-dmsans px-4">
               Popular Courses
             </Text>
             <FlatList
@@ -156,7 +184,7 @@ const CoursesScreen = ({navigation}) => {
               decelerationRate={'fast'}
               snapToInterval={width - 38}
               showsHorizontalScrollIndicator={false}
-              renderItem={({item}) => (
+              renderItem={({ item }) => (
                 <PopularCourse
                   course={item}
                   key={item._id}
@@ -179,12 +207,12 @@ const CoursesScreen = ({navigation}) => {
                   marginTop: 12,
                 }}
                 showsHorizontalScrollIndicator={false}
-                renderItem={({item}) => (
+                renderItem={({ item }) => (
                   <Pressable
                     onPress={() => openCourse(item)}
                     className="rounded-lg border border-[#E1E2E9] p-2 bg-white flex-row flex-1 mb-4">
                     <Image
-                      source={{uri: item.image}}
+                      source={{ uri: item.image }}
                       resizeMode="cover"
                       className="w-[96] h-[100] rounded-md mr-4"
                     />
@@ -194,8 +222,8 @@ const CoursesScreen = ({navigation}) => {
                       </Text>
                       <View className="flex-row mt-2">
                         <Image
-                          source={{uri: item.organization?.logo}}
-                          style={{width: 16, height: 16, marginRight: 4}}
+                          source={{ uri: item.organization?.logo }}
+                          style={{ width: 16, height: 16, marginRight: 4 }}
                           resizeMode="contain"
                         />
                         <Text className="font-dmsans text-[#989898] text-xs font-normal">
@@ -228,7 +256,7 @@ const CoursesScreen = ({navigation}) => {
                 }}
                 showsHorizontalScrollIndicator={false}
                 showsVerticalScrollIndicator={false}
-                renderItem={({item}) => (
+                renderItem={({ item }) => (
                   <OtherCourse
                     course={item}
                     key={item._id}

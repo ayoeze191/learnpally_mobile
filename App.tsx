@@ -9,7 +9,8 @@ import {AxiosProvider} from './content/AxiosContext';
 // import PaymentModal from './components/Payment';
 import GlobalLoader from './components/GlobalLoader';
 import {Platform} from 'react-native';
-import {CustomToaster} from './components/CustomToastComponent';
+
+import Toast from 'react-native-toast-message';
 
 const clarityConfig = {
   logLevel: LogLevel.Verbose,
@@ -29,7 +30,7 @@ function App(): React.JSX.Element {
           <AxiosProvider>
             <NavigationIndex />
             <GlobalLoader />
-            <CustomToaster useSafeArea={true} displayFromBottom={true} />
+            <Toast />
           </AxiosProvider>
         </AuthProvider>
       </ToastProvider>

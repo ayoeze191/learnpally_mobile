@@ -13,8 +13,9 @@ import {UITextInput} from '../../components/Input';
 import {PrimaryButton} from '../../components/Button';
 import {useNavigation} from '@react-navigation/native';
 import {ChevronLeftIcon} from 'react-native-heroicons/solid';
-import {CustomToasterHelper} from '../../components/CustomToastComponent';
-import {useAxios} from '../../content/AxiosContext';
+import { useAxios } from '../../content/AxiosContext';
+import Toast from 'react-native-toast-message';
+
 
 const ForgetPassword = () => {
   const navigate = useNavigation();
@@ -42,9 +43,10 @@ const ForgetPassword = () => {
       setLoading(false);
     } catch (err: any) {
       const messageError = err?.response?.data?.data?.message;
-      CustomToasterHelper.show({
-        text: messageError || 'Something went wrong, please try again',
-        title: 'Error',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: messageError || 'Something went wrong, please try again',
       });
       setLoading(false);
     }

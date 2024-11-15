@@ -6,8 +6,9 @@ import {PrimaryButton} from '../../components/Button';
 import {useNavigation} from '@react-navigation/native';
 import {ChevronLeftIcon} from 'react-native-heroicons/solid';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
-import {CustomToasterHelper} from '../../components/CustomToastComponent';
 import {useAxios} from '../../content/AxiosContext';
+import Toast from 'react-native-toast-message';
+
 
 const ResetPassword = ({route}) => {
   const navigate = useNavigation();
@@ -39,9 +40,10 @@ const ResetPassword = ({route}) => {
       navigate.navigate('password-reset-success');
     } catch (err: any) {
       const messageError = err?.response?.data?.data?.message;
-      CustomToasterHelper.show({
-        text: messageError || 'Something went wrong',
-        title: 'Error',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: messageError || 'Something went wrong, please try again',
       });
       setLoading(false);
     }

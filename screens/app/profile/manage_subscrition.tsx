@@ -9,8 +9,8 @@ import {useFormik} from 'formik';
 import * as yup from 'yup';
 import {PrimaryButton} from '../../../components/Button';
 import {useAxios} from '../../../content/AxiosContext';
-import {CustomToasterHelper} from '../../../components/CustomToastComponent';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import Toast from 'react-native-toast-message';
 
 export function ManageSubscription() {
   const {top} = useSafeAreaInsets();
@@ -49,9 +49,10 @@ export function ManageSubscription() {
         const req = await authAxios?.patch('/v1/user/profile', values);
         const user = req?.data?.data?.user;
         setUser(user);
-        CustomToasterHelper.show({
-          title: 'Profile Updated',
-          text: 'Your profile has been updated successfully',
+        Toast.show({
+          type: 'success',
+          text1: 'Profile Updated',
+          text2: 'Your profile has been updated successfully',
         });
         navigation.goBack();
       } catch (error) {

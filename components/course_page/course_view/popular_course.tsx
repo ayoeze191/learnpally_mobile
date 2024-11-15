@@ -16,7 +16,7 @@ import calculateWeeksToCompleteCourse from '../../../utils/calculateWeeksToCompl
 
 const width = Dimensions.get('window').width;
 
-const PopularCourse = ({course, openCourse}) => {
+const PopularCourse = ({course, openCourse, isHotCourse = false}) => {
   const {authAxios} = useAxios();
   const {authState, setUser} = useAuth();
 
@@ -57,7 +57,12 @@ const PopularCourse = ({course, openCourse}) => {
   }, [authState?.user?.favoriteCourses, course._id]);
 
   return (
-    <Pressable style={style.container} onPress={() => openCourse(course)}>
+    <Pressable
+      style={{
+        ...style.container,
+        width: isHotCourse ? width - 32 : style.container.width,
+      }}
+      onPress={() => openCourse(course)}>
       <View style={style.imageSection}>
         <Image
           resizeMode="cover"
@@ -81,31 +86,39 @@ const PopularCourse = ({course, openCourse}) => {
             />
           </Pressable>
         </View> */}
-        <View className="flex flex-row items-start justify-start gap-x-2 absolute bottom-[16] left-[16]">
-          <View className="bg-[#F5F5F5] flex flex-row items-center py-[6] px-2 rounded-[4px] gap-x-1">
-            <View>
-              <Icon.Beginner fill="#5C6068" />
+        {!isHotCourse && (
+          <View className="flex flex-row items-start justify-start gap-x-2 absolute bottom-[16] left-[16]">
+            <View className="bg-[#F5F5F5] flex flex-row items-center py-[6] px-2 rounded-[4px] gap-x-1">
+              <View>
+                <Icon.Beginner fill="#5C6068" />
+              </View>
+              <Text className="text-[#5C6068] font-dmsans text-sm">
+                Beginner
+              </Text>
             </View>
-            <Text className="text-[#5C6068] font-dmsans text-sm">Beginner</Text>
-          </View>
-          <View className="bg-[#F5F5F5] flex flex-row items-center py-[6] px-2 rounded-[4px] gap-x-1">
-            <View>
-              <Icon.Clock fill="#5C6068" />
+            <View className="bg-[#F5F5F5] flex flex-row items-center py-[6] px-2 rounded-[4px] gap-x-1">
+              <View>
+                <Icon.Clock fill="#5C6068" />
+              </View>
+              <Text className="text-[#5C6068] font-dmsans text-sm">
+                {course?.weeksToComplete} Weeks
+              </Text>
             </View>
-            <Text className="text-[#5C6068] font-dmsans text-sm">
-              {course?.weeksToComplete} Weeks
-            </Text>
+            <View className="bg-[#F5F5F5] flex flex-row py-[6] px-2 items-center rounded-[4px]">
+              <Text className="text-[#5C6068] font-dmsans text-sm">+2</Text>
+            </View>
           </View>
-          <View className="bg-[#F5F5F5] flex flex-row py-[6] px-2 items-center rounded-[4px]">
-            <Text className="text-[#5C6068] font-dmsans text-sm">+2</Text>
-          </View>
-        </View>
+        )}
       </View>
       <View style={style.infoSection}>
-        <View className="flex-row mt-2 py-[6] pr-[16]">
+        <View className="flex-row mt-2 py-[6] pr-[16] items-center">
           <Image
             source={{uri: course.organization?.logo}}
-            style={{width: 20, height: 20, marginRight: 4}}
+            style={{
+              width: isHotCourse ? 30 : 20,
+              height: isHotCourse ? 30 : 20,
+              marginRight: 8,
+            }}
             resizeMode="contain"
           />
           <Text

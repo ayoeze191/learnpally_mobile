@@ -17,7 +17,7 @@ import {useFormik} from 'formik';
 import useMixpanel from '../../hooks/useMixpanel';
 import {useAxios} from '../../content/AxiosContext';
 import {useAuth} from '../../content/AuthContext';
-import {CustomToasterHelper} from '../../components/CustomToastComponent';
+import Toast from 'react-native-toast-message';
 import * as yup from 'yup';
 import {GoogleSignin} from '@react-native-google-signin/google-signin';
 import gAuth from '@react-native-firebase/auth';
@@ -78,9 +78,10 @@ const Signin = () => {
         auth.login(token, user);
         setLoading(false);
       } catch (err: any) {
-        CustomToasterHelper.show({
-          title: 'Signin Failed',
-          text: 'Invalid email or password',
+        Toast.show({
+          type: 'error',
+          text1: 'Error',
+          text2: 'Invalid email or password',
         });
 
         setLoading(false);
@@ -103,16 +104,17 @@ const Signin = () => {
     } catch (error: any) {
       setLoadingGoogle(false);
       if (error.message === 'Sign in action cancelled') {
-        CustomToasterHelper.show({
-          title: 'Signin Cancelled',
-          text: 'Sign in action cancelled',
+        Toast.show({
+          type: 'error',
+          text1: 'Sign in action cancelled',
         });
         return;
       }
 
-      CustomToasterHelper.show({
-        title: 'Signin Failed',
-        text: 'Unable to sign in',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'An error occurred, please try again',
       });
     }
   }
@@ -139,9 +141,10 @@ const Signin = () => {
       setLoadingApple(false);
     } catch (error) {
       setLoadingApple(false);
-      CustomToasterHelper.show({
-        title: 'Signin Failed',
-        text: 'Unable to sign in',
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'An error occurred, please try again',
       });
     }
   }
@@ -184,9 +187,11 @@ const Signin = () => {
         });
 
         auth.login(token, user);
-        CustomToasterHelper.show({
-          title: 'Signin Successful',
-          text: 'You have successfully signed in',
+
+        Toast.show({
+          type: 'success',
+          text1: 'Success',
+          text2: 'You have successfully signed in',
         });
       }
     });
