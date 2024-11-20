@@ -81,8 +81,8 @@ android {
         applicationId "com.learnpally.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 56
-        versionName "0.5.2"
+        versionCode 57
+        versionName "0.5.3"
     }
     signingConfigs {
         release {
@@ -126,7 +126,7 @@ dependencies {
 
     implementation "androidx.appcompat:appcompat:1.0.0"
 
-    // TODO: review implement this library 
+    // TODO: review implement this library
      implementation("org.slf4j:slf4j-log4j12:1.7.29")
 
     if (hermesEnabled.toBoolean()) {
