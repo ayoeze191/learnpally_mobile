@@ -121,13 +121,15 @@ const PopularCourse = ({course, openCourse, isHotCourse = false}) => {
             }}
             resizeMode="contain"
           />
-          <Text
-            className="font-dmsans text-[#744F87] text-sm font-medium"
-            style={{
-              fontVariant: ['small-caps'],
-            }}>
-            {course.organization?.name}
-          </Text>
+          {!isHotCourse && (
+            <Text
+              className="font-dmsans text-[#744F87] text-sm font-medium"
+              style={{
+                fontVariant: ['small-caps'],
+              }}>
+              {course.organization?.name}
+            </Text>
+          )}
         </View>
         <Text
           numberOfLines={1}
