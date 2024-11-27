@@ -40,6 +40,12 @@ const SetPassword = ({route}) => {
       const {user, token} = loginData;
 
       setLoading(false);
+
+      navigate.navigate('account-created', {
+        user,
+        token: token,
+      });
+
       Toast.show({
         type: 'success',
         text1: 'Success',
