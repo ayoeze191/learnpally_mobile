@@ -37,6 +37,9 @@ export const UIPasswordInput = ({
           placeholder={placeholder}
           cursorColor={Colors.primary}
           secureTextEntry={showPassword}
+          style={{
+            color: '#989898',
+          }}
           {...props}
         />
         <Pressable

@@ -52,6 +52,7 @@ const SetPassword = ({route}) => {
         text2: 'Account created successfully',
       });
     } catch (error) {
+      console.log('error', error.response);
       Toast.show({
         type: 'error',
         text1: 'Error',

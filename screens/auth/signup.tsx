@@ -50,7 +50,7 @@ const Signup = () => {
         });
         setLoading(false);
         navigate.navigate('verify-email', {
-          email: email.current,
+          email: values.email.toLowerCase().trim(),
         });
       } catch (e: any) {
         const message = e.response?.data?.data?.message;
