@@ -36,7 +36,6 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
-    ReactFontManager.getInstance().addCustomFont(this, "Now", R.font.now)
     ReactFontManager.getInstance().addCustomFont(this, "DM Sans", R.font.dmsans)
     SoLoader.init(this, false)
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
