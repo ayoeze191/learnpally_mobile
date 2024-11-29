@@ -19,9 +19,32 @@ const AuthLoading = ({isAuthenticated, isAuthenticating}) => {
     isAuthenticating,
   });
 
-  const {width} = useWindowDimensions();
-
   const navigate = useNavigation();
+
+  const scale = useSharedValue(1);
+  const opacity = useSharedValue(0);
+  const rotation = useSharedValue(0);
+
+  useEffect(() => {
+    scale.value = withSequence(
+      withTiming(1.5, {duration: 1000}),
+      withTiming(1, {duration: 1000}),
+    );
+    opacity.value = withTiming(1, {duration: 2000});
+    rotation.value = withTiming(15, {duration: 1000}); // Rotate slightly
+  }, []);
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{scale: scale.value}, {rotate: `${rotation.value}deg`}],
+    };
+  });
+
+  const textAnimatedStyle = useAnimatedStyle(() => {
+    return {
+      opacity: opacity.value,
+    };
+  });
 
   const onComplete = useCallback(async () => {
     console.log('isAuthenticating', isAuthenticating, 'onComplete');
@@ -51,71 +74,6 @@ const AuthLoading = ({isAuthenticated, isAuthenticating}) => {
     }
   }, [isAuthenticating, onComplete]);
 
-  const translateX1 = useSharedValue(width); // Image 1 starts off-screen left
-  const translateX2 = useSharedValue(-width); // Image 2 starts off-screen right
-  const translateY1 = useSharedValue(0);
-  const translateY2 = useSharedValue(0);
-
-  const textOpacity = useSharedValue(0);
-
-  useEffect(() => {
-    textOpacity.value = withTiming(1, {duration: 500}); // Fade in text
-
-    translateX1.value = withTiming(0, {duration: 1000}); // Slide in image 1
-    translateX2.value = withTiming(0, {duration: 1000}); // Slide in image 2
-
-    translateY1.value = withRepeat(
-      withSequence(
-        // withSpring(20, {damping: 2, stiffness: 100}), // Move up
-        // withSpring(40, {damping: 2, stiffness: 100}), // Move down
-        withSpring(-15, {damping: 2, stiffness: 100}), // Move up
-      ),
-      1, // Repeat 3 times
-    );
-
-    translateY2.value = withRepeat(
-      withSequence(
-        // withSpring(-20, {damping: 2, stiffness: 100}), // Move down
-        // withSpring(-40, {damping: 2, stiffness: 100}), // Move up
-        withSpring(15, {damping: 2, stiffness: 100}), // Move down/ Move down
-      ),
-      1, // Repeat 3 times
-    );
-
-    // Final positions
-    translateX1.value = withTiming(width * 0.085, {duration: 500}, () =>
-      runOnJS(onComplete)(),
-    );
-    translateX2.value = withTiming(-width * 0.085, {duration: 500});
-
-    // translateY1.value = withTiming(-15, {duration: 500});
-    // translateY2.value = withTiming(15, {duration: 500});
-  }, []);
-
-  const animatedStyle1 = useAnimatedStyle(() => {
-    return {
-      transform: [
-        {translateX: translateX1.value},
-        {translateY: translateY1.value},
-      ],
-    };
-  });
-
-  const animatedStyle2 = useAnimatedStyle(() => {
-    return {
-      transform: [
-        {translateX: translateX2.value},
-        {translateY: translateY2.value},
-      ],
-    };
-  });
-
-  const animatedStyle3 = useAnimatedStyle(() => {
-    return {
-      opacity: textOpacity.value,
-    };
-  });
-
   if (!isAuthenticating) {
     return null;
   }
@@ -125,19 +83,14 @@ const AuthLoading = ({isAuthenticated, isAuthenticating}) => {
       <View style={styles.container}>
         <View style={styles.images}>
           <Animated.Image
-            source={require('../assets/images/logo/right.png')}
-            style={[styles.image, animatedStyle2]}
-            resizeMode={'contain'}
-          />
-          <Animated.Image
-            source={require('../assets/images/logo/left.png')}
-            style={[styles.image, animatedStyle1]}
+            source={require('../assets/images/learnpally.png')}
+            style={[styles.image, animatedStyle]}
             resizeMode={'contain'}
           />
         </View>
         <Animated.Text
           className="text-center text-xs text-gray-500 max-w-sm font-dmsans"
-          style={[styles.text, animatedStyle3]}>
+          style={[styles.text, textAnimatedStyle]}>
           Practicing for 18 minutes a day for more than a year makes you better
           than 95% of everyone in the world in that discipline.
         </Animated.Text>
