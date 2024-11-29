@@ -10,6 +10,7 @@ import useGlobalLoader from '../../state/globalLoader';
 import useMixpanel from '../../hooks/useMixpanel';
 import Icon from '../../assets/svgs';
 import {LearnpallyGradientText} from '../../assets/svgs/learnpally_gradient_text';
+import NewGradientText from '../../assets/svgs/learnpally-gradient-text.svg';
 import {Megaphone} from '../../assets/svgs/megaphone_img';
 import useCourseStore from '../../state/courseStore';
 

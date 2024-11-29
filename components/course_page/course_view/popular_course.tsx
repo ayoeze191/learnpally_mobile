@@ -60,7 +60,7 @@ const PopularCourse = ({course, openCourse, isHotCourse = false}) => {
     <Pressable
       style={{
         ...style.container,
-        width: isHotCourse ? width - 32 : style.container.width,
+        width: isHotCourse ? 240 + 32 : style.container.width,
       }}
       onPress={() => openCourse(course)}>
       <View style={style.imageSection}>

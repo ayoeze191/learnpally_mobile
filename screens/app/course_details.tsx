@@ -16,6 +16,7 @@ import {SpeakerXMarkIcon, SpeakerWaveIcon} from 'react-native-heroicons/solid';
 import useMixpanel from '../../hooks/useMixpanel';
 import {numberWithCommas} from '../../utils/helpers';
 import useProfileStore from '../../state/profileStore';
+import useGetHelpModalStore from '../../state/getHelpStore';
 
 const CourseDetails = ({route}) => {
   const selectedCourse = route.params.course;
@@ -101,6 +102,8 @@ const CourseDetails = ({route}) => {
     playerRef.current?.pause();
   }
 
+  const helpModelStore = useGetHelpModalStore();
+
   // useFocusEffect(useCallback(() => closeCourse, []));
 
   return (
@@ -119,7 +122,13 @@ const CourseDetails = ({route}) => {
           <Text className="text-[#2F2037] font-dmsans font-bold text-xl">
             Course Details
           </Text>
-          <Pressable>{/* <Icon.Bookmark fill={'#744F87'} /> */}</Pressable>
+          <Pressable
+            hitSlop={20}
+            onPress={() => {
+              helpModelStore.toggle();
+            }}>
+            <Icon.GetHelp />
+          </Pressable>
         </View>
         <View className="mt-4 px-4">
           <View style={styles.videoContainer}>

@@ -7,7 +7,7 @@ module.exports = {
   project: {
     android: {},
     ios: {
-      automaticPodsInstallation: true,
+      automaticPodsInstallation: false,
     },
   },
   assets: ['./assets/fonts'],

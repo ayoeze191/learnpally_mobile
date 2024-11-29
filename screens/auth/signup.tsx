@@ -22,6 +22,8 @@ import {useAuth} from '../../content/AuthContext';
 import {useFormik} from 'formik';
 import * as yup from 'yup';
 import Toast from 'react-native-toast-message';
+import Icon from '../../assets/svgs';
+import useGetHelpModalStore from '../../state/getHelpStore';
 
 const Signup = () => {
   const navigate = useNavigation();
@@ -79,6 +81,8 @@ const Signup = () => {
   const disabledOtherAuth = useMemo(() => {
     return loading || loadingGoogle || loadingApple;
   }, [loadingGoogle, loadingApple, loading]);
+
+  const helpModelStore = useGetHelpModalStore();
 
   const toLogin = () => {
     navigate.navigate('signin');
@@ -192,11 +196,20 @@ const Signup = () => {
         contentContainerStyle={{
           flex: 1,
         }}>
-        <Image
-          source={require('../../assets/images/learnpally_icon_text.png')}
-          style={styles.logo}
-          resizeMode="contain"
-        />
+        <View className="flex-row items-center justify-between">
+          <Image
+            source={require('../../assets/images/learnpally_icon_text.png')}
+            style={styles.logo}
+            resizeMode="contain"
+          />
+          <Pressable
+            hitSlop={20}
+            onPress={() => {
+              helpModelStore.toggle();
+            }}>
+            <Icon.GetHelp />
+          </Pressable>
+        </View>
         <Text className="font-dmsans" style={styles.titleGreetings}>
           Willkommen
         </Text>
@@ -274,8 +287,9 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   logo: {
-    width: 100,
+    width: 174,
     height: 100,
+    verticalAlign: 'top',
   },
   titleGreetings: {
     color: '#744F87',

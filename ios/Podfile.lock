@@ -1210,13 +1210,13 @@ PODS:
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
     - React-RCTImage
-  - RNSentry (5.35.0):
+  - RNSentry (6.3.0):
     - glog
     - hermes-engine
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
     - React-hermes
-    - Sentry/HybridSDK (= 8.37.0)
+    - Sentry/HybridSDK (= 8.41.0)
   - RNShare (10.2.1):
     - React-Core
   - RNSVG (15.6.0):
@@ -1225,7 +1225,7 @@ PODS:
     - glog
     - RCT-Folly (= 2022.05.16.00)
     - React-Core
-  - Sentry/HybridSDK (8.37.0)
+  - Sentry/HybridSDK (8.41.0)
   - SocketRocket (0.6.1)
   - Toast (4.1.1)
   - Yoga (1.14.0)
@@ -1588,11 +1588,11 @@ SPEC CHECKSUMS:
   RNGoogleSignin: 08dc4ba7eac2096c7fecfe109f0950fa4683c803
   RNReanimated: 630fc29e26e1956609c717dd2c24530c32d95b1a
   RNScreens: 6113407d16024819b62abc541506510da9038f48
-  RNSentry: f4a0ce1945128296a8de0c631e06c6f4a6c328a8
+  RNSentry: 7eb4841eca83230fdc25c77e0c7fb62adc08b360
   RNShare: 0fad69ae2d71de9d1f7b9a43acf876886a6cb99c
   RNSVG: 5da7a24f31968ec74f0b091e3440080f347e279b
   RNVectorIcons: 9282eb0aef2f7d4747f621aa6c586ce910de23b1
-  Sentry: ee060c09b2f7ec1240e95c766ab44c04c7bdb052
+  Sentry: 54d0fe6c0df448497c8ed4cce66ccf7027e1823e
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
   Yoga: 1b901a6d6eeba4e8a2e8f308f708691cdb5db312

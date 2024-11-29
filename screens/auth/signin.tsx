@@ -3,7 +3,6 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {
   StyleSheet,
   Image,
-  SafeAreaView,
   Text,
   ScrollView,
   View,
@@ -24,6 +23,8 @@ import gAuth from '@react-native-firebase/auth';
 import {appleAuth} from '@invertase/react-native-apple-authentication';
 import useGlobalLoader from '../../state/globalLoader';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import Icon from '../../assets/svgs';
+import useGetHelpModalStore from '../../state/getHelpStore';
 
 GoogleSignin.configure({
   webClientId:
@@ -32,7 +33,9 @@ GoogleSignin.configure({
 
 const Signin = () => {
   const {authAxios, nonAuthAxios} = useAxios();
-  const {top, bottom} = useSafeAreaInsets();
+  const {top} = useSafeAreaInsets();
+
+  const helpModelStore = useGetHelpModalStore();
 
   const globalLoader = useGlobalLoader();
   const [loading, setLoading] = useState(false);
@@ -210,11 +213,20 @@ const Signin = () => {
         contentContainerStyle={{
           flex: 1,
         }}>
-        <Image
-          source={require('../../assets/images/learnpally_icon_text.png')}
-          style={styles.logo}
-          resizeMode="contain"
-        />
+        <View className="flex-row items-center justify-between">
+          <Image
+            source={require('../../assets/images/learnpally_icon_text.png')}
+            style={styles.logo}
+            resizeMode="contain"
+          />
+          <Pressable
+            hitSlop={20}
+            onPress={() => {
+              helpModelStore.toggle();
+            }}>
+            <Icon.GetHelp />
+          </Pressable>
+        </View>
         <Text className="font-dmsans" style={styles.titleGreetings}>
           Willkommen
         </Text>
@@ -300,8 +312,9 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   logo: {
-    width: 100,
+    width: 174,
     height: 100,
+    verticalAlign: 'top',
   },
   titleGreetings: {
     color: '#744F87',

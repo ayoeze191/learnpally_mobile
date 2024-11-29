@@ -146,7 +146,7 @@ const CoursesScreen = ({ navigation }) => {
               horizontal
               className=""
               keyExtractor={item => item._id}
-              data={courseStore.hotCourses}
+              data={courseStore.hotCourses?.reverse()}
               contentContainerStyle={{
                 paddingHorizontal: 16,
                 paddingVertical: 10,

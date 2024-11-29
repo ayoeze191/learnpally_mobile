@@ -88,6 +88,24 @@ const Clock = ({fill = '#4E4E4E', ...props}: IconProps) => (
   </Svg>
 );
 
+const GetHelp = () => (
+  <Svg width={16} height={16} viewBox="0 0 16 16" fill="none">
+    <G clipPath="url(#clip0_8248_13220)">
+      <Path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M8 1.997a6 6 0 100 12 6 6 0 000-12zm-7.334 6a7.333 7.333 0 1114.667 0 7.333 7.333 0 01-14.667 0zm7.505-2.65a1.333 1.333 0 00-1.483.872.667.667 0 11-1.258-.443 2.667 2.667 0 015.183.889c0 1.02-.757 1.694-1.297 2.054a5.363 5.363 0 01-1.124.565l-.023.008-.008.003H8.16l-.001.001-.212-.632.21.633a.667.667 0 01-.421-1.265l.01-.004.05-.018a4.033 4.033 0 00.782-.4c.459-.307.702-.633.702-.946a1.333 1.333 0 00-1.108-1.317zm-.838 5.984c0-.368.298-.667.666-.667h.007a.667.667 0 110 1.333h-.007a.667.667 0 01-.666-.666z"
+        fill="#744F87"
+      />
+    </G>
+    <Defs>
+      <ClipPath id="clip0_8248_13220">
+        <Path fill="#fff" d="M0 0H16V16H0z" />
+      </ClipPath>
+    </Defs>
+  </Svg>
+);
+
 const Organization = ({fill = '#fff', ...props}: IconProps) => (
   <Svg width={17} height={16} viewBox="0 0 17 16" fill="none" {...props}>
     <Path
@@ -685,6 +703,7 @@ const Icon = {} as {
   EarlyRiser: React.FC<IconProps>;
   Nooner: React.FC<IconProps>;
   ManageSubscription: React.FC<IconProps>;
+  GetHelp: React.FC<IconProps>;
 };
 
 Icon.HeartRounded = HeartRounded;
@@ -728,5 +747,6 @@ Icon.Smile = SmilingFace;
 Icon.EarlyRiser = EarlyRiser;
 Icon.Nooner = Nooner;
 Icon.ManageSubscription = ManageSubscription;
+Icon.GetHelp = GetHelp;
 
 export default Icon;

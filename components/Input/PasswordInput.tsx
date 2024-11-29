@@ -32,7 +32,7 @@ export const UIPasswordInput = ({
           'border-[#989898] h-[48] border w-full px-4 text-base font-dmsans rounded-lg text-[#989898] flex justify-between flex-row items-center'
         }>
         <TextInput
-          className="w-[90%] font-dmsans h-full"
+          className="w-[90%] font-dmsans h-full text-[#989898]"
           placeholderTextColor={'#989898'}
           placeholder={placeholder}
           cursorColor={Colors.primary}
