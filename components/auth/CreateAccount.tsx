@@ -34,6 +34,7 @@ const COUNTRIES_LIST = COUNTRIES.map(country => {
 const GENDER_LIST = [
   {value: 'Male', label: 'Male'},
   {value: 'Female', label: 'Female'},
+  {value: 'Others', label: 'Others'},
 ];
 
 const CreateAccountSheet = ({
@@ -169,8 +170,8 @@ const CreateAccountSheet = ({
               items={GENDER_LIST}
               onChange={value => setForm({...form, gender: value})}
               value={form.gender}
-              placeholder={'Gender at Birth'}
-              label="Gender at Birth"
+              placeholder={'Gender'}
+              label="Gender"
             />
 
             <UIPicker

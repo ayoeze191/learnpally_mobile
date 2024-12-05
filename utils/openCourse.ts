@@ -1,4 +1,5 @@
 export const openCourse = async ({
+  loader,
   STORAGE,
   authAxios,
   navigation,
@@ -6,18 +7,22 @@ export const openCourse = async ({
   getEnrolledCourse,
   playVideo,
 }) => {
-  const courseData = await STORAGE.NON_SECURE.getObject(`course_${course._id}`);
+  // const courseData = await STORAGE.NON_SECURE.getObject(`course_${course._id}`);
 
-  if (courseData && courseData._id) {
-    navigation.navigate('course_details', {
-      course: {
-        ...courseData,
-        ...course,
-      },
-      enrolled: getEnrolledCourse(course._id),
-      autoplayVideo: playVideo,
-    });
-    return;
+  // if (courseData && courseData._id) {
+  //   navigation.navigate('course_details', {
+  //     course: {
+  //       ...courseData,
+  //       ...course,
+  //     },
+  //     enrolled: getEnrolledCourse(course._id),
+  //     autoplayVideo: playVideo,
+  //   });
+  //   return;
+  // }
+
+  if (loader) {
+    loader.toggle();
   }
 
   const req = await authAxios?.get(`/v1/course/${course._id}`);
@@ -32,5 +37,9 @@ export const openCourse = async ({
       enrolled: getEnrolledCourse(course._id),
       autoplayVideo: playVideo,
     });
+
+    if (loader) {
+      loader.toggle();
+    }
   }
 };

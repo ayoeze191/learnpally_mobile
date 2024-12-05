@@ -21,7 +21,7 @@ export const UIPicker = ({
   ...props
 }: UIPickerProps) => {
   return (
-    <View className={` ${props.wrapperClassNames}`}>
+    <View className={`${props.wrapperClassNames}`}>
       <Text className="mb-1 font-dmsans text-[#8D8F9F] text-sm">{label}</Text>
       <RNPickerSelect
         fixAndroidTouchableBug={true}
@@ -38,6 +38,7 @@ export const UIPicker = ({
             height: 48,
             paddingHorizontal: 16,
             paddingVertical: 8,
+            borderStyle: 'solid',
           },
           inputIOS: {
             color: '#8D8F9F',
@@ -50,6 +51,11 @@ export const UIPicker = ({
             height: 48,
             paddingHorizontal: 16,
             paddingVertical: 8,
+          },
+          viewContainer: {
+            borderColor: '#8D8F9F',
+            borderWidth: 1,
+            borderRadius: 8,
           },
         }}
         items={items}

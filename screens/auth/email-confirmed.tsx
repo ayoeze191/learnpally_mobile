@@ -15,6 +15,7 @@ import {useNavigation} from '@react-navigation/native';
 
 const EmailConfirmed = ({route}) => {
   const email = route.params.email;
+  const user = route.params.user;
 
   const navigate = useNavigation();
 
@@ -48,6 +49,7 @@ const EmailConfirmed = ({route}) => {
             onPress={() => {
               navigate.navigate('create-account', {
                 email,
+                user,
               });
             }}
           />

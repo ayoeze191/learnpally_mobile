@@ -23,6 +23,7 @@ const AccountCreated = ({route}) => {
   const courseStore = useCourseStore();
   const {authAxios} = useAxios();
 
+
   const startLearning = async () => {
     // setCustomUserId(user._id);
     mixpanel.identify(user._id);

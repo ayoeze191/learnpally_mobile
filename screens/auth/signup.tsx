@@ -36,7 +36,6 @@ const Signup = () => {
   const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [loadingApple, setLoadingApple] = useState(false);
 
-  const email = useRef('');
   const form = useFormik({
     initialValues: {
       email: '',
@@ -56,6 +55,7 @@ const Signup = () => {
         });
       } catch (e: any) {
         const message = e.response?.data?.data?.message;
+        console.log('Error', e.response?.data?.data);
         if (message === 'Account already exists, finish onboarding') {
           Toast.show({
             type: 'error',
@@ -63,8 +63,10 @@ const Signup = () => {
             text2:
               'This email is already registered. Kindly complete onboarding.',
           });
+          const user = e.response?.data?.data?.data?.user;
           navigate.navigate('email-confirmed', {
-            email: email.current,
+            email: values.email.toLowerCase().trim(),
+            user,
           });
           return;
         }

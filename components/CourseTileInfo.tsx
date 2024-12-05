@@ -9,6 +9,7 @@ import {useAuth} from '../content/AuthContext';
 import {useAxios} from '../content/AxiosContext';
 import {useNavigation} from '@react-navigation/native';
 import useCourseStore from '../state/courseStore';
+import useGlobalLoader from '../state/globalLoader';
 
 const CourseTileInfo = ({
   enrolled,
@@ -40,12 +41,15 @@ const CourseTileInfo = ({
     });
   };
 
+  const globalLoader = useGlobalLoader();
+
   return (
     <Pressable
       key={enrolled._id}
       className="bg-white rounded-lg p-4 shadow-md"
       onPress={() => {
         openCourse({
+          loader: globalLoader,
           STORAGE: STORAGE,
           authAxios: authAxios,
           navigation: navigation,

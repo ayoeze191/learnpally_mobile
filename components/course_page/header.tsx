@@ -9,10 +9,11 @@ import {PrimaryButton} from '../Button';
 import useGlobalLoader from '../../state/globalLoader';
 import useMixpanel from '../../hooks/useMixpanel';
 import Icon from '../../assets/svgs';
-import {LearnpallyGradientText} from '../../assets/svgs/learnpally_gradient_text';
-import NewGradientText from '../../assets/svgs/learnpally-gradient-text.svg';
+// import {LearnpallyGradientText} from '../../assets/svgs/learnpally_gradient_text';
+// import NewGradientText from '../../assets/svgs/learnpally-gradient-text.svg';
 import {Megaphone} from '../../assets/svgs/megaphone_img';
 import useCourseStore from '../../state/courseStore';
+import Markdown from 'react-native-markdown-display';
 
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
@@ -97,7 +98,12 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
             </View>
 
             <View className="mt-4">
-              <LearnpallyGradientText />
+              <Image
+                source={require('../../assets/images/learnpally_gradient.png')}
+                resizeMode="contain"
+                className="w-40 h-8"
+              />
+              {/* <LearnpallyGradientText /> */}
             </View>
 
             <View className="mt-2 flex-1">
@@ -164,9 +170,21 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
               <Text className="text-[#4E4E4E] font-bold text-sm font-dmsans">
                 {config?.homepage_banner_title}
               </Text>
-              <Text className="text-[#4E4E4E] font-normal leading-[21] text-sm font-dmsans">
-                {config?.homepage_banner_description}
-              </Text>
+              <View>
+                <Markdown
+                  style={{
+                    body: {
+                      color: '#4E4E4E',
+                      fontSize: 12,
+                      fontFamily: 'DM Sans',
+                      lineHeight: 21,
+                    },
+                  }}>
+                  {config?.homepage_banner_description}
+                </Markdown>
+              </View>
+              {/* <Text className="text-[#4E4E4E] font-normal leading-[21] text-sm font-dmsans"> */}
+              {/* </Text> */}
               <Pressable
                 className="absolute right-4 top-4"
                 onPress={() => {

@@ -19,6 +19,7 @@ const COUNTRIES_LIST = COUNTRIES.map(country => {
 const GENDER_LIST = [
   {value: 'Male', label: 'Male'},
   {value: 'Female', label: 'Female'},
+  {value: 'Others', label: 'Others'},
 ];
 
 interface FromData {
@@ -35,7 +36,6 @@ interface FromData {
 const CreateAccount = ({route}) => {
   const email = route.params.email;
   const user = route.params.user;
-  const token = route.params.token;
 
   const navigate = useNavigation();
   const form = useFormik<FromData>({
@@ -66,7 +66,7 @@ const CreateAccount = ({route}) => {
       countryOfResidence: yup.string().required('Country is required'),
     }),
     onSubmit(values) {
-      navigate.navigate('set-password', {values, token});
+      navigate.navigate('set-password', {values});
     },
   });
 
@@ -123,8 +123,8 @@ const CreateAccount = ({route}) => {
             <UIPicker
               wrapperClassNames="mt-5"
               items={GENDER_LIST}
-              placeholder={'Gender at Birth'}
-              label="Gender at Birth"
+              placeholder={'Gender'}
+              label="Gender"
               value={form.values.gender}
               onChange={value => form.setFieldValue('gender', value)}
               error={form.touched.gender && form.errors.gender}

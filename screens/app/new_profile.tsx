@@ -173,9 +173,7 @@ const NewProfile = () => {
         }}>
         <Pressable
           style={{
-            borderBottomColor: '#51545C',
             paddingBottom: 16,
-            borderBottomWidth: 0.2,
           }}
           className="items-center justify-between mt-5 flex-row px-4"
           onPress={() => navigation.goBack()}>

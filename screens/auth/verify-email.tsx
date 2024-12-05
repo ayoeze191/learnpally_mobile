@@ -51,7 +51,7 @@ const VerifyEmail = ({navigation, route}) => {
 
     setLoading(true);
     try {
-      await authAxios?.post('/v1/auth/onboarding/verify-email', {
+      const req = await authAxios?.post('/v1/auth/onboarding/verify-email', {
         token,
       });
 
@@ -59,9 +59,12 @@ const VerifyEmail = ({navigation, route}) => {
         email: email,
       });
 
+      const user = req?.data.data.user;
+
       setLoading(false);
       navigate.navigate('email-confirmed', {
         email,
+        user,
       });
 
       // auth.login(loginData.token, user);

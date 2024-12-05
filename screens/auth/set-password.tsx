@@ -14,7 +14,6 @@ const SetPassword = ({route}) => {
   const {nonAuthAxios} = useAxios();
 
   const form = route.params.values;
-  // const token = route.params.token;
 
   const [password, setPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
@@ -43,7 +42,7 @@ const SetPassword = ({route}) => {
 
       navigate.navigate('account-created', {
         user,
-        token: token,
+        token,
       });
 
       Toast.show({

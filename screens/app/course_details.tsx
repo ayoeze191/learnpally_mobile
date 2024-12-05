@@ -83,7 +83,12 @@ const CourseDetails = ({route}) => {
 
     const shareOptions = {
       title: 'Learning on Learnpally',
-      message: `I'm starting my tech career journey on Learnpally. Want to join me? (https://www.learnpally.com). Use my referral code: ${profileStore.referralCode} Let's learn together!`,
+      message: `
+      I'm starting my tech career journey on Learnpally.
+Want to join me? (https://www.learnpally.com).
+Use my referral code: ${profileStore.referralCode}
+Let's learn together!
+      `,
       url: 'https://www.learnpally.com/',
     };
     Share.open(shareOptions)
@@ -273,11 +278,11 @@ const CourseDetails = ({route}) => {
                         icon={<Icon.BeginnerX16 fill="#5C6068" />}
                       />
                       <CourseItemChip
-                        title={`${selectedCourse?.weeksToComplete} Weeks`}
+                        title={`${selectedCourse?.weeksToComplete || 12} Weeks`}
                         icon={<Icon.BeginnerX16 fill="#5C6068" />}
                       />
                       <CourseItemChip
-                        title={`${selectedCourse?.totalLessons} Lessons`}
+                        title={`${selectedCourse?.totalLessons || 25} Lessons`}
                         icon={<Icon.Video fill="#5C6068" />}
                       />
                       <CourseItemChip
@@ -285,7 +290,7 @@ const CourseDetails = ({route}) => {
                         icon={<Icon.Certificate fill="#5C6068" />}
                       />
                       <CourseItemChip
-                        title={`${selectedCourse?.totalModules} Modules`}
+                        title={`${selectedCourse?.totalModules || 15} Modules`}
                         icon={<Icon.Video fill="#5C6068" />}
                       />
                     </ScrollView>

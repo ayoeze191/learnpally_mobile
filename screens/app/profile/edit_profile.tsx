@@ -23,6 +23,7 @@ const COUNTRIES_LIST = COUNTRIES.map(country => {
 const GENDER_LIST = [
   {value: 'Male', label: 'Male'},
   {value: 'Female', label: 'Female'},
+  {value: 'Others', label: 'Others'},
 ];
 
 export function EditProfile() {
@@ -130,8 +131,8 @@ export function EditProfile() {
             <UIPicker
               wrapperClassNames="mt-5"
               items={GENDER_LIST}
-              placeholder={'Gender at Birth'}
-              label="Gender at Birth"
+              placeholder={'Gender'}
+              label="Gender"
               value={form.values.gender}
               onChange={value => form.setFieldValue('gender', value)}
               error={form.touched.gender && form.errors.gender}
