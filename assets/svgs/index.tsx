@@ -439,24 +439,24 @@ const AppleIcon = ({}) => (
 );
 
 const ProfilePictureCircle = ({}) => (
-  <Svg width={60} height={61} viewBox="0 0 60 61" fill="none">
+  <Svg width={52} height={53} viewBox="0 0 52 53" fill="none">
     <Circle
-      cx={30}
-      cy={30.5}
-      r={29.5}
-      stroke="url(#paint0_radial_4096_29340)"
+      cx={26}
+      cy={26.0547}
+      r={25.5}
+      stroke="url(#paint0_radial_9391_72486)"
     />
     <Defs>
       <RadialGradient
-        id="paint0_radial_4096_29340"
+        id="paint0_radial_9391_72486"
         cx={0}
         cy={0}
         r={1}
         gradientUnits="userSpaceOnUse"
-        gradientTransform="rotate(-138.906 46.738 16.981) scale(105.888)">
-        <Stop offset={0.03} stopColor="#744F87" />
-        <Stop offset={0.48} stopColor="#B18868" />
-        <Stop offset={0.86} stopColor="#F5C745" />
+        gradientTransform="rotate(-138.906 40.436 14.528) scale(91.7693)">
+        <Stop offset={0.065} stopColor="#FCB343" />
+        <Stop offset={0.48} stopColor="#4FB9C6" />
+        <Stop offset={1} stopColor="#744F87" />
       </RadialGradient>
     </Defs>
   </Svg>

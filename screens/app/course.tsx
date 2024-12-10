@@ -12,6 +12,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import OtherCourse from '../../components/course_page/course_view/other_course';
 import STORAGE from '../../storage';
 import useProfileStore from '../../state/profileStore';
+import HotCourse from '../../components/course_page/course_view/hot_course';
 
 const {width} = Dimensions.get('window');
 
@@ -152,7 +153,7 @@ const CoursesScreen = ({navigation}) => {
               horizontal
               className=""
               keyExtractor={item => item._id}
-              data={courseStore.hotCourses?.reverse()}
+              data={courseStore.hotCourses}
               contentContainerStyle={{
                 paddingHorizontal: 16,
                 paddingVertical: 10,
@@ -163,7 +164,7 @@ const CoursesScreen = ({navigation}) => {
               snapToInterval={width - 38}
               showsHorizontalScrollIndicator={false}
               renderItem={({item}) => (
-                <PopularCourse
+                <HotCourse
                   course={item}
                   key={item._id}
                   openCourse={openCourse}

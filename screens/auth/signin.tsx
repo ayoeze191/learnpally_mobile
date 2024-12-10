@@ -65,7 +65,10 @@ const Signin = () => {
     onSubmit: async values => {
       try {
         setLoading(true);
-        const req = await authAxios?.post('/v1/auth/signin', values);
+        const req = await authAxios?.post('/v1/auth/signin', {
+          ...values,
+          email: values.email.toLowerCase().trim(),
+        });
         const loginData = req?.data.data;
         const {token, user} = loginData;
 

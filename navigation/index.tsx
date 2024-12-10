@@ -66,14 +66,14 @@ export default function NavigationIndex() {
 
       <BottomSheet
         ref={helpSheetRef}
-        height={'55%'}
+        height={'65%'}
         onClose={() => getHelpModal.set(false)}
         style={{
           backgroundColor: '#FAFAFA',
           padding: 20,
           borderRadius: 16,
         }}>
-        <ScrollView>
+        <ScrollView showsVerticalScrollIndicator={false}>
           <View className="flex items-center justify-center">
             <GetHelpSvg />
           </View>

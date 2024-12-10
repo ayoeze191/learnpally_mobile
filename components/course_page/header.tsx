@@ -14,6 +14,8 @@ import Icon from '../../assets/svgs';
 import {Megaphone} from '../../assets/svgs/megaphone_img';
 import useCourseStore from '../../state/courseStore';
 import Markdown from 'react-native-markdown-display';
+import GeneralBanner from '../banners/General';
+import SalesBanner from '../banners/Sales';
 
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
@@ -86,37 +88,36 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
 
   return (
     <View className="bg-[#FAFAFA]">
-      <View className="py-2 px-4">
-        <View className="flex-row items-center justify-between">
-          <View className="flex-1">
-            <View>
-              <Image
-                source={require('../../assets/images/learnpally.png')}
-                resizeMode="contain"
-                className="w-8 h-8"
-              />
-            </View>
-
-            <View className="mt-4">
-              <Image
-                source={require('../../assets/images/learnpally_gradient.png')}
-                resizeMode="contain"
-                className="w-40 h-8"
-              />
-              {/* <LearnpallyGradientText /> */}
-            </View>
-
-            <View className="mt-2 flex-1">
-              <Text className="font-dmsans font-normal text-[#4E4E4E] text-2xl">
-                Welcome, {authState.user?.firstName}
-              </Text>
-              <Text className="font-dmsans font-normal text-[#989898] text-base mt-2">
-                What would you like to learn today? Choose from our wide range
-                of courses.
-              </Text>
-            </View>
+      <View className="py-2 px-4 flex-row items-end justify-between flex-1 border-b-[#51545C] border-b-[0.2px]">
+        <View className="flex-1">
+          <View>
+            <Image
+              source={require('../../assets/images/learnpally.png')}
+              resizeMode="contain"
+              className="w-8 h-8"
+            />
           </View>
 
+          <View className="mt-[14px]">
+            <Image
+              source={require('../../assets/images/learnpally_gradient.png')}
+              resizeMode="contain"
+              className="w-[122px] h-[32px]"
+            />
+            {/* <LearnpallyGradientText /> */}
+          </View>
+
+          <View className="mt-2 flex-1">
+            <Text className="font-dmsans font-normal text-[#4E4E4E] text-2xl">
+              Welcome, {authState.user?.firstName}
+            </Text>
+            <Text className="font-dmsans font-normal text-[#989898] text-base mt-2">
+              What would you like to learn today? Choose from our wide range of
+              courses.
+            </Text>
+          </View>
+        </View>
+        <View>
           <View className="flex-shrink-0">
             <Pressable
               className="p-2"
@@ -130,7 +131,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
                     <Image
                       source={{uri: authState.user?.profileImage}}
                       resizeMode="cover"
-                      className="w-[50] h-[50] p-[5] rounded-full"
+                      className="w-[50] h-[50] rounded-full"
                     />
                   </View>
                 ) : (
@@ -150,53 +151,8 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
       </View>
       {config?.homepage_banner_title && isBannerOpen && (
         <>
-          <View className="bg-[#FFF] h-[2] w-full" />
-          <Pressable
-            className="px-4 py-4"
-            onPress={() => {
-              if (
-                config?.homepage_banner_link &&
-                config?.homepage_banner_link !== ''
-              ) {
-                mixpanel.track('Homepage Banner With Link Clicked', {
-                  link: config?.homepage_banner_link,
-                });
-                Linking.openURL(config?.homepage_banner_link);
-              } else {
-                return;
-              }
-            }}>
-            <View className="bg-[#ECE4EF] pt-5 pl-5 pb-5 pr-[100] border-4 border-white rounded-lg relative">
-              <Text className="text-[#4E4E4E] font-bold text-sm font-dmsans">
-                {config?.homepage_banner_title}
-              </Text>
-              <View>
-                <Markdown
-                  style={{
-                    body: {
-                      color: '#4E4E4E',
-                      fontSize: 12,
-                      fontFamily: 'DM Sans',
-                      lineHeight: 21,
-                    },
-                  }}>
-                  {config?.homepage_banner_description}
-                </Markdown>
-              </View>
-              {/* <Text className="text-[#4E4E4E] font-normal leading-[21] text-sm font-dmsans"> */}
-              {/* </Text> */}
-              <Pressable
-                className="absolute right-4 top-4"
-                onPress={() => {
-                  setIsBannerOpen(false);
-                }}>
-                <Icon.CloseX24 fill="#e05744" />
-              </Pressable>
-              <View className="absolute z-[1] right-[8] bottom-[-15]">
-                <Megaphone />
-              </View>
-            </View>
-          </Pressable>
+          <SalesBanner config={config} setIsBannerOpen={setIsBannerOpen} />
+          {/* <GeneralBanner config={config} setIsBannerOpen={setIsBannerOpen} /> */}
         </>
       )}
       <View className="bg-[#FFF] h-[2] w-full" />
@@ -212,7 +168,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
           />
         </View>
       )}
-      <View className="mb-4" />
+      <View className="mt-12" />
     </View>
   );
 };

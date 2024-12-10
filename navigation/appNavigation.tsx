@@ -12,6 +12,8 @@ import {EditProfile} from '../screens/app/profile/edit_profile';
 import {MyCourses} from '../screens/app/profile/my_courses';
 import {InviteUsers} from '../screens/app/profile/invite_users';
 import {ManageSubscription} from '../screens/app/profile/manage_subscrition';
+import {Achievement} from '../screens/app/profile/achievement';
+import {CertificatePreview} from '../screens/app/profile/certificate-preview';
 
 const Stack = createStackNavigator();
 
@@ -29,6 +31,8 @@ const AppNavigation = () => {
       <Stack.Screen name="Profile_2" component={NewProfile} />
       <Stack.Screen name="edit_profile" component={EditProfile} />
       <Stack.Screen name="my_courses" component={MyCourses} />
+      <Stack.Screen name="achievement" component={Achievement} />
+      <Stack.Screen name="certificate_preview" component={CertificatePreview} />
       <Stack.Screen name="manage_subscription" component={ManageSubscription} />
       <Stack.Screen name="invite_users" component={InviteUsers} />
 
