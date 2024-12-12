@@ -1,4 +1,7 @@
 {
   "name": "learnpally",
-  "displayName": "Learnpally"
+  "displayName": "Learnpally",
+  "expo": {
+    "plugins": ["expo-image-picker"]
+  }
 }

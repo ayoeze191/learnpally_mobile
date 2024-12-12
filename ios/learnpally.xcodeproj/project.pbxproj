@@ -15,10 +15,12 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		2BD838084BA949679C43E887 /* dmsans_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9B9410CDA7D644E6A187A94B /* dmsans_bold.ttf */; };
+		32660F65DF34677C5A839BFA /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 207E30779B4B16AAE4DBC94C /* ExpoModulesProvider.swift */; };
 		631128B62C17363C00E6B39E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 631128B52C17363C00E6B39E /* GoogleService-Info.plist */; };
 		6DAC42F6C6424BACB42404B0 /* dmsans_bolditalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 89CF9307CF1A49C09DE29B37 /* dmsans_bolditalic.ttf */; };
 		706D5F6B5B7D4FB1915F156E /* dmsans_italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8CF83069A58D4C9894A65196 /* dmsans_italic.ttf */; };
 		783D6EE2E1F9A7F5724338EE /* Pods_learnpally.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA745212645E155D5BB47389 /* Pods_learnpally.framework */; };
+		7B305C99059289BE721D3649 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 636B0B9CE8412C50EDD949D7 /* ExpoModulesProvider.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		9FD844711C6E4D4EAC91C5AF /* dmsans_medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3341DB6341AC44EF8D865247 /* dmsans_medium.ttf */; };
 /* End PBXBuildFile section */
@@ -43,6 +45,7 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = learnpally/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = learnpally/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = learnpally/main.m; sourceTree = "<group>"; };
+		207E30779B4B16AAE4DBC94C /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-learnpally-learnpallyTests/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		3341DB6341AC44EF8D865247 /* dmsans_medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = dmsans_medium.ttf; path = ../assets/fonts/dmsans/dmsans_medium.ttf; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-learnpally.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-learnpally.debug.xcconfig"; path = "Target Support Files/Pods-learnpally/Pods-learnpally.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-learnpally.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-learnpally.release.xcconfig"; path = "Target Support Files/Pods-learnpally/Pods-learnpally.release.xcconfig"; sourceTree = "<group>"; };
@@ -50,6 +53,7 @@
 		631128B52C17363C00E6B39E /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		6328A2552BB1A7550081B534 /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = MaterialCommunityIcons.ttf; path = "../../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"; sourceTree = "<group>"; };
 		6328A2562BB1A7550081B534 /* MaterialIcons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = MaterialIcons.ttf; path = "../../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf"; sourceTree = "<group>"; };
+		636B0B9CE8412C50EDD949D7 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-learnpally/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		6398FFE82C1D0C4200427DC1 /* learnpally.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = learnpally.entitlements; path = learnpally/learnpally.entitlements; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = learnpally/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-learnpally-learnpallyTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-learnpally-learnpallyTests.release.xcconfig"; path = "Target Support Files/Pods-learnpally-learnpallyTests/Pods-learnpally-learnpallyTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -114,6 +118,14 @@
 			name = learnpally;
 			sourceTree = "<group>";
 		};
+		2113EDCE134C08801DDD1442 /* learnpally */ = {
+			isa = PBXGroup;
+			children = (
+				636B0B9CE8412C50EDD949D7 /* ExpoModulesProvider.swift */,
+			);
+			name = learnpally;
+			sourceTree = "<group>";
+		};
 		2AA89D01CDAF4770BDDBAB4E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -146,6 +158,14 @@
 			path = Fonts;
 			sourceTree = "<group>";
 		};
+		67002144EE7B137554D7F6DA /* learnpallyTests */ = {
+			isa = PBXGroup;
+			children = (
+				207E30779B4B16AAE4DBC94C /* ExpoModulesProvider.swift */,
+			);
+			name = learnpallyTests;
+			sourceTree = "<group>";
+		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -165,6 +185,7 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
 				2AA89D01CDAF4770BDDBAB4E /* Resources */,
+				F62850626DAF2E6793EF3E3B /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -191,6 +212,15 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		F62850626DAF2E6793EF3E3B /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				2113EDCE134C08801DDD1442 /* learnpally */,
+				67002144EE7B137554D7F6DA /* learnpallyTests */,
+			);
+			name = ExpoModulesProviders;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -199,6 +229,7 @@
 			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "learnpallyTests" */;
 			buildPhases = (
 				A55EABD7B0C7F3A422A6CC61 /* [CP] Check Pods Manifest.lock */,
+				F2D55F8CAF830F653D8F5F9A /* [Expo] Configure project */,
 				00E356EA1AD99517003FC87E /* Sources */,
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
@@ -220,6 +251,7 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "learnpally" */;
 			buildPhases = (
 				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
+				3EE6CD541D0594E60B92FC7F /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
@@ -316,7 +348,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"../node_modules/react-native/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"../node_modules/react-native/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT \\\"/bin/sh ../node_modules/@sentry/react-native/scripts/sentry-xcode.sh $REACT_NATIVE_XCODE\\\"\"\n";
+			shellScript = "if [[ -f \"$PODS_ROOT/../.xcode.env\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env\"\nfi\nif [[ -f \"$PODS_ROOT/../.xcode.env.local\" ]]; then\n  source \"$PODS_ROOT/../.xcode.env.local\"\nfi\n\n# The project root by default is one level up from the ios directory\nexport PROJECT_ROOT=\"$PROJECT_DIR\"/..\n\nif [[ \"$CONFIGURATION\" = *Debug* ]]; then\n  export SKIP_BUNDLING=1\nfi\nif [[ -z \"$ENTRY_FILE\" ]]; then\n  # Set the entry JS file using the bundler's entry resolution.\n  export ENTRY_FILE=\"$(\"$NODE_BINARY\" -e \"require('expo/scripts/resolveAppEntry')\" \"$PROJECT_ROOT\" ios absolute | tail -n 1)\"\nfi\n\nif [[ -z \"$CLI_PATH\" ]]; then\n  # Use Expo CLI\n  export CLI_PATH=\"$(\"$NODE_BINARY\" --print \"require.resolve('@expo/cli')\")\"\nfi\nif [[ -z \"$BUNDLE_COMMAND\" ]]; then\n  # Default Expo CLI command for bundling\n  export BUNDLE_COMMAND=\"export:embed\"\nfi\n\n`\"$NODE_BINARY\" --print \"require('path').dirname(require.resolve('react-native/package.json')) + '/scripts/react-native-xcode.sh'\"`\n";
 		};
 		00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -334,6 +366,25 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-learnpally/Pods-learnpally-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		3EE6CD541D0594E60B92FC7F /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-learnpally/expo-configure-project.sh\"\n";
 		};
 		5D26D98ED131426D96B3E898 /* Upload Debug Symbols to Sentry */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -441,6 +492,25 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-learnpally/Pods-learnpally-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		F2D55F8CAF830F653D8F5F9A /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-learnpally-learnpallyTests/expo-configure-project.sh\"\n";
+		};
 		F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -466,6 +536,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				00E356F31AD99517003FC87E /* learnpallyTests.m in Sources */,
+				32660F65DF34677C5A839BFA /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -475,6 +546,7 @@
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
+				7B305C99059289BE721D3649 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -510,8 +582,10 @@
 					"-lc++",
 					"$(inherited)",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.learnpally.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/learnpally.app/learnpally";
 			};
 			name = Debug;
@@ -534,8 +608,10 @@
 					"-lc++",
 					"$(inherited)",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.learnpally.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/learnpally.app/learnpally";
 			};
 			name = Release;
@@ -565,6 +641,7 @@
 					"-ObjC",
 					"-lc++",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.learnpally.app;
 				PRODUCT_NAME = learnpally;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -603,6 +680,7 @@
 					"-ObjC",
 					"-lc++",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.learnpally.app;
 				PRODUCT_NAME = learnpally;
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -706,6 +784,7 @@
 				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
 				USE_HERMES = true;
 			};
 			name = Debug;
@@ -792,6 +871,7 @@
 				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
 				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};

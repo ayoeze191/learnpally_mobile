@@ -70,3 +70,7 @@ yarn-error.log
 /build
 *.apk
 *.aab
+# Expo
+.expo
+dist/
+web-build/

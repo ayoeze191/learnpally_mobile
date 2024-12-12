@@ -21,6 +21,10 @@ const {Provider} = AxiosContext;
 const isDEV = process.env.NODE_ENV === 'development';
 // const isDEV = false;
 
+// let devUrl =
+//   Platform.OS === 'android'
+//     ? 'http://10.0.2.2:3000/api'
+//     : 'http://localhost:3000/api/';
 let devUrl = 'http://localhost:3000/api/';
 
 const URL = isDEV ? devUrl : 'https://mapi.learnpally.com/api/';
