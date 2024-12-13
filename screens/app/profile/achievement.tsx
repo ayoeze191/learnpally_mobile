@@ -100,7 +100,7 @@ const CourseTileInfo = ({eid, course}) => {
       onPress={() => {
         navigate.navigate('certificate_preview', {eid});
       }}
-      className="bg-white rounded-[8px] p-4 shadow-2xl">
+      className="bg-white rounded-[8px] p-4">
       <View className="flex-row items-start">
         <Image
           source={{uri: course.image}}
@@ -121,7 +121,7 @@ const CourseTileInfo = ({eid, course}) => {
             {course.organization}
           </Text>
           <View className="flex-row items-center mt-2">
-            <View>
+            {/* <View>
               <Svg width={16} height={16} viewBox="0 0 16 16" fill="none">
                 <G clipPath="url(#clip0_6684_45923)">
                   <Path
@@ -137,11 +137,11 @@ const CourseTileInfo = ({eid, course}) => {
                   </ClipPath>
                 </Defs>
               </Svg>
-            </View>
+            </View> */}
             <View className="ml-2">
-              <Text className="font-dmsans text-xs text-[#5C6068]">
+              {/* <Text className="font-dmsans text-xs text-[#5C6068]">
                 Completed on 26th June, 2024
-              </Text>
+              </Text> */}
             </View>
           </View>
         </View>

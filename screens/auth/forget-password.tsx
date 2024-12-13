@@ -67,7 +67,7 @@ const ForgetPassword = () => {
         <Text className="font-dmsans" style={styles.titleGreetings}>
           Forgot Your Password?
         </Text>
-        <Text className="text-[#4E4E4E] mt-2 leading-[24] text-base font-dmsans font-normal">
+        <Text className="text-[#4E4E4E] mt-2 leading-[24px] text-base font-dmsans font-normal">
           Don't worry! Enter your email below, and we'll send you instructions
           to reset your password.
         </Text>

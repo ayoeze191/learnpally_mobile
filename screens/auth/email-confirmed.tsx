@@ -36,7 +36,7 @@ const EmailConfirmed = ({route}) => {
             style={styles.titleGreetings}>
             Your email has been successfully verified.
           </Text>
-          <Text className="text-[#707070] mt-2 leading-[24] font-normal text-base text-center">
+          <Text className="text-[#707070] mt-2 leading-[24px] font-normal text-base text-center">
             You can now proceed to set up your account and start learning.
           </Text>
         </View>

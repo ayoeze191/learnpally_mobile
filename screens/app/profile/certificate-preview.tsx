@@ -240,7 +240,7 @@ export function CertificatePreview({route}) {
               )}
             </Text>
 
-            <View className="mt-20">
+            {/* <View className="mt-20">
               <View className="flex-row items-center">
                 <View className="mr-2">
                   <Svg width={16} height={17} viewBox="0 0 16 17" fill="none">
@@ -270,7 +270,7 @@ export function CertificatePreview({route}) {
                   Proceed to name change
                 </Text>
               </Pressable>
-            </View>
+            </View> */}
           </View>
         </ScrollView>
       </View>

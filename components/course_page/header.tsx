@@ -151,8 +151,8 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
       </View>
       {config?.homepage_banner_title && isBannerOpen && (
         <>
-          <SalesBanner config={config} setIsBannerOpen={setIsBannerOpen} />
-          {/* <GeneralBanner config={config} setIsBannerOpen={setIsBannerOpen} /> */}
+          {/* <SalesBanner config={config} setIsBannerOpen={setIsBannerOpen} /> */}
+          <GeneralBanner config={config} setIsBannerOpen={setIsBannerOpen} />
         </>
       )}
       <View className="bg-[#FFF] h-[2] w-full" />

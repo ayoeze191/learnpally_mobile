@@ -9,7 +9,6 @@ import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {useAxios} from '../../content/AxiosContext';
 import Toast from 'react-native-toast-message';
 
-
 const ResetPassword = ({route}) => {
   const navigate = useNavigation();
   const {nonAuthAxios} = useAxios();
@@ -94,7 +93,7 @@ const ResetPassword = ({route}) => {
           </View>
 
           <View className="mt-8 mb-10">
-            <Text className="text-[#4E4E4E] mt-2 leading-[24] text-sm font-medium mb-6 font-dmsans">
+            <Text className="text-[#4E4E4E] mt-2 leading-[24px] text-sm font-medium mb-6 font-dmsans">
               Choose a strong password that you haven't used before. It should
               be at least 6 characters long and include a mix of letters,
               numbers, and symbols.

@@ -138,7 +138,7 @@ const PopularCourse = ({course, openCourse, isHotCourse = false}) => {
         </Text>
         <Text
           numberOfLines={2}
-          className="text-[#989898] font-dmsans text-sm font-normal leading-[21] mt-2">
+          className="text-[#989898] font-dmsans text-sm font-normal leading-[21px] mt-2">
           {course.description}
         </Text>
       </View>

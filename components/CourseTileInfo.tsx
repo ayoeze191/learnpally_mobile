@@ -46,7 +46,7 @@ const CourseTileInfo = ({
   return (
     <Pressable
       key={enrolled._id}
-      className="bg-white rounded-lg p-4 shadow-md"
+      className="bg-white rounded-lg p-4"
       onPress={() => {
         openCourse({
           loader: globalLoader,
@@ -122,7 +122,11 @@ const CourseTileInfo = ({
               : 'Continue Learning'
           }
           onPress={() => {
-            startLearning(enrolled.course._id);
+            if (enrolled.course.percentage === 100) {
+              navigation.navigate('certificate_preview', {eid: enrolled._id});
+            } else {
+              startLearning(enrolled.course._id);
+            }
           }}
         />
       </View>

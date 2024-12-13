@@ -7,6 +7,7 @@ module.exports = {
     './navigation/**/*.{js,jsx,ts,tsx}',
     './content/**/*.{js,jsx,ts,tsx}',
   ],
+  presets: [require('nativewind/preset')],
   theme: {
     extend: {
       colors: {
@@ -15,7 +16,6 @@ module.exports = {
         background: '#F9F9F9',
       },
       fontFamily: {
-        now: ['now'],
         dmsans: ['DM Sans'],
       },
     },

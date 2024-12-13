@@ -8,98 +8,60 @@ import {
   View,
 } from 'react-native';
 import Icon from '../../../assets/svgs';
-import {useAxios} from '../../../content/AxiosContext';
-import {useAuth} from '../../../content/AuthContext';
 
 const width = Dimensions.get('window').width;
 
-const HotCourse = ({course, openCourse, isHotCourse = false}) => {
-  const {authAxios} = useAxios();
-  const {authState, setUser} = useAuth();
+const HotCourse = ({course, openCourse}) => {
+  const isComingSoon = course.status === 'COMING_SOON';
 
   return (
     <Pressable
       style={{
         ...style.container,
-        width: isHotCourse ? 240 + 32 : style.container.width,
       }}
       onPress={() => openCourse(course)}>
       <View style={style.imageSection}>
+        {isComingSoon && (
+          <View style={style.comingSoonTag}>
+            <Text className="font-dmsans text-[10px] text-[#744F87] font-bold">
+              Coming soon
+            </Text>
+          </View>
+        )}
         <Image
           resizeMode="cover"
           style={style.imageSectionImage}
           source={{uri: course.image}}
         />
-        <Pressable
-          onPress={() => {
-            openCourse(course, true);
-          }}
-          className="absolute top-0 left-0 flex items-center justify-center bottom-0 right-0 z-[1]">
-          <Icon.PlayCircle fill="#744F87" />
-        </Pressable>
-        {/* <View className="flex-shrink-0 ml-2 absolute bottom-0 right-0">
+        {!isComingSoon && (
           <Pressable
-            className="py-[19] px-[17] bg-white items-center justify-center rounded-tl-lg"
-            onPress={addCourseToFavorites}>
-            <Icon.HeartRounded
-              fill={isCourseFavorite ? '#744F87' : '#fff'}
-              outlineFill={isCourseFavorite ? '#744F87' : '#000000'}
-            />
+            onPress={() => {
+              openCourse(course, true);
+            }}
+            className="absolute top-0 left-0 flex items-center justify-center bottom-0 right-0 z-[1]">
+            <Icon.PlayCircle fill="#744F87" />
           </Pressable>
-        </View> */}
-        {!isHotCourse && (
-          <View className="flex flex-row items-start justify-start gap-x-2 absolute bottom-[16] left-[16]">
-            <View className="bg-[#F5F5F5] flex flex-row items-center py-[6] px-2 rounded-[4px] gap-x-1">
-              <View>
-                <Icon.Beginner fill="#5C6068" />
-              </View>
-              <Text className="text-[#5C6068] font-dmsans text-sm">
-                Beginner
-              </Text>
-            </View>
-            <View className="bg-[#F5F5F5] flex flex-row items-center py-[6] px-2 rounded-[4px] gap-x-1">
-              <View>
-                <Icon.Clock fill="#5C6068" />
-              </View>
-              <Text className="text-[#5C6068] font-dmsans text-sm">
-                {course?.weeksToComplete} Weeks
-              </Text>
-            </View>
-            <View className="bg-[#F5F5F5] flex flex-row py-[6] px-2 items-center rounded-[4px]">
-              <Text className="text-[#5C6068] font-dmsans text-sm">+2</Text>
-            </View>
-          </View>
         )}
       </View>
       <View style={style.infoSection}>
-        <View className="flex-row mt-2 py-[6] pr-[16] items-center">
+        <View className="flex-row items-center">
           <Image
             source={{uri: course.organization?.logo}}
             style={{
-              width: isHotCourse ? 30 : 20,
-              height: isHotCourse ? 30 : 20,
-              marginRight: 8,
+              width: 16,
+              height: 16,
             }}
             resizeMode="contain"
           />
-          {!isHotCourse && (
-            <Text
-              className="font-dmsans text-[#744F87] text-sm font-medium"
-              style={{
-                fontVariant: ['small-caps'],
-              }}>
-              {course.organization?.name}
-            </Text>
-          )}
         </View>
         <Text
-          numberOfLines={1}
-          className="text-[#4E4E4E] font-dmsans text-lg font-medium mt-2">
+          numberOfLines={2}
+          className="text-[#51545C] font-dmsans text-sm font-medium mt-1">
           {course.title}
         </Text>
         <Text
           numberOfLines={2}
-          className="text-[#989898] font-dmsans text-sm font-normal leading-[21] mt-2">
+          className="text-[#8D8F9F] font-dmsans text-xs font-normal leading-[18px] mt-1">
           {course.description}
         </Text>
       </View>
@@ -111,49 +73,46 @@ export default HotCourse;
 
 const style = StyleSheet.create({
   container: {
-    width: width * (350 / 428),
+    width: width * (166 / 428),
     position: 'relative',
     overflow: 'hidden',
-    marginRight: 32,
+    marginRight: 16,
+    borderRadius: 8,
+    backgroundColor: '#FFFFFF',
+    shadowColor: 'rgba(8, 15, 52, 0.06)',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 1,
+    shadowRadius: 32,
+    elevation: 2,
+  },
+  comingSoonTag: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 4,
+    zIndex: 1,
   },
   imageSection: {
     width: '100%',
-    height: 243,
-    borderRadius: 8,
+    height: 100,
     overflow: 'hidden',
   },
   imageSectionImage: {
     width: '100%',
     height: '100%',
-    borderRadius: 8,
   },
-  imageSectionTagline: {
-    position: 'absolute',
-    top: 8,
-    left: 8,
-    display: 'flex',
-    flexDirection: 'row',
-    gap: 4,
-    zIndex: 2,
-  },
-  gradientContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundColor: 'rgba(0, 0, 0, 0.4)',
-    zIndex: 2,
-  },
-  imageSectionTaglineText: {
-    padding: 4,
-    fontSize: 10,
-    fontFamily: 'DM Sans',
-    color: '#FAFAFA',
-    fontWeight: '700',
-  },
+
   infoSection: {
     flex: 1,
+    marginTop: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
   },
   infoSectionTitleContainer: {
     width: '100%',

@@ -100,6 +100,8 @@ Let's learn together!
       });
   };
 
+  const isComingSoon = selectedCourse.status === 'COMING_SOON';
+
   function closeCourse() {
     setVolume(0);
     setHideThumbnail(false);
@@ -173,28 +175,30 @@ Let's learn together!
                 </Pressable>
               )}
 
-              <Pressable
-                hitSlop={40}
-                style={{
-                  opacity: isPlaying ? 0 : 1,
-                }}
-                onPress={() => {
-                  mixpanel.track('Play Video', {
-                    course: selectedCourse.title,
-                  });
-                  setVolume(1);
-                  playerRef.current?.setVolume(1);
-                  setHideThumbnail(true);
-                  if (isPlaying) {
-                    setIsPlaying(false);
-                    playerRef.current?.pause();
-                  } else {
-                    setIsPlaying(true);
-                    playerRef.current?.resume();
-                  }
-                }}>
-                <Icon.PlayCircle fill="#744F87" />
-              </Pressable>
+              {!isComingSoon && (
+                <Pressable
+                  hitSlop={40}
+                  style={{
+                    opacity: isPlaying ? 0 : 1,
+                  }}
+                  onPress={() => {
+                    mixpanel.track('Play Video', {
+                      course: selectedCourse.title,
+                    });
+                    setVolume(1);
+                    playerRef.current?.setVolume(1);
+                    setHideThumbnail(true);
+                    if (isPlaying) {
+                      setIsPlaying(false);
+                      playerRef.current?.pause();
+                    } else {
+                      setIsPlaying(true);
+                      playerRef.current?.resume();
+                    }
+                  }}>
+                  <Icon.PlayCircle fill="#744F87" />
+                </Pressable>
+              )}
             </View>
             {selectedCourse?.previewClass && (
               <Video
@@ -209,7 +213,7 @@ Let's learn together!
                 resizeMode="cover"
                 onReadyForDisplay={() => {
                   setHideThumbnail(true);
-                  if (autoplayVideo) {
+                  if (autoplayVideo && !isComingSoon) {
                     setVolume(0);
                     setIsPlaying(true);
                     playerRef.current?.setVolume(0);
@@ -375,7 +379,7 @@ Let's learn together!
           />
         </View>
       </ScrollView>
-      <View className="absolute bottom-0 flex-row w-full bg-white px-4 py-4 pb-12 rounded-tr-2xl rounded-tl-2xl shadow-xl">
+      <View className="absolute bottom-0 flex-row w-full bg-white px-4 py-4 pb-12 rounded-tr-2xl rounded-tl-2xl shadow-2xl">
         {!enrolledCourse && (
           <View className="flex-1">
             {enrolledCourse ? (
@@ -389,7 +393,9 @@ Let's learn together!
                     : '(Instalment available)'}
                 </Text>
                 <Text className="font-dmsans text-base text-[#744F87] font-bold">
-                  N{numberWithCommas(selectedCourse?.price)}
+                  {selectedCourse?.price === 0
+                    ? 'FREE'
+                    : `₦${numberWithCommas(selectedCourse?.price)}`}
                 </Text>
               </>
             )}
@@ -410,15 +416,21 @@ Let's learn together!
               />
             </>
           ) : (
-            <>
+            <View
+              style={{
+                opacity: isComingSoon ? 0.4 : 1,
+              }}>
               <PrimaryButton
                 title="Enroll Now"
                 loading={enrollingInCourse}
                 onPress={() => {
+                  if (isComingSoon) {
+                    return;
+                  }
                   enrollCourse();
                 }}
               />
-            </>
+            </View>
           )}
         </View>
       </View>

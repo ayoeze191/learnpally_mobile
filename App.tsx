@@ -10,6 +10,8 @@ import {AxiosProvider} from './content/AxiosContext';
 import GlobalLoader from './components/GlobalLoader';
 import {Platform} from 'react-native';
 
+import './global.css';
+
 import Toast from 'react-native-toast-message';
 import * as Sentry from '@sentry/react-native';
 

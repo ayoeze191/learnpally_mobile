@@ -35,7 +35,7 @@ export const OAuthButton = ({
       ) : (
         <View className="flex flex-row items-center justify-between h-full w-full">
           {type === 'google' ? <Icon.GoogleIcon /> : <Icon.AppleIcon />}
-          <Text className="font-dmsans font-normal text-[#4E4E4E] text-base leading-[24]">
+          <Text className="font-dmsans font-normal text-[#4E4E4E] text-base leading-[24px]">
             {title}
           </Text>
           <View />

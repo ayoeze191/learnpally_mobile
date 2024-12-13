@@ -36,7 +36,7 @@ const useCourseStore = create(
             ...courses.OTHERS,
           ],
           popularCourses: courses.POPULAR,
-          suggestedCourses: courses.SUGGESTED.reverse(),
+          suggestedCourses: courses.SUGGESTED,
           otherCourses: courses.OTHERS,
           hotCourses: courses.HOT,
         });

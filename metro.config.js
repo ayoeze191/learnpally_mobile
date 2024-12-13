@@ -2,7 +2,7 @@ const {getDefaultConfig} = require('expo/metro-config');
 const {mergeConfig} = require('@react-native/metro-config');
 
 const {withSentryConfig} = require('@sentry/react-native/metro');
-
+const {withNativeWind} = require('nativewind/metro');
 /**
  * Metro configuration
  * https://facebook.github.io/metro/docs/configuration
@@ -12,5 +12,7 @@ const {withSentryConfig} = require('@sentry/react-native/metro');
 const config = {};
 
 module.exports = withSentryConfig(
-  mergeConfig(getDefaultConfig(__dirname), config),
+  withNativeWind(mergeConfig(getDefaultConfig(__dirname), config), {
+    input: './global.css',
+  }),
 );

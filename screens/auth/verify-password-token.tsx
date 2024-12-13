@@ -54,7 +54,7 @@ const VerifyPasswordToken = () => {
         <Text className="font-dmsans" style={styles.titleGreetings}>
           Verify Your Email
         </Text>
-        <Text className="text-[#4E4E4E] mt-2 leading-[24] text-base font-dmsans font-normal">
+        <Text className="text-[#4E4E4E] mt-2 leading-[24px] text-base font-dmsans font-normal">
           We've sent a verification code to your email. Please enter the code
           below to reset your password.
         </Text>
@@ -91,7 +91,7 @@ const VerifyPasswordToken = () => {
             </View>
           </View>
           <View className="mt-8 absolute w-full bottom-12">
-            <Text className="text-[#4E4E4E] mt-2 leading-[24] text-sm font-medium mb-6 font-dmsans">
+            <Text className="text-[#4E4E4E] mt-2 leading-[24px] text-sm font-medium mb-6 font-dmsans">
               If you didn't receive the email, check your spam folder or request
               a new code.
             </Text>

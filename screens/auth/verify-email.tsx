@@ -123,7 +123,7 @@ const VerifyEmail = ({navigation, route}) => {
         <Text className="font-dmsans" style={styles.titleGreetings}>
           We just sent you a mail
         </Text>
-        <Text className="text-[#4E4E4E] mt-2 leading-[24] font-normal text-base flex-row flex-wrap items-center">
+        <Text className="text-[#4E4E4E] mt-2 leading-[24px] font-normal text-base flex-row flex-wrap items-center">
           Please proceed to verify this email{' '}
           <Text className="text-[#744F87]">({email})</Text>. If this isn't
           correct, you can{' '}

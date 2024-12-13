@@ -63,7 +63,7 @@ const AccountCreated = ({route}) => {
             style={styles.titleGreetings}>
             Your profile is all set up
           </Text>
-          <Text className="text-[#707070] mt-2 leading-[24] font-normal text-base text-center">
+          <Text className="text-[#707070] mt-2 leading-[24px] font-normal text-base text-center">
             Congratulations, You're ready to dive in and enjoy everything we
             have to offer!
           </Text>
