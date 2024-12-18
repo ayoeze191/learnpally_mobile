@@ -13,14 +13,6 @@ import {Platform} from 'react-native';
 import './global.css';
 
 import Toast from 'react-native-toast-message';
-import * as Sentry from '@sentry/react-native';
-
-Sentry.init({
-  dsn: 'https://a75959fc4650f7eba9ae9f2be14fdd9a@o4504244739899392.ingest.us.sentry.io/4508303248457728',
-
-  // uncomment the line below to enable Spotlight (https://spotlightjs.com)
-  // enableSpotlight: __DEV__,
-});
 
 const clarityConfig = {
   logLevel: LogLevel.Verbose,
