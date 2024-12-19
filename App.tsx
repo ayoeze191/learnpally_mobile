@@ -10,9 +10,7 @@ import {AxiosProvider} from './content/AxiosContext';
 import GlobalLoader from './components/GlobalLoader';
 import {Platform} from 'react-native';
 
-import {verifyInstallation} from 'nativewind';
-
-import './global.css';
+// import './global.css';
 
 import Toast from 'react-native-toast-message';
 
@@ -27,8 +25,6 @@ if (!isDEV && Platform.OS === 'android') {
 }
 
 function App(): React.JSX.Element {
-  verifyInstallation();
-
   return (
     <GestureHandlerRootView style={{flex: 1}}>
       <ToastProvider placement="top" animationType="slide-in">

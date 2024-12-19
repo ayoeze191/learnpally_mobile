@@ -73,7 +73,7 @@ export default HotCourse;
 
 const style = StyleSheet.create({
   container: {
-    width: width * (166 / 428),
+    width: width * (166 / 426),
     position: 'relative',
     overflow: 'hidden',
     marginRight: 16,

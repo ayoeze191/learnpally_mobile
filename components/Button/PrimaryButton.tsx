@@ -30,7 +30,7 @@ export const PrimaryButton = ({
       ) : (
         <Text
           style={[{color: variant === 'outline' ? '#604170' : 'white'}]}
-          className="font-dmsans font-bold text-base leading-[24px]">
+          className="font-dmsans font-medium text-base leading-[24px]">
           {title}
         </Text>
       )}

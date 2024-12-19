@@ -16,7 +16,7 @@ export default function GeneralBanner({
 
   return (
     <Pressable
-      className="px-4 mt-4"
+      className="px-4"
       onPress={() => {
         if (
           config?.homepage_banner_link &&

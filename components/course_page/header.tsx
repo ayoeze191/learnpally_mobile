@@ -102,16 +102,16 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
             <Image
               source={require('../../assets/images/learnpally_gradient.png')}
               resizeMode="contain"
-              className="w-[122px] h-[32px]"
+              className="w-[100px] h-[26px]"
             />
             {/* <LearnpallyGradientText /> */}
           </View>
 
           <View className="mt-2 flex-1">
-            <Text className="font-dmsans font-normal text-[#4E4E4E] text-2xl">
+            <Text className="font-dmsans font-normal text-[#4E4E4E] text-2xl leading-[28.8px]">
               Welcome, {authState.user?.firstName}
             </Text>
-            <Text className="font-dmsans font-normal text-[#989898] text-base mt-2">
+            <Text className="font-dmsans font-normal text-[#989898] text-base mt-1 leading-[24px]">
               What would you like to learn today? Choose from our wide range of
               courses.
             </Text>
@@ -150,17 +150,17 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
         </View>
       </View>
       {config?.homepage_banner_title && isBannerOpen && (
-        <>
+        <View className="mt-8">
           {/* <SalesBanner config={config} setIsBannerOpen={setIsBannerOpen} /> */}
           <GeneralBanner config={config} setIsBannerOpen={setIsBannerOpen} />
-        </>
+          <View className="bg-[#FFF] h-[2px] mt-4 w-full" />
+        </View>
       )}
-      <View className="bg-[#FFF] h-[2] w-full" />
       {enrollmentCourse.length > 0 && (
-        <View className="mt-4">
-          <Text className="text-[#2F2037] font-normal mb-2 text-lg font-dmsans px-4">
+        <View className="mt-8">
+          {/* <Text className="text-[#2F2037] font-normal mb-2 text-lg font-dmsans px-4">
             In Progress
-          </Text>
+          </Text> */}
           <CourseList
             enrolledCourse={enrollmentCourse}
             goToLearning={startLearning}
@@ -168,7 +168,6 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
           />
         </View>
       )}
-      <View className="mt-12" />
     </View>
   );
 };
@@ -196,7 +195,7 @@ const CourseList = ({
         return (
           <Pressable
             key={enrolled._id}
-            className="bg-white rounded-lg p-4 mx-4 shadow-md"
+            className="bg-white rounded-lg p-4 mx-4 shadow-sm"
             onPress={() => {
               mixpanel.track('Course Preview', {
                 course: enrolled.course.title,
@@ -217,7 +216,7 @@ const CourseList = ({
               </Text>
               <View className="bg-[#E7E6E7] p-2 rounded-lg flex flex-row items-center">
                 <Icon.Coin fill="#4E4E4E" />
-                <Text className="text-[#4E4E4E] text-xs  pl-1 font-dmsans">
+                <Text className="text-[#8D8F9F] text-xs  pl-1 font-dmsans">
                   {enrolled.points} points
                 </Text>
               </View>

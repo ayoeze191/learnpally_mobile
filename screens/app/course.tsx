@@ -145,7 +145,7 @@ const CoursesScreen = ({navigation}) => {
           getEnrolledCourse={getEnrolledCourse}
         />
         <View className="">
-          <Text className="text-[#2F2037] font-normal text-lg font-dmsans px-4">
+          <Text className="text-[#2F2037] font-medium text-xl font-dmsans px-4">
             Hot Courses 🔥
           </Text>
           <FlatList
@@ -155,31 +155,25 @@ const CoursesScreen = ({navigation}) => {
             data={courseStore.hotCourses}
             contentContainerStyle={{
               paddingHorizontal: 16,
-              paddingVertical: 10,
-              marginTop: 2,
+              marginTop: 16,
             }}
-            snapToAlignment="start"
-            decelerationRate={'fast'}
-            snapToInterval={width - 38}
             showsHorizontalScrollIndicator={false}
             renderItem={({item}) => (
               <HotCourse course={item} key={item._id} openCourse={openCourse} />
             )}
           />
         </View>
-        <View className="mt-12">
-          <Text className="text-[#2F2037] font-normal text-lg font-dmsans px-4">
+        <View className="mt-8">
+          <Text className="text-[#2F2037] font-medium text-xl font-dmsans px-4">
             Popular Courses
           </Text>
           <FlatList
             horizontal
-            className=""
             keyExtractor={item => item._id}
             data={courseStore.popularCourses}
             contentContainerStyle={{
               paddingHorizontal: 16,
-              paddingVertical: 10,
-              marginTop: 2,
+              marginTop: 16,
             }}
             snapToAlignment="start"
             decelerationRate={'fast'}
@@ -194,18 +188,17 @@ const CoursesScreen = ({navigation}) => {
             )}
           />
         </View>
-        <View className="mt-12">
-          <Text className="text-[#4E4E4E] font-medium text-[20px] font-dmsans px-4">
+        <View className="mt-8">
+          <Text className="text-[#4E4E4E] font-medium text-xl font-dmsans px-4">
             Suggested courses
           </Text>
           <View>
             <FlatList
-              className="mt-2"
               keyExtractor={item => item._id}
               data={courseStore.suggestedCourses}
               contentContainerStyle={{
                 paddingHorizontal: 16,
-                marginTop: 12,
+                marginTop: 16,
               }}
               showsHorizontalScrollIndicator={false}
               renderItem={({item}) => (
@@ -215,24 +208,24 @@ const CoursesScreen = ({navigation}) => {
                   <Image
                     source={{uri: item.image}}
                     resizeMode="cover"
-                    className="w-[96] h-[100] rounded-md mr-4"
+                    className="w-[96px] h-auto rounded-md mr-4"
                   />
                   <View className="flex-1">
-                    <Text className="font-medium font-dmsans text-lg text-[#343839]">
+                    <Text className="font-medium font-dmsans text-base text-[#343839] leading-[24px]">
                       {item.title}
                     </Text>
-                    <View className="flex-row mt-2">
+                    <View className="flex-row mt-1">
                       <Image
                         source={{uri: item.organization?.logo}}
                         style={{width: 16, height: 16, marginRight: 4}}
                         resizeMode="contain"
                       />
-                      <Text className="font-dmsans text-[#989898] text-xs font-normal">
+                      <Text className="font-dmsans text-[#51545C] text-xs font-normal leading-[18px]">
                         {item.organization?.name}
                       </Text>
                     </View>
-                    <View className="mt-[14]">
-                      <Text className="font-dmsans text-[#4E4E4E] text-xs font-normal p-[4] text-right">
+                    <View className="mt-2 pr-1 py-1">
+                      <Text className="font-dmsans text-[#3D3D3D] text-xs font-normal p-[4] text-right">
                         {item.lifetimeSubscribers}+
                       </Text>
                     </View>
@@ -242,8 +235,8 @@ const CoursesScreen = ({navigation}) => {
             />
           </View>
         </View>
-        <View className="mt-12">
-          <Text className="text-[#4E4E4E] font-medium text-[20px] font-dmsans px-4">
+        <View className="mt-8">
+          <Text className="text-[#4E4E4E] font-medium text-xl font-dmsans px-4">
             Topics for you
           </Text>
           <View className="">
@@ -253,7 +246,7 @@ const CoursesScreen = ({navigation}) => {
               data={courseStore.otherCourses}
               contentContainerStyle={{
                 paddingHorizontal: 16,
-                marginTop: 12,
+                marginTop: 16,
               }}
               showsHorizontalScrollIndicator={false}
               showsVerticalScrollIndicator={false}

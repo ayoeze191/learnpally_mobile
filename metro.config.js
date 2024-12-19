@@ -1,7 +1,6 @@
 const {getDefaultConfig} = require('expo/metro-config');
 const {mergeConfig} = require('@react-native/metro-config');
 
-const {withNativeWind} = require('nativewind/metro');
 /**
  * Metro configuration
  * https://facebook.github.io/metro/docs/configuration
@@ -10,10 +9,4 @@ const {withNativeWind} = require('nativewind/metro');
  */
 const config = {};
 
-module.exports = withNativeWind(
-  mergeConfig(getDefaultConfig(__dirname), config),
-  {
-    input: './global.css',
-    inlineRem: 22,
-  },
-);
+module.exports = mergeConfig(getDefaultConfig(__dirname), config);

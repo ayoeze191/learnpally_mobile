@@ -12,8 +12,6 @@ import {useAxios} from '../../../content/AxiosContext';
 import {Toast} from 'react-native-toast-notifications';
 import {useAuth} from '../../../content/AuthContext';
 
-import calculateWeeksToCompleteCourse from '../../../utils/calculateWeeksToCompleteCourse';
-
 const width = Dimensions.get('window').width;
 
 const PopularCourse = ({course, openCourse, isHotCourse = false}) => {
@@ -57,12 +55,7 @@ const PopularCourse = ({course, openCourse, isHotCourse = false}) => {
   }, [authState?.user?.favoriteCourses, course._id]);
 
   return (
-    <Pressable
-      style={{
-        ...style.container,
-        width: isHotCourse ? 240 + 32 : style.container.width,
-      }}
-      onPress={() => openCourse(course)}>
+    <Pressable style={style.container} onPress={() => openCourse(course)}>
       <View style={style.imageSection}>
         <Image
           resizeMode="cover"
@@ -76,7 +69,7 @@ const PopularCourse = ({course, openCourse, isHotCourse = false}) => {
           className="absolute top-0 left-0 flex items-center justify-center bottom-0 right-0 z-[1]">
           <Icon.PlayCircle fill="#744F87" />
         </Pressable>
-        {/* <View className="flex-shrink-0 ml-2 absolute bottom-0 right-0">
+        {/* <View className="flex-shrink-0 ml-2 absolute bottom-0 right-0 z-30">
           <Pressable
             className="py-[19] px-[17] bg-white items-center justify-center rounded-tl-lg"
             onPress={addCourseToFavorites}>
@@ -115,30 +108,28 @@ const PopularCourse = ({course, openCourse, isHotCourse = false}) => {
           <Image
             source={{uri: course.organization?.logo}}
             style={{
-              width: isHotCourse ? 30 : 20,
-              height: isHotCourse ? 30 : 20,
+              width: 30,
+              height: 30,
               marginRight: 8,
             }}
             resizeMode="contain"
           />
-          {!isHotCourse && (
-            <Text
-              className="font-dmsans text-[#744F87] text-sm font-medium"
-              style={{
-                fontVariant: ['small-caps'],
-              }}>
-              {course.organization?.name}
-            </Text>
-          )}
+          <Text
+            className="font-dmsans text-[#744F87] text-sm font-medium"
+            style={{
+              fontVariant: ['small-caps'],
+            }}>
+            {course.organization?.name}
+          </Text>
         </View>
         <Text
           numberOfLines={1}
-          className="text-[#4E4E4E] font-dmsans text-lg font-medium mt-2">
+          className="text-[#4E4E4E] font-dmsans text-lg font-medium mt-2 leading-[21.6px]">
           {course.title}
         </Text>
         <Text
           numberOfLines={2}
-          className="text-[#989898] font-dmsans text-sm font-normal leading-[21px] mt-2">
+          className="text-[#989898] font-dmsans text-sm font-normal leading-[21px] mt-1">
           {course.description}
         </Text>
       </View>
@@ -150,10 +141,10 @@ export default PopularCourse;
 
 const style = StyleSheet.create({
   container: {
-    width: width * (350 / 428),
+    width: width * (350 / 426),
     position: 'relative',
     overflow: 'hidden',
-    marginRight: 32,
+    marginRight: 16,
   },
   imageSection: {
     width: '100%',

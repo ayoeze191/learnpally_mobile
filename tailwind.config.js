@@ -7,7 +7,7 @@ module.exports = {
     './navigation/**/*.{js,jsx,ts,tsx}',
     './content/**/*.{js,jsx,ts,tsx}',
   ],
-  presets: [require('nativewind/preset')],
+  // presets: [require('nativewind/preset')],
   theme: {
     extend: {
       colors: {
