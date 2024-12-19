@@ -87,7 +87,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
   };
 
   return (
-    <View className="bg-[#F4F4F4] flex-1">
+    <View className="bg-[#FAFAFA] flex-1">
       <View className="flex py-2 px-4 flex-row items-end justify-between flex-1 border-b-[#51545C] border-b-[0.2px]">
         <View className="flex-1">
           <View>
@@ -158,9 +158,9 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
       )}
       {enrollmentCourse.length > 0 && (
         <View className="mt-8">
-          {/* <Text className="text-[#2F2037] font-normal mb-2 text-lg font-dmsans px-4">
+          <Text className="text-[#2F2037] font-normal mb-4 text-lg font-dmsans px-4">
             In Progress
-          </Text> */}
+          </Text>
           <CourseList
             enrolledCourse={enrollmentCourse}
             goToLearning={startLearning}

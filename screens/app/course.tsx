@@ -144,13 +144,12 @@ const CoursesScreen = ({navigation}) => {
           openCoursePreview={openCourse}
           getEnrolledCourse={getEnrolledCourse}
         />
-        <View className="">
+        <View className="mt-8">
           <Text className="text-[#2F2037] font-medium text-xl font-dmsans px-4">
             Hot Courses 🔥
           </Text>
           <FlatList
             horizontal
-            className=""
             keyExtractor={item => item._id}
             data={courseStore.hotCourses}
             contentContainerStyle={{
@@ -201,10 +200,16 @@ const CoursesScreen = ({navigation}) => {
                 marginTop: 16,
               }}
               showsHorizontalScrollIndicator={false}
-              renderItem={({item}) => (
+              renderItem={({item, index}) => (
                 <Pressable
                   onPress={() => openCourse(item)}
-                  className="rounded-lg border border-[#E1E2E9] p-2 bg-white flex-row flex-1 mb-4">
+                  className={`rounded-lg border border-[#E1E2E9] p-2 bg-white flex-row flex-1
+                    ${
+                      index === courseStore.suggestedCourses.length - 1
+                        ? ''
+                        : 'mb-4'
+                    }
+                  `}>
                   <Image
                     source={{uri: item.image}}
                     resizeMode="cover"
