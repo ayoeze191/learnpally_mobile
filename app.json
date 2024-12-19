@@ -3,8 +3,5 @@
   "displayName": "Learnpally",
   "expo": {
     "plugins": ["expo-image-picker"],
-    "web": {
-      "bundler": "metro"
-    }
   }
 }

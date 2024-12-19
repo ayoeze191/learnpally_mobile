@@ -291,7 +291,6 @@ const styles = StyleSheet.create({
   logo: {
     width: 174,
     height: 100,
-    verticalAlign: 'top',
   },
   titleGreetings: {
     color: '#744F87',

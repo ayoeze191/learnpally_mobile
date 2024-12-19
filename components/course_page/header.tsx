@@ -87,8 +87,8 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
   };
 
   return (
-    <View className="bg-[#FAFAFA]">
-      <View className="py-2 px-4 flex-row items-end justify-between flex-1 border-b-[#51545C] border-b-[0.2px]">
+    <View className="bg-[#F4F4F4] flex-1">
+      <View className="flex py-2 px-4 flex-row items-end justify-between flex-1 border-b-[#51545C] border-b-[0.2px]">
         <View className="flex-1">
           <View>
             <Image
