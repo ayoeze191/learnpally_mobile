@@ -6,6 +6,8 @@
     "postversion": "react-native-version --never-amend",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
+    "expo:ios": "expo build:ios",
+    "expo:android": "expo build:android",
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
