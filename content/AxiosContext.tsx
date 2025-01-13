@@ -70,8 +70,9 @@ const AxiosProvider = ({children}: {children: React.ReactNode}) => {
       return config;
     },
     error => {
+      console.log('Error from AxiosContext', error);
       if (
-        error.response.status === 401 &&
+        error?.response?.status === 401 &&
         error?.response?.data?.data?.message === 'Access denied'
       ) {
         mixpanel.track('Logout');

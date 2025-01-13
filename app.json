@@ -2,6 +2,13 @@
   "name": "learnpally",
   "displayName": "Learnpally",
   "expo": {
-    "plugins": ["expo-image-picker"],
+    "plugins": [
+      "expo-image-picker"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "11f45cfa-7b4f-4321-a062-f4e14768c544"
+      }
+    }
   }
 }

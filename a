@@ -1,0 +1,320 @@
+{
+  "course": {
+    "__v": 0,
+    "_id": "66449034602d6c0eac8196af",
+    "activeSubscribers": 44,
+    "averageSalary": 157000,
+    "careerOpportunities": [
+      "Product Designer",
+      "Head of Design",
+      "Product Researcher"
+    ],
+    "category": "POPULAR",
+    "createdAt": "2024-05-15T10:36:36.633Z",
+    "description": "This course is designed to help you learn the fundamentals of product design and how to create a product from scratch.",
+    "image": "https://faa-lms-course.fra1.cdn.digitaloceanspaces.com/learnpally/c8dfc8d93850c98c5264001d3920d91f10080b45-1080x541.webp",
+    "lifetimeSubscribers": 8418,
+    "numberOfMonthsDiscount": 3,
+    "organization": "669a5587d13abbc13a8613ba",
+    "paymentMethod": "SUBSCRIPTION",
+    "points": 0,
+    "positionInCategory": 1,
+    "price": 80400,
+    "priceMonthDiscount": 19900,
+    "prices": {
+      "discountedPrice": 100000,
+      "fullPrice": 80400,
+      "initialPricing": 2700,
+      "moreThenAMonthPrice": 80400,
+      "numberOfMonths": 4,
+      "originalPrice": 80400,
+      "partPaymentPrice": 26800,
+      "subsequentPrice": 26800
+    },
+    "published": true,
+    "skills": [
+      "Prototyping",
+      "User Research",
+      "Visual Design"
+    ],
+    "slug": "product_design",
+    "status": "DRAFT",
+    "tags": {
+      "hours": 15,
+      "lessons": 56,
+      "others": [Array
+      ]
+    },
+    "title": "Product Design",
+    "updatedAt": "2024-11-14T20:55:18.712Z",
+    "weeksToComplete": 10
+  },
+  "enrolledCourse": {
+    "__v": 0,
+    "_id": "6644eabc4e4c026770dce8bf",
+    "certificateDownloaded": false,
+    "course": "66449034602d6c0eac8196af",
+    "createdAt": "2024-05-15T17:02:52.368Z",
+    "enrolledAt": "2024-05-15T17:02:52.357Z",
+    "points": 550,
+    "status": "PREREGISTERED",
+    "takenLessons": [
+      "66449034602d6c0eac8196b1",
+      "66449034602d6c0eac8196b2",
+      "66449034602d6c0eac8196b4",
+      "66449034602d6c0eac8196b5",
+      "66449034602d6c0eac8196b6",
+      "66449034602d6c0eac8196b8",
+      "66449034602d6c0eac8196b9",
+      "66449034602d6c0eac8196ba",
+      "66449034602d6c0eac8196bb",
+      "66449034602d6c0eac8196bc",
+      "66449034602d6c0eac8196be",
+      "66449034602d6c0eac8196bf",
+      "66449034602d6c0eac8196c1",
+      "66449034602d6c0eac8196c2",
+      "66449034602d6c0eac8196c4",
+      "66449034602d6c0eac8196c5",
+      "66449034602d6c0eac8196c7",
+      "66449034602d6c0eac8196c8",
+      "66449034602d6c0eac8196c9",
+      "66449034602d6c0eac8196ca",
+      "66449034602d6c0eac8196cb",
+      "66449034602d6c0eac8196cc",
+      "66449034602d6c0eac8196cd",
+      "66449034602d6c0eac8196ce",
+      "66449034602d6c0eac8196d0"
+    ],
+    "takenQuizzes": [],
+    "updatedAt": "2025-01-10T07:48:55.709Z",
+    "user": "660a8ea1083ac58bc71fc6bb"
+  },
+  "module": [
+    {
+      "_id": "66449034602d6c0eac8196b0",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.631Z",
+      "section": 1,
+      "title": "Module 1 - Introduction",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.631Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196b3",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 2,
+      "title": "Module 2 - Introduction to UX Design",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196b7",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 3,
+      "title": "Module 3 - User Research",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196bd",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 4,
+      "title": "Module 4 - User Personas",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196c0",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 5,
+      "title": "Module 5 - Ideating in design",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196c3",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 6,
+      "title": "Module 6 - Ideating in design 2",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196c6",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 7,
+      "title": "Module 7 - Learning Figma",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196cf",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 8,
+      "title": "Module 8 - Design Principles and Fundamentals",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196d4",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 9,
+      "title": "Module 9 - Designing User Interface",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196d6",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.632Z",
+      "section": 10,
+      "title": "Module 10 - Designing User Interface 2",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.632Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196db",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 11,
+      "title": "Module 11 - User Interface Designs",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196df",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 12,
+      "title": "Prototyping",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196e3",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 13,
+      "title": "Designing for the Web",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196e6",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 14,
+      "title": "Web Pattern and Algorithms",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196e8",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 15,
+      "title": "Designing for the Mobile",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196ea",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 16,
+      "title": "Designing for the Mobile - Mobile Design Patterns",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196ec",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 17,
+      "title": "Design System",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196f2",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 18,
+      "title": "Design System 2",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196f6",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 19,
+      "title": "User testing and Feedback",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196f8",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 20,
+      "title": "Usability Testing",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196fa",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 21,
+      "title": "Final Project and Portfolio",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    },
+    {
+      "_id": "66449034602d6c0eac8196fd",
+      "classes": [Array
+      ],
+      "createdAt": "2024-05-15T10:36:36.633Z",
+      "section": 22,
+      "title": "Showcasing Design Processes and Case Studies",
+      "type": "VIDEO",
+      "updatedAt": "2024-05-15T10:36:36.633Z"
+    }
+  ],
+  "presentModuleNumber": 7,
+  "stats": {
+    "progress": "42.37",
+    "totalClasses": 59,
+    "totalWatchedClasses": 25
+  }
+}

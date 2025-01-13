@@ -16,7 +16,7 @@ import useMixpanel from '../../../hooks/useMixpanel';
 import InviteFriendImage from '../../../assets/images/profile/invite_friends.png';
 import {Copy24} from '../../../assets/svgs/design/copy';
 import useReferralStore from '../../../state/referral-store';
-import Clipboard from '@react-native-clipboard/clipboard';
+import * as Clipboard from 'expo-clipboard';
 
 export function InviteUsers() {
   const {top} = useSafeAreaInsets();
@@ -27,7 +27,7 @@ export function InviteUsers() {
 
   const copyToClipboard = () => {
     mixpanel.track('Invite Friends: Copied Referral Code');
-    Clipboard.setString(referralStore.referralCode);
+    Clipboard.setStringAsync(referralStore.referralCode);
   };
 
   useEffect(() => {

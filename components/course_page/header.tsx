@@ -163,7 +163,7 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
           </Text>
           <CourseList
             enrolledCourse={enrollmentCourse}
-            goToLearning={startLearning}
+            goToLearning={openCoursePreview}
             openCoursePreview={openCoursePreview}
           />
         </View>

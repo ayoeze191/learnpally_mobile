@@ -88,7 +88,7 @@ const CoursesScreen = ({navigation}) => {
           ...req.data.data,
           ...course,
         },
-        enrolled: getEnrolledCourse(course._id),
+        enrolled: await getEnrolledCourse(course._id),
         autoplayVideo: playVideo,
       });
     }
@@ -96,11 +96,17 @@ const CoursesScreen = ({navigation}) => {
     globalLoader.toggle();
   };
 
-  const getEnrolledCourse = courseId => {
+  const getEnrolledCourse = async courseId => {
     const d = enrolledCourses.find(
       enrollment => enrollment?.course === courseId,
     );
-    return d;
+
+    if (d) {
+      const response = await authAxios?.get(`/v1/enrollment/${d._id}`);
+      return response?.data?.data;
+    }
+
+    return undefined;
   };
 
   useFocusEffect(

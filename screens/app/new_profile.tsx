@@ -26,38 +26,38 @@ import {Grayscale} from 'react-native-color-matrix-image-filters';
 import {ProfileEdit} from '../../assets/svgs/design/profile_edit';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import {Copy16, Copy24} from '../../assets/svgs/design/copy';
-import Clipboard from '@react-native-clipboard/clipboard';
+import * as Clipboard from 'expo-clipboard';
 import useGetHelpModalStore from '../../state/getHelpStore';
 
 type Rating = 'angry' | 'sad' | 'neutral' | 'happy' | 'in-love' | null;
 
-const PERSONALITIES = [
-  {
-    image: 'early',
-    title: 'Early Riser',
-    text: 'Early risers often achieve their goals and enjoy a head start to the day. Keep up the great habit and watch your productivity soar! 🚀',
-  },
-  {
-    image: 'early',
-    title: 'Morning person',
-    text: 'Morning people are proactive and optimistic. Embrace the morning light and set a positive tone for your day! 🌞',
-  },
-  {
-    image: 'nooner',
-    title: 'Nooner',
-    text: 'Mid-day learners catch the best of both world, morning freshness and afternoon energy. Keep your afternoons productive! 🌟',
-  },
-  {
-    image: 'nooner',
-    title: 'Evening Enthusiast ',
-    text: 'You often find their creativity peaks after sunset. Use your evening energy to turn twilight hours into golden opportunities! 🌆',
-  },
-  {
-    image: 'nooner',
-    title: 'Night Owl',
-    text: 'Night owls find their most productive hours after dark. Embrace the quiet of the night to spark creativity and focus! 🌌',
-  },
-];
+// const PERSONALITIES = [
+//   {
+//     image: 'early',
+//     title: 'Early Riser',
+//     text: 'Early risers often achieve their goals and enjoy a head start to the day. Keep up the great habit and watch your productivity soar! 🚀',
+//   },
+//   {
+//     image: 'early',
+//     title: 'Morning person',
+//     text: 'Morning people are proactive and optimistic. Embrace the morning light and set a positive tone for your day! 🌞',
+//   },
+//   {
+//     image: 'nooner',
+//     title: 'Nooner',
+//     text: 'Mid-day learners catch the best of both world, morning freshness and afternoon energy. Keep your afternoons productive! 🌟',
+//   },
+//   {
+//     image: 'nooner',
+//     title: 'Evening Enthusiast ',
+//     text: 'You often find their creativity peaks after sunset. Use your evening energy to turn twilight hours into golden opportunities! 🌆',
+//   },
+//   {
+//     image: 'nooner',
+//     title: 'Night Owl',
+//     text: 'Night owls find their most productive hours after dark. Embrace the quiet of the night to spark creativity and focus! 🌌',
+//   },
+// ];
 
 const NewProfile = () => {
   const {top, bottom} = useSafeAreaInsets();
@@ -97,7 +97,7 @@ const NewProfile = () => {
 
   const copyToClipboard = () => {
     mixpanel.track('Profile: Copied Referral Code');
-    Clipboard.setString(profileStore.referralCode);
+    Clipboard.setStringAsync(profileStore.referralCode);
   };
 
   const giveFeedback = () => {
