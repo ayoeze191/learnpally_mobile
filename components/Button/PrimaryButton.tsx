@@ -29,7 +29,7 @@ export const PrimaryButton = ({
         <ActivityIndicator color="white" className="mr-2" />
       ) : (
         <Text
-          style={[{color: variant === 'outline' ? '#604170' : 'white'}]}
+          style={[{color: variant === 'outline' ? '#4C3190' : 'white'}]}
           className="font-dmsans font-medium text-base leading-[24px]">
           {title}
         </Text>
@@ -40,7 +40,7 @@ export const PrimaryButton = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#604170',
+    backgroundColor: '#4C3190',
     borderRadius: 8,
     paddingVertical: 8,
     paddingHorizontal: 24,
@@ -52,10 +52,10 @@ const styles = StyleSheet.create({
   container_outline: {
     backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: '#604170',
+    borderColor: '#4C3190',
   },
   outline_text: {
-    color: '#604170',
+    color: '#4C3190',
   },
   disabled: {
     opacity: 0.7,
