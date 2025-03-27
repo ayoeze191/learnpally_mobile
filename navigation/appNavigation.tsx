@@ -19,6 +19,7 @@ import notifee from '@notifee/react-native';
 import messaging from '@react-native-firebase/messaging';
 import {useAxios} from '../content/AxiosContext';
 import {PermissionsAndroid, Platform} from 'react-native';
+import useMixpanel from '../hooks/useMixpanel';
 
 const Stack = createStackNavigator();
 
@@ -46,9 +47,17 @@ type Notification = {
 
 const AppNavigation = () => {
   const {authAxios} = useAxios();
+  const mixpanel = useMixpanel();
 
   async function onMessageReceived(message: any) {
-    console.log('message', message);
+    mixpanel.track('notification_received', {
+      title: message.data?.title,
+      message: message.data?.message,
+      type: message.data?.type,
+      action: message.data?.action,
+      link: message.data?.link,
+      platform: Platform.OS,
+    });
 
     // Create a channel for notifications (Android only)
     const channelId = await notifee.createChannel({
