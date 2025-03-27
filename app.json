@@ -10,12 +10,12 @@
         "projectId": "11f45cfa-7b4f-4321-a062-f4e14768c544"
       }
     },
-    "version": "0.6.5",
+    "version": "0.6.6",
     "android": {
-      "versionCode": 68
+      "versionCode": 70
     },
     "ios": {
-      "buildNumber": "68"
+      "buildNumber": "70"
     }
   }
 }
