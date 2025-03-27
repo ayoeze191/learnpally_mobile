@@ -1,4 +1,4 @@
-import {View, Text, Pressable, Linking} from 'react-native';
+import {View, Text, Pressable, Linking, Platform} from 'react-native';
 import React from 'react';
 import Icon from '../../assets/svgs';
 import Megaphone from '../../assets/svgs/megaphone_img';
@@ -22,8 +22,10 @@ export default function GeneralBanner({
           config?.homepage_banner_link &&
           config?.homepage_banner_link !== ''
         ) {
-          mixpanel.track('Homepage Banner With Link Clicked', {
+          mixpanel.track('homepage_banner_clicked', {
             link: config?.homepage_banner_link,
+            platform: Platform.OS,
+            type: 'general',
           });
           Linking.openURL(config?.homepage_banner_link);
         } else {

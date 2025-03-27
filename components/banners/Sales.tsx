@@ -5,6 +5,7 @@ import {
   Linking,
   StyleSheet,
   Image as RNImage,
+  Platform,
 } from 'react-native';
 import React, {useEffect} from 'react';
 import Icon from '../../assets/svgs';
@@ -55,8 +56,10 @@ export default function SalesBanner({
           config?.homepage_banner_link &&
           config?.homepage_banner_link !== ''
         ) {
-          mixpanel.track('Homepage Banner With Link Clicked', {
+          mixpanel.track('homepage_banner_clicked', {
             link: config?.homepage_banner_link,
+            platform: Platform.OS,
+            type: 'sales',
           });
           Linking.openURL(config?.homepage_banner_link);
         } else {

@@ -608,9 +608,11 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = learnpally/learnpally.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 56;
-				DEVELOPMENT_TEAM = WDWQV56D26;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = WDWQV56D26;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = learnpally/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = learnpally;
@@ -629,6 +631,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.learnpally.app;
 				PRODUCT_NAME = learnpally;
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = FirebaseNotificationAPNs;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -648,9 +651,11 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = learnpally/learnpally.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 56;
-				DEVELOPMENT_TEAM = WDWQV56D26;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = WDWQV56D26;
 				INFOPLIST_FILE = learnpally/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = learnpally;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
@@ -668,6 +673,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.learnpally.app;
 				PRODUCT_NAME = learnpally;
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = FirebaseNotificationAPNs;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;

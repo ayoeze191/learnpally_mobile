@@ -1,3 +1,5 @@
+import {Platform} from 'react-native';
+
 export const openCourse = async ({
   loader,
   STORAGE,
@@ -6,7 +8,15 @@ export const openCourse = async ({
   course,
   getEnrolledCourse,
   playVideo,
+  mixpanel,
 }) => {
+  mixpanel.track('course_viewed', {
+    course_id: course._id,
+    course_title: course.title,
+    course_organization: course.organization?.name,
+    platform: Platform.OS,
+  });
+
   // const courseData = await STORAGE.NON_SECURE.getObject(`course_${course._id}`);
 
   // if (courseData && courseData._id) {

@@ -1,4 +1,12 @@
-import {View, Text, StyleSheet, Linking, Image, Pressable} from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Linking,
+  Image,
+  Pressable,
+  Platform,
+} from 'react-native';
 import React, {useEffect} from 'react';
 import {checkVersion} from 'react-native-check-version';
 import {PrimaryButton} from '../components/Button';
@@ -38,19 +46,14 @@ const AppUpdate = () => {
 
   return (
     <View style={styles.container}>
-      <Pressable
-        style={styles.modal}
-        onPress={() => {
-          mixpanel.track('App Update Modal - Area Clicked', {
-            version: versionInfo?.version,
-          });
-        }}>
+      <Pressable style={styles.modal}>
         <View style={styles.imageView}>
           <Pressable
             onPress={() => {
               setClose(true);
-              mixpanel.track('App Update Modal - Closed', {
+              mixpanel.track('app_update_modal_closed', {
                 version: versionInfo?.version,
+                platform: Platform.OS,
               });
             }}
             style={styles.closeX}
@@ -73,8 +76,9 @@ const AppUpdate = () => {
             wrapperClassNames={'mt-4 w-[80%] mx-auto'}
             title="UPDATE NOW"
             onPress={() => {
-              mixpanel.track('App Update Modal - Update Now', {
+              mixpanel.track('app_update_modal_update_now', {
                 version: versionInfo?.version,
+                platform: Platform.OS,
               });
               Linking.openURL(versionInfo?.url);
             }}

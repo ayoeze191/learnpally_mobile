@@ -5,6 +5,7 @@ import {
   Pressable,
   Image,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import React, {useEffect} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -26,12 +27,16 @@ export function InviteUsers() {
   const referralStore = useReferralStore();
 
   const copyToClipboard = () => {
-    mixpanel.track('Invite Friends: Copied Referral Code');
+    mixpanel.track('invite_friends_copied_referral_code', {
+      platform: Platform.OS,
+    });
     Clipboard.setStringAsync(referralStore.referralCode);
   };
 
   useEffect(() => {
-    mixpanel.track('Invite Friends: Opened');
+    mixpanel.track('invite_friends_opened', {
+      platform: Platform.OS,
+    });
     referralStore.getReferralData(authAxios!);
   }, []);
 
@@ -48,7 +53,6 @@ export function InviteUsers() {
           }}
           className="items-center justify-between mt-5 flex-row px-4"
           onPress={() => {
-            mixpanel.track('Invite Friends: Back button clicked');
             navigation.goBack();
           }}>
           <View>

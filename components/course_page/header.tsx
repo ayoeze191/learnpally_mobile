@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import {Image, Linking, Pressable, StyleSheet, Text, View} from 'react-native';
+import {Image, Platform, Pressable, StyleSheet, Text, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {useAuth} from '../../content/AuthContext';
 import {useAxios} from '../../content/AxiosContext';
@@ -9,13 +9,8 @@ import {PrimaryButton} from '../Button';
 import useGlobalLoader from '../../state/globalLoader';
 import useMixpanel from '../../hooks/useMixpanel';
 import Icon from '../../assets/svgs';
-// import {LearnpallyGradientText} from '../../assets/svgs/learnpally_gradient_text';
-// import NewGradientText from '../../assets/svgs/learnpally-gradient-text.svg';
-import {Megaphone} from '../../assets/svgs/megaphone_img';
 import useCourseStore from '../../state/courseStore';
-import Markdown from 'react-native-markdown-display';
 import GeneralBanner from '../banners/General';
-import SalesBanner from '../banners/Sales';
 
 const getEnrollmentCourse = async ({authAxios}) => {
   try {
@@ -46,7 +41,6 @@ export const CoursePageHeader = ({getEnrolledCourse, openCoursePreview}) => {
   const globalLoader = useGlobalLoader();
   const [isBannerOpen, setIsBannerOpen] = React.useState(false);
   const courseStore = useCourseStore();
-  const mixpanel = useMixpanel();
 
   useEffect(() => {
     (async () => {
@@ -197,8 +191,12 @@ const CourseList = ({
             key={enrolled._id}
             className="bg-white rounded-lg p-4 mx-4 shadow-sm"
             onPress={() => {
-              mixpanel.track('Course Preview', {
-                course: enrolled.course.title,
+              mixpanel.track('continue_learning', {
+                course_id: enrolled.course._id,
+                course_title: enrolled.course.title,
+                course_organization: enrolled.course.organization?.name,
+                platform: Platform.OS,
+                percentage: enrolled.course.percentage,
               });
               openCoursePreview({
                 _id: enrolled.course._id,
@@ -208,6 +206,7 @@ const CourseList = ({
                 title: enrolled.course.title,
                 tag: enrolled.course.tags,
                 description: enrolled.course.description,
+                ...enrolled.course,
               });
             }}>
             <View className="flex flex-row items-center justify-between">
@@ -266,10 +265,23 @@ const CourseList = ({
                     : 'Continue Learning'
                 }
                 onPress={() => {
-                  mixpanel.track('Continue Learning', {
-                    course: enrolled.course.title,
+                  mixpanel.track('continue_learning', {
+                    course_id: enrolled.course._id,
+                    course_title: enrolled.course.title,
+                    course_organization: enrolled.course.organization?.name,
+                    platform: Platform.OS,
+                    percentage: enrolled.course.percentage,
                   });
-                  goToLearning(enrolled.course._id);
+                  goToLearning({
+                    _id: enrolled.course._id,
+                    courseId: enrolled.course._id,
+                    enrolledId: enrolled._id,
+                    image: enrolled.course.image,
+                    title: enrolled.course.title,
+                    tag: enrolled.course.tags,
+                    description: enrolled.course.description,
+                    ...enrolled.course,
+                  });
                 }}
               />
             </View>

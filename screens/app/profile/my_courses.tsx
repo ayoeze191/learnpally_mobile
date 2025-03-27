@@ -16,7 +16,6 @@ import useMixpanel from '../../../hooks/useMixpanel';
 
 export function MyCourses() {
   const {top} = useSafeAreaInsets();
-  const {authState} = useAuth();
   const navigation = useNavigation();
   const enrollmentOverview = useCourseStore().enrollmentOverview;
 
@@ -28,8 +27,6 @@ export function MyCourses() {
     course => course.course.percentage === 100,
   );
 
-  const mixpanel = useMixpanel();
-
   return (
     <View className="bg-[#FAFAFA] flex-1">
       <View
@@ -40,7 +37,6 @@ export function MyCourses() {
         <Pressable
           className="items-center justify-between mt-5 flex-row px-4"
           onPress={() => {
-            mixpanel.track('MyCourses: Back button clicked');
             navigation.goBack();
           }}>
           <View className="mr-3">

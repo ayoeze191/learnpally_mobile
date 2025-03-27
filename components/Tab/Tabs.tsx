@@ -1,6 +1,5 @@
-import {Pressable, StyleSheet, Text, View} from 'react-native';
+import {Platform, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
-import Animated from 'react-native-reanimated';
 import useMixpanel from '../../hooks/useMixpanel';
 
 interface TabItem {
@@ -18,7 +17,10 @@ const Tabs = ({initialActive = 0, items = []}: TabsProps) => {
   const mixpanel = useMixpanel();
 
   const handlePress = (index: number) => {
-    mixpanel.track(`Tab Switched: ${items[index].title}`);
+    mixpanel.track('tab_switched', {
+      tab: items[index].title,
+      platform: Platform.OS,
+    });
     setActive(index);
   };
 

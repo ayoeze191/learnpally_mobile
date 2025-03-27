@@ -7,6 +7,7 @@ import AuthLoading from './loading';
 import {
   ActivityIndicator,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -31,10 +32,14 @@ export default function NavigationIndex() {
 
   useEffect(() => {
     if (getHelpModal.show) {
-      mixpanel.track('Help: Get help modal opened');
+      mixpanel.track('get_help_modal_opened', {
+        platform: Platform.OS,
+      });
       helpSheetRef.current?.open();
     } else {
-      mixpanel.track('Help: Get help modal closed');
+      mixpanel.track('get_help_modal_closed', {
+        platform: Platform.OS,
+      });
       helpSheetRef.current?.close();
     }
   }, [getHelpModal.show]);
@@ -88,7 +93,9 @@ export default function NavigationIndex() {
           <View className="mt-6 mb-10">
             <PrimaryButton
               onPress={() => {
-                mixpanel.track('Help: Join WhatsApp Community clicked');
+                mixpanel.track('get_help_modal_join_whatsapp_clicked', {
+                  platform: Platform.OS,
+                });
                 getHelpModal.toggle();
                 Linking.openURL(
                   'https://chat.whatsapp.com/HIAEyZe9pDtDITAe4QUx3a',
@@ -99,7 +106,9 @@ export default function NavigationIndex() {
             <Pressable
               className="mt-4 border-[#DCD3E5] border-solid border-2 rounded-md h-12 items-center justify-center"
               onPress={() => {
-                mixpanel.track('Help: Get help clicked');
+                mixpanel.track('get_help_modal_get_help_clicked', {
+                  platform: Platform.OS,
+                });
                 Linking.openURL('mailto:support@learnpally.com');
                 getHelpModal.toggle();
               }}>

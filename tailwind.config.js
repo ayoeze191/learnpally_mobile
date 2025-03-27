@@ -11,7 +11,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#604170',
+        primary: '#4C3190',
         accent: '#EDA80F',
         background: '#F9F9F9',
       },

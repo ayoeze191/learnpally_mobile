@@ -1,7 +1,7 @@
 import axios, {AxiosInstance} from 'axios';
 import React, {useContext} from 'react';
 import {logger} from 'react-native-logs';
-
+import {Platform} from 'react-native';
 import {AuthContext} from './AuthContext';
 import useMixpanel from '../hooks/useMixpanel';
 
@@ -23,7 +23,7 @@ const isDEV = false;
 
 // let devUrl =
 //   Platform.OS === 'android'
-//     ? 'http://10.0.2.2:3000/api'
+//     ? 'http://10.0.2.2:3000/api/'
 //     : 'http://localhost:3000/api/';
 let devUrl = 'http://localhost:3000/api/';
 
@@ -75,9 +75,17 @@ const AxiosProvider = ({children}: {children: React.ReactNode}) => {
         error?.response?.status === 401 &&
         error?.response?.data?.data?.message === 'Access denied'
       ) {
-        mixpanel.track('Logout');
+        mixpanel.track('logout', {
+          platform: Platform.OS,
+        });
         mixpanel.reset();
         authContext.logout();
+      } else if (error.message === 'Network Error') {
+        console.log('Network Error');
+
+        mixpanel.reset();
+        authContext.logout();
+        return;
       }
       return Promise.reject(error);
     },

@@ -262,9 +262,7 @@ const Signup = () => {
           <Pressable onPress={toLogin}>
             <Text className="font-dmsans text-[#989898] text-base text-center">
               Already have an account?{' '}
-              <Text className="text-[#744F87] font-bold underline">
-                Sign in
-              </Text>
+              <Text className="text-primary font-bold underline">Sign in</Text>
             </Text>
           </Pressable>
         </View>

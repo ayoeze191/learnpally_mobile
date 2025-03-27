@@ -2,10 +2,11 @@ import {
   useKeepAwake,
   deactivateKeepAwake,
 } from '@sayem314/react-native-keep-awake';
-import React, { useEffect, useRef, useState } from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   ActivityIndicator,
   Dimensions,
+  Platform,
   Pressable,
   StatusBar,
   Text,
@@ -13,15 +14,15 @@ import {
   View,
 } from 'react-native';
 // import {createThumbnail} from 'react-native-create-thumbnail';
-import { ChevronLeftIcon } from 'react-native-heroicons/solid';
+import {ChevronLeftIcon} from 'react-native-heroicons/solid';
 // import Toast from 'react-native-simple-toast';
 // import convertToProxyURL from 'react-native-video-cache';
-import { StyleSheet } from 'react-native';
+import {StyleSheet} from 'react-native';
 import Orientation from 'react-native-orientation-locker';
-import { Colors } from '../../theme/shared';
-import { useAxios } from '../../content/AxiosContext';
-import Video, { VideoRef } from 'react-native-video';
-import { getMinutesSecondsFromMilliseconds } from '../../components/VideoPlayer/utils';
+import {Colors} from '../../theme/shared';
+import {useAxios} from '../../content/AxiosContext';
+import Video, {VideoRef} from 'react-native-video';
+import {getMinutesSecondsFromMilliseconds} from '../../components/VideoPlayer/utils';
 import Slider from '@react-native-community/slider';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -37,7 +38,7 @@ const saveTime = async (time, lessonId, from) => {
   try {
     AsyncStorage.setItem(`lesson-${lessonId}`, time.toString());
   } catch (error) {
-    console.log({ error });
+    console.log({error});
   }
 };
 
@@ -48,11 +49,11 @@ export const getTime = async lessonId => {
       return value;
     }
   } catch (error) {
-    console.log({ error });
+    console.log({error});
   }
 };
 
-const TakeVIdeo = ({ route, navigation }) => {
+const TakeVIdeo = ({route, navigation}) => {
   useKeepAwake();
 
   const refVideo = React.createRef<VideoRef>();
@@ -62,7 +63,7 @@ const TakeVIdeo = ({ route, navigation }) => {
   // const [lockControl, setLockControl] = React.useState(false);
   const [isPast75, setIsPast75] = useState(false);
   // const [thumbnail, setThumbnail] = useState(null);
-  const { authAxios } = useAxios();
+  const {authAxios} = useAxios();
   const [videoStatus, setVideoStatus] = useState({
     presentTime: 0,
     isPlaying: true,
@@ -84,7 +85,7 @@ const TakeVIdeo = ({ route, navigation }) => {
     Orientation.lockToLandscapeLeft();
 
     const enrolledData = route.params.enrolledData;
-    const { takenLessons } = enrolledData;
+    const {takenLessons} = enrolledData;
 
     if (takenLessons.includes(route.params.lesson?._id)) {
       setIsPast75(true);
@@ -128,9 +129,11 @@ const TakeVIdeo = ({ route, navigation }) => {
   };
 
   const handleVideoSpeed = () => {
-    mixpanel.track('Video Speed Changed', {
+    mixpanel.track('video_speed_changed', {
       speed: videoSpeed,
-      course: route.params.lesson.title,
+      course_id: route?.params?.lesson?._id,
+      course_title: route?.params?.lesson?.title,
+      platform: Platform.OS,
     });
     const index = videoSpeeds.indexOf(videoSpeed);
     const speed = videoSpeeds[index + 1] || videoSpeeds[0];
@@ -194,7 +197,7 @@ const TakeVIdeo = ({ route, navigation }) => {
   const onPlaybackStatusUpdate = async playbackStatus => {
     // console.log({playbackStatus});
 
-    const { currentTime, seekableDuration } = playbackStatus;
+    const {currentTime, seekableDuration} = playbackStatus;
 
     const positionMillis = currentTime * 1000;
     const durationMillis = seekableDuration * 1000;
@@ -294,9 +297,11 @@ const TakeVIdeo = ({ route, navigation }) => {
           }}
           onError={error => {
             console.log('Error Loading Video');
-            mixpanel.track('Error Loading Video', {
-              error,
-              course: route.params.lesson.title,
+            mixpanel.track('error_loading_video', {
+              ...error,
+              course_id: route?.params?.lesson?._id,
+              course_title: route?.params?.lesson?.title,
+              platform: Platform.OS,
             });
             navigation.goBack();
           }}
@@ -309,8 +314,9 @@ const TakeVIdeo = ({ route, navigation }) => {
             'absolute inset-0 w-full h-full flex flex-col justify-between items-center'
           }>
           <View
-            className={`flex flex-row items-center justify-between py-5 px-5 w-full bg-black/80 ${showControls ? 'opacity-100' : 'opacity-0'
-              }`}>
+            className={`flex flex-row items-center justify-between py-5 px-5 w-full bg-black/80 ${
+              showControls ? 'opacity-100' : 'opacity-0'
+            }`}>
             <TouchableOpacity
               onPress={() => {
                 navigation.goBack();
@@ -327,8 +333,9 @@ const TakeVIdeo = ({ route, navigation }) => {
             </TouchableOpacity>
           </View>
           <View
-            className={`flex flex-row items-center justify-between w-8/12 ${showControls ? 'opacity-100' : 'opacity-0'
-              }`}>
+            className={`flex flex-row items-center justify-between w-8/12 ${
+              showControls ? 'opacity-100' : 'opacity-0'
+            }`}>
             <TouchableOpacity onPress={rewind15Seconds}>
               <View className="bg-black/80 p-5 rounded-full">
                 <MaterialCommunityIcons
@@ -358,8 +365,9 @@ const TakeVIdeo = ({ route, navigation }) => {
             </TouchableOpacity>
           </View>
           <View
-            className={`w-full py-4 flex items-center justify-start flex-row px-5 bg-black/80 ${showControls ? 'opacity-100' : 'opacity-0'
-              }`}>
+            className={`w-full py-4 flex items-center justify-start flex-row px-5 bg-black/80 ${
+              showControls ? 'opacity-100' : 'opacity-0'
+            }`}>
             <Text className="font-dmsans font-semibold text-white">
               {getMinutesSecondsFromMilliseconds(videoStatus.presentTime || 0)}
             </Text>
@@ -372,9 +380,9 @@ const TakeVIdeo = ({ route, navigation }) => {
                 }));
               }}
               onSlidingComplete={async e => {
-                console.log({ e });
+                console.log({e});
                 const position = (e / 100) * videoStatus.totalTime;
-                console.log({ position });
+                console.log({position});
                 refVideo.current.seek(position / 1000);
                 setVideoStatus(prev => ({
                   ...prev,
@@ -382,13 +390,13 @@ const TakeVIdeo = ({ route, navigation }) => {
                   isPlaying: true,
                 }));
               }}
-              style={{ width: '100%', flex: 1 }}
+              style={{width: '100%', flex: 1}}
               minimumTrackTintColor={Colors.accent}
               maximumTrackTintColor={Colors.background}
               thumbTintColor={Colors.accent}
               minimumValue={0}
               maximumValue={100}
-            // disabled={lockControl}
+              // disabled={lockControl}
             />
             <Text className="font-dmsans font-semibold text-white">
               {getMinutesSecondsFromMilliseconds(videoStatus.totalTime || 0)}

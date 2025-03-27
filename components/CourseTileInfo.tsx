@@ -1,15 +1,15 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import CircularProgress from 'react-native-circular-progress-indicator';
 import {PrimaryButton} from '../components/Button';
 import Icon from '../assets/svgs';
 import {openCourse} from '../utils/openCourse';
 import STORAGE from '../storage';
-import {useAuth} from '../content/AuthContext';
 import {useAxios} from '../content/AxiosContext';
 import {useNavigation} from '@react-navigation/native';
 import useCourseStore from '../state/courseStore';
 import useGlobalLoader from '../state/globalLoader';
+import useMixpanel from '../hooks/useMixpanel';
 
 const CourseTileInfo = ({
   enrolled,
@@ -18,6 +18,7 @@ const CourseTileInfo = ({
   const {authAxios} = useAxios();
   const navigation = useNavigation();
   const enrolledCourses = useCourseStore().enrollmentCourses;
+  const mixpanel = useMixpanel();
 
   const getEnrolledCourse = courseId => {
     const d = enrolledCourses.find(
@@ -49,6 +50,7 @@ const CourseTileInfo = ({
       className="bg-white rounded-lg p-4"
       onPress={() => {
         openCourse({
+          mixpanel,
           loader: globalLoader,
           STORAGE: STORAGE,
           authAxios: authAxios,

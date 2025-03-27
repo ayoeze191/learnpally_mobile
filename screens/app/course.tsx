@@ -1,5 +1,13 @@
 import React, {useState} from 'react';
-import {Dimensions, FlatList, Image, Pressable, Text, View} from 'react-native';
+import {
+  Dimensions,
+  FlatList,
+  Image,
+  Platform,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
 import {useAxios} from '../../content/AxiosContext';
 import useCourseStore from '../../state/courseStore';
@@ -13,6 +21,7 @@ import OtherCourse from '../../components/course_page/course_view/other_course';
 import STORAGE from '../../storage';
 import useProfileStore from '../../state/profileStore';
 import HotCourse from '../../components/course_page/course_view/hot_course';
+import useMixpanel from '../../hooks/useMixpanel';
 // import numFormat from '@dwdarm/num-format';
 
 const {width} = Dimensions.get('window');
@@ -40,12 +49,18 @@ const CoursesScreen = ({navigation}) => {
   const {authAxios} = useAxios();
   const courseStore = useCourseStore(state => state);
   const {top, bottom} = useSafeAreaInsets();
+  const mixpanel = useMixpanel();
 
   const globalLoader = useGlobalLoader();
 
   const profileStore = useProfileStore();
-  const openCourse = async (course, playVideo: false) => {
-    globalLoader.toggle();
+  const openCourse = async (course, playVideo = false) => {
+    mixpanel.track('course_viewed', {
+      course_id: course._id,
+      course_title: course.title,
+      course_organization: course.organization?.name,
+      platform: Platform.OS,
+    });
 
     // const courseData = await STORAGE.NON_SECURE.getObject(
     //   `course_${course._id}`,
@@ -65,16 +80,18 @@ const CoursesScreen = ({navigation}) => {
     // }
 
     // if (courseData && courseData._id && !isExpired) {
-    // navigation.navigate('course_details', {
-    //   course: {
-    //     ...courseData,
-    //     ...course,
-    //   },
-    //   enrolled: getEnrolledCourse(course._id),
-    //   autoplayVideo: playVideo,
-    // });
-    // return;
+    //   navigation.navigate('course_details', {
+    //     course: {
+    //       ...courseData,
+    //       ...course,
+    //     },
+    //     enrolled: getEnrolledCourse(course._id),
+    //     autoplayVideo: playVideo,
+    //   });
+    //   return;
     // }
+
+    globalLoader.toggle();
 
     const req = await authAxios?.get(`/v1/course/${course._id}`);
 
@@ -208,7 +225,7 @@ const CoursesScreen = ({navigation}) => {
               showsHorizontalScrollIndicator={false}
               renderItem={({item, index}) => (
                 <Pressable
-                  onPress={() => openCourse(item)}
+                  onPress={() => openCourse(item, false)}
                   className={`rounded-lg border border-[#E1E2E9] p-2 bg-white flex-row flex-1
                     ${
                       index === courseStore.suggestedCourses.length - 1

@@ -7,6 +7,7 @@ import {
   Linking,
   TextInput,
   useWindowDimensions,
+  Platform,
 } from 'react-native';
 import React, {useCallback, useRef, useState} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -96,13 +97,18 @@ const NewProfile = () => {
   );
 
   const copyToClipboard = () => {
-    mixpanel.track('Profile: Copied Referral Code');
+    mixpanel.track('profile_copied_referral_code', {
+      platform: Platform.OS,
+      referral_code: profileStore.referralCode,
+      user_id: authState.user?._id,
+      email: authState.user?.email,
+    });
     Clipboard.setStringAsync(profileStore.referralCode);
   };
 
   const giveFeedback = () => {
     sheetRef.current?.close();
-    mixpanel.track('Profile: Give feedback button clicked', {
+    mixpanel.track('profile_give_feedback_button_clicked', {
       rating: feedbackForm.rating,
       feedback: feedbackForm.feedback,
     });
@@ -110,9 +116,8 @@ const NewProfile = () => {
 
   const handleLogout = async () => {
     try {
-      mixpanel.track('Logout', {
-        userId: authState.user?._id,
-        email: authState.user?.email,
+      mixpanel.track('logout', {
+        platform: Platform.OS,
       });
       mixpanel.reset();
       if (
@@ -130,8 +135,9 @@ const NewProfile = () => {
 
   const savePersonality = async (p: string) => {
     try {
-      mixpanel.track('Profile: Personality selected', {
+      mixpanel.track('profile_personality_selected', {
         personality: p,
+        platform: Platform.OS,
       });
       const req = await authAxios?.patch('/v1/user/profile', {
         personality: p,
@@ -148,8 +154,9 @@ const NewProfile = () => {
   const saveImage = async () => {
     setSavingImage(true);
     try {
-      mixpanel.track('Profile: Confirm profile image clicked', {
+      mixpanel.track('profile_confirm_profile_image_clicked', {
         image: selectedImage,
+        platform: Platform.OS,
       });
       const req = await authAxios?.patch('/v1/user/profile', {
         profileImage: selectedImage,
@@ -273,7 +280,9 @@ const NewProfile = () => {
                 <Pressable
                   className="w-[60] h-[60] p-[5] rounded-full bg-[#744F87] flex items-center justify-center"
                   onPress={() => {
-                    mixpanel.track('Profile: Edit profile image clicked');
+                    mixpanel.track('profile_edit_profile_image_clicked', {
+                      platform: Platform.OS,
+                    });
                     profileImageSheetRef.current?.open();
                   }}>
                   {authState.user?.firstName && (
@@ -611,7 +620,9 @@ const NewProfile = () => {
             <Pressable
               className="mt-4"
               onPress={() => {
-                mixpanel.track('Profile: Profile Image Back button clicked');
+                mixpanel.track('profile_profile_image_back_button_clicked', {
+                  platform: Platform.OS,
+                });
                 profileImageSheetRef.current?.close();
               }}>
               <Text className="text-center font-dmsans font-bold py-2 px-4">

@@ -1,23 +1,16 @@
-import React, {useCallback, useEffect, useState} from 'react';
-import {Image, Pressable, Text, View, StyleSheet, Linking} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {Pressable, Text, View, Linking, Platform} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
 import Icon from '../../assets/svgs';
-import Video from 'react-native-video';
 import Tabs from '../../components/Tab/Tabs';
 import Animated from 'react-native-reanimated';
 import useGlobalLoader from '../../state/globalLoader';
 import {useAxios} from '../../content/AxiosContext';
-// import Toast from 'react-native-toast-message';
 import {useNavigation} from '@react-navigation/native';
 import {PrimaryButton} from '../../components/Button';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Share from 'react-native-share';
-import {
-  SpeakerXMarkIcon,
-  SpeakerWaveIcon,
-  PlayCircleIcon,
-  LockClosedIcon,
-} from 'react-native-heroicons/solid';
+import {PlayCircleIcon, LockClosedIcon} from 'react-native-heroicons/solid';
 import useMixpanel from '../../hooks/useMixpanel';
 import {numberWithCommas} from '../../utils/helpers';
 import useProfileStore from '../../state/profileStore';
@@ -30,7 +23,7 @@ import Toast from 'react-native-toast-message';
 
 const CourseDetails = ({route}) => {
   const selectedCourse = route.params.course;
-  const enrolledCourse = route.params.enrolled;
+  const defaultEnrolledCourse = route.params.enrolled;
   const autoplayVideo = route.params.autoplayVideo || false;
   const profileStore = useProfileStore();
 
@@ -52,10 +45,12 @@ const CourseDetails = ({route}) => {
 
   const [activeClass, setActiveClass] = useState(null);
   const [activeModule, setActiveModule] = useState(null);
-
+  const [enrolledCourse, setEnrolledCourse] = useState(null);
   const enrollCourse = async () => {
-    mixpanel.track('Init Course Enroll', {
-      course: selectedCourse.title,
+    mixpanel.track('init_course_enroll', {
+      course_id: selectedCourse._id,
+      course_title: selectedCourse.title,
+      platform: Platform.OS,
     });
     setEnrollingInCourse(true);
     globalLoader.set(true);
@@ -83,8 +78,10 @@ const CourseDetails = ({route}) => {
   };
 
   const shareCourse = () => {
-    mixpanel.track('Shared Course', {
-      course: selectedCourse.title,
+    mixpanel.track('share_course', {
+      course_id: selectedCourse._id,
+      course_title: selectedCourse.title,
+      platform: Platform.OS,
     });
 
     const shareOptions = {
@@ -108,12 +105,19 @@ Let's learn together!
   };
 
   useEffect(() => {
+    if (defaultEnrolledCourse) {
+      setEnrolledCourse(defaultEnrolledCourse);
+    } else {
+      setEnrolledCourse(null);
+    }
+  }, [defaultEnrolledCourse]);
+
+  useEffect(() => {
     if (enrolledCourse) {
       if (enrolledCourse.presentModuleNumber !== -1) {
         const activeMod =
           enrolledCourse?.module[enrolledCourse.presentModuleNumber];
 
-        console.log(JSON.stringify(activeMod, null, 2));
         setActiveModule(activeMod);
         setOpenedLesson(activeMod._id);
 
@@ -132,6 +136,17 @@ Let's learn together!
       }
     }
   }, [enrolledCourse]);
+
+  const updateEnrolledCourse = async () => {
+    const response = await authAxios?.get(
+      `/v1/enrollment/${defaultEnrolledCourse.enrolledCourse._id}`,
+    );
+
+    const res = response?.data?.data;
+
+    console.log(res);
+    setEnrolledCourse(res);
+  };
 
   const goToNextClass = () => {
     const aM = activeModule;
@@ -207,6 +222,7 @@ Let's learn together!
             mixpanel={mixpanel}
             navigation={navigation}
             goToNextClass={goToNextClass}
+            updateEnrolledCourse={updateEnrolledCourse}
           />
         ) : (
           <VideoSection
@@ -227,7 +243,7 @@ Let's learn together!
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={{
-          paddingBottom: enrolledCourse ? bottom + 100 : bottom,
+          paddingBottom: enrolledCourse ? bottom + 200 : bottom + 150,
         }}>
         {!enrolledCourse ? (
           <View className="px-4 mt-6">
@@ -275,7 +291,7 @@ Let's learn together!
               },
               {
                 title: 'Lessons',
-                children: (
+                children: enrolledCourse ? (
                   <LessonsTab
                     enrolledCourse={enrolledCourse}
                     selectedCourse={selectedCourse}
@@ -286,6 +302,13 @@ Let's learn together!
                     activeModule={activeModule}
                     changeClass={changeClass}
                     setOpenedModulePosition={setOpenedModulePosition}
+                  />
+                ) : (
+                  <LessonsTabNotEnrolled
+                    selectedCourse={selectedCourse}
+                    openedLesson={openedLesson}
+                    setOpenedLesson={setOpenedLesson}
+                    mixpanel={mixpanel}
                   />
                 ),
               },
@@ -351,7 +374,11 @@ const CourseDetailsTab = ({
       <Pressable
         hitSlop={20}
         onPress={() => {
-          mixpanel.track('Toggle Read More', {course: selectedCourse.title});
+          mixpanel.track('toggle_read_more', {
+            course_id: selectedCourse._id,
+            course_title: selectedCourse.title,
+            platform: Platform.OS,
+          });
           numberOfLines === 3 ? setNumberOfLines(100) : setNumberOfLines(3);
         }}>
         <Text>{numberOfLines === 3 ? 'read more' : 'read less'}</Text>
@@ -426,9 +453,13 @@ const LessonsTab = ({
           key={module._id}
           className="bg-white rounded-xl mb-4"
           onPress={() => {
-            mixpanel.track('Opened Module', {
+            mixpanel.track('opened_module', {
+              enrolled: true,
               module: module.title,
-              course: selectedCourse.title,
+              module_id: module._id,
+              course_id: selectedCourse._id,
+              course_title: selectedCourse.title,
+              platform: Platform.OS,
             });
             if (openedLesson === module._id) {
               setOpenedLesson('');
@@ -486,6 +517,68 @@ const LessonsTab = ({
   );
 };
 
+const LessonsTabNotEnrolled = ({
+  selectedCourse,
+  openedLesson,
+  setOpenedLesson,
+  mixpanel,
+}) => {
+  return (
+    <View>
+      {selectedCourse?.module?.map(module => (
+        <Pressable
+          key={module._id}
+          className="bg-white rounded-xl mb-4"
+          onPress={() => {
+            mixpanel.track('opened_module', {
+              enrolled: false,
+              module: module.title,
+              module_id: module._id,
+              course_id: selectedCourse._id,
+              course_title: selectedCourse.title,
+              platform: Platform.OS,
+            });
+            if (openedLesson === module._id) {
+              setOpenedLesson('');
+            } else {
+              setOpenedLesson(module._id);
+            }
+          }}>
+          <View className="px-3 py-4 flex-row items-center justify-between">
+            <Text
+              numberOfLines={1}
+              className="text-base font-dmsans text-[#744F87] font-bold flex-1">
+              {module.title}
+            </Text>
+            <View className=" flex-shrink-0">
+              {module._id === openedLesson ? <Icon.Minus /> : <Icon.Plus />}
+            </View>
+          </View>
+          <Animated.View
+            className="px-6 pb-4"
+            style={{display: openedLesson === module._id ? 'flex' : 'none'}}>
+            {module?.classes?.map(lesson => (
+              <View
+                key={lesson.title}
+                className="py-3 mb-3 border-b border-[#ECE4EF] flex-row items-center justify-start gap-x-2
+                ">
+                {lesson.status === 'NON_WATCHED' ? (
+                  <LockClosedIcon className="w-6 h-6" color={'#989898'} />
+                ) : (
+                  <PlayCircleIcon className="w-6 h-6" color={'#989898'} />
+                )}
+
+                <Text numberOfLines={1} className="text-[#989898] font-dmsans">
+                  {lesson.title}
+                </Text>
+              </View>
+            ))}
+          </Animated.View>
+        </Pressable>
+      ))}
+    </View>
+  );
+};
 const EnrollSection = ({
   selectedCourse,
   enrollingInCourse,

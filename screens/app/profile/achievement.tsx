@@ -1,4 +1,4 @@
-import {View, Text, ScrollView, Pressable, Image} from 'react-native';
+import {View, Text, ScrollView, Pressable, Image, Platform} from 'react-native';
 import React, {useEffect} from 'react';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Icon from '../../../assets/svgs';
@@ -6,7 +6,6 @@ import {useNavigation} from '@react-navigation/native';
 import useMixpanel from '../../../hooks/useMixpanel';
 import useCourseStore from '../../../state/courseStore';
 import {FlatList} from 'react-native-gesture-handler';
-import Svg, {ClipPath, Defs, G, Path} from 'react-native-svg';
 import {PrimaryButton} from '../../../components/Button';
 
 export function Achievement() {
@@ -21,7 +20,9 @@ export function Achievement() {
   );
 
   useEffect(() => {
-    mixpanel.track('Achievement: Opened');
+    mixpanel.track('achievement_opened', {
+      platform: Platform.OS,
+    });
   }, []);
 
   return (
@@ -37,7 +38,6 @@ export function Achievement() {
           }}
           className="items-center justify-between mt-5 flex-row px-4"
           onPress={() => {
-            mixpanel.track('Achievements: Back button clicked');
             navigation.goBack();
           }}>
           <View>

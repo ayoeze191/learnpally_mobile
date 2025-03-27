@@ -11,12 +11,14 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Icon from '../../assets/svgs';
+import Toast from 'react-native-toast-message';
 
 const POINTS = 50;
 
 import * as VideoThumbnails from 'expo-video-thumbnails';
 import {SpeakerXMarkIcon, SpeakerWaveIcon} from 'react-native-heroicons/solid';
 import STORAGE from '../../storage';
+import {useAxios} from '../../content/AxiosContext';
 
 export const VideoSection = ({
   selectedCourse,
@@ -117,22 +119,15 @@ export const VideoSectionEnrolled = ({
   mixpanel,
   navigation,
   goToNextClass,
+  updateEnrolledCourse,
 }) => {
   const refVideo = React.createRef<VideoRef>();
-
+  const {authAxios} = useAxios();
   const [image, setImage] = useState('');
 
   const [isPast75, setIsPast75] = useState(false);
+  const [hasWatched, setHasWatched] = useState(false);
   const [updatingCourse, setUpdatingCourse] = useState(false);
-
-  const generateThumbnail = async () => {
-    try {
-      const {uri} = await VideoThumbnails.getThumbnailAsync(activeClass.link);
-      setImage(uri);
-    } catch (e) {
-      console.warn(e);
-    }
-  };
 
   const saveTime = async (time, lessonId) => {
     try {
@@ -150,17 +145,26 @@ export const VideoSectionEnrolled = ({
 
     const isDurationPast75Percent = positionMillis / durationMillis > 0.85;
 
-    console.log({
-      positionMillis,
-      durationMillis,
-      isDurationPast75Percent,
-      p: positionMillis / durationMillis,
-    });
+    // console.log({
+    //   positionMillis,
+    //   durationMillis,
+    //   isDurationPast75Percent,
+    //   p: positionMillis / durationMillis,
+    //   hasWatched,
+    //   isPast75,
+    //   updatingCourse,
+    // });
 
-    if (isDurationPast75Percent && !isPast75 && !updatingCourse) {
+    if (
+      isDurationPast75Percent &&
+      !isPast75 &&
+      !updatingCourse &&
+      !hasWatched
+    ) {
+      console.log('Updating course');
       setUpdatingCourse(true);
 
-      const data = enrolledCourse.enrolledData;
+      const data = enrolledCourse.enrolledCourse;
 
       const points = data.points || 0;
       const takenLessons = data.takenLessons || [];
@@ -184,12 +188,8 @@ export const VideoSectionEnrolled = ({
       console.log('Payload', payload);
 
       // update the points and takenLessons
-      // await authAxios?.patch('/v1/enrollment/update-enroll', {
-      //   enrollId: route.params.enrolledCourseId,
-      //   points: points + pointsToAdd,
-      //   takenLessons,
-      // });
-
+      await authAxios?.patch('/v1/enrollment/update-enroll', payload);
+      updateEnrolledCourse();
       setIsPast75(true);
       setUpdatingCourse(false);
     }
@@ -198,10 +198,12 @@ export const VideoSectionEnrolled = ({
   };
 
   useEffect(() => {
-    if (activeClass && activeClass.link) {
-      generateThumbnail();
+    if (
+      enrolledCourse?.enrolledCourse?.takenLessons?.includes(activeClass?._id)
+    ) {
+      setHasWatched(true);
     }
-  }, [activeClass]);
+  }, [enrolledCourse, activeClass]);
 
   return (
     <View>
@@ -210,7 +212,7 @@ export const VideoSectionEnrolled = ({
           <Video
             ref={refVideo}
             ignoreSilentSwitch={'ignore'}
-            poster={image || enrolledCourse.image}
+            poster={enrolledCourse.enrolledCourse.image}
             controls={true}
             style={styles.video}
             resizeMode="contain"
@@ -219,14 +221,18 @@ export const VideoSectionEnrolled = ({
             onProgress={onPlaybackStatusUpdate}
             onEnd={() => {
               console.log('Video Ended');
+              Toast.show({
+                type: 'success',
+                text1: 'Moving to next class',
+              });
               goToNextClass && goToNextClass();
             }}
             source={{
               uri: encodeURI(activeClass.link),
             }}
             onError={error => {
-              mixpanel.track('Error Loading Video', {
-                error,
+              mixpanel.track('error_loading_video', {
+                ...error,
                 course: enrolledCourse.course.title,
               });
               navigation.goBack();

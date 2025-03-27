@@ -13,48 +13,7 @@ import {useAuth} from '../../../content/AuthContext';
 
 import LinearGradient from 'react-native-linear-gradient';
 
-const width = Dimensions.get('window').width;
-
 const OtherCourse = ({course, openCourse}) => {
-  const {authAxios} = useAxios();
-  const {authState, setUser} = useAuth();
-
-  // const addCourseToFavorites = async () => {
-  //   try {
-  //     const isCourseFavorite = authState?.user?.favoriteCourses?.includes(
-  //       course._id,
-  //     );
-
-  //     if (isCourseFavorite) {
-  //       setUser({
-  //         ...authState.user,
-  //         favoriteCourses: authState?.user.favoriteCourses.filter(
-  //           courseId => courseId !== course._id,
-  //         ),
-  //       });
-  //     } else {
-  //       setUser({
-  //         ...authState.user,
-  //         favoriteCourses: [...authState?.user.favoriteCourses, course._id],
-  //       });
-  //     }
-
-  //     const req = await authAxios?.post('/v1/user/favorite', {
-  //       courseId: course._id,
-  //     });
-  //     setUser(req?.data.data.user);
-  //   } catch (error) {
-  //     console.log('Error adding course to favorites', error);
-  //     Toast.show('Error adding course to favorites', {
-  //       type: 'error',
-  //     });
-  //   }
-  // };
-
-  // const isCourseFavorite = useMemo(() => {
-  //   return authState?.user?.favoriteCourses?.includes(course._id);
-  // }, [authState?.user?.favoriteCourses, course._id]);
-
   return (
     <Pressable style={style.container} onPress={() => openCourse(course)}>
       <View style={style.imageSection}>
@@ -82,6 +41,7 @@ const OtherCourse = ({course, openCourse}) => {
             <Image
               source={{uri: course.organization?.logo}}
               style={{width: 12, height: 12}}
+              resizeMode="contain"
             />
           </View>
           <Text style={style.imageSectionTaglineText}>
@@ -132,17 +92,8 @@ const OtherCourse = ({course, openCourse}) => {
 
 export default OtherCourse;
 
-function calculateWeeksToCompleteCourse(totalCourseHours: number) {
-  const dailyPracticeTimeInHours = 18 / 60;
-  const totalPracticeDays = Number(totalCourseHours) / dailyPracticeTimeInHours;
-  const totalWeeks = totalPracticeDays / 7;
-
-  return Math.ceil(totalWeeks);
-}
-
 const style = StyleSheet.create({
   container: {
-    // width: width * (212 / 428),
     width: 230,
     position: 'relative',
     overflow: 'hidden',
